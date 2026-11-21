@@ -753,37 +753,83 @@
                         </div>
                     </div>
 
-                    <!-- DOUBLE CAGNOTTE (LIVE + CADEAU / BON D'ACHAT) -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                        <!-- CAGNOTTE 1 : SOUTIEN LIVE -->
-                        <div class="bg-tb-obsidian/90 border border-tb-gold/45 rounded-xl p-4 space-y-3">
-                            <div class="flex items-center justify-between">
-                                <span class="font-display text-xs font-black uppercase text-tb-goldlight">🎥 CAGNOTTE LIVE SHOW</span>
-                                <span class="font-display text-sm font-black text-tb-ivory"><span id="occLiveCurrent">0</span> € / <span id="occLiveGoal">100</span> €</span>
+                    <!-- DOUBLE CAGNOTTE (DON RÉEL STREAMLABS + VALIDATION HÔTE PROTÉGÉE) -->
+                    <div class="space-y-4 pt-2">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- CAGNOTTE 1 : SOUTIEN LIVE -->
+                            <div class="bg-tb-obsidian/90 border border-tb-gold/45 rounded-xl p-4 space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-display text-xs font-black uppercase text-tb-goldlight">🎥 CAGNOTTE LIVE SHOW</span>
+                                    <span class="font-display text-sm font-black text-tb-ivory"><span id="occLiveCurrent">0</span> € / <span id="occLiveGoal">100</span> €</span>
+                                </div>
+                                <div class="w-full h-3 rounded-full bg-tb-charcoal overflow-hidden border border-tb-gold/30">
+                                    <div id="occLiveProgressBar" class="h-full bg-gradient-to-r from-tb-crimson via-tb-gold to-tb-goldlight transition-all duration-500" style="width: 0%;"></div>
+                                </div>
+                                <p id="occLiveLabel" class="font-sans text-xs text-tb-champagne">Objectif soutien émission spéciale</p>
+                                <a href="https://streamlabs.com/tbshow1/tip" target="_blank" rel="noopener noreferrer" class="btn-gold w-full py-2.5 rounded-lg font-display text-xs font-black uppercase block text-center">
+                                    💸 SOUTENIR LE LIVE (STREAMLABS) ↗
+                                </a>
                             </div>
-                            <div class="w-full h-3 rounded-full bg-tb-charcoal overflow-hidden border border-tb-gold/30">
-                                <div id="occLiveProgressBar" class="h-full bg-gradient-to-r from-tb-crimson via-tb-gold to-tb-goldlight transition-all duration-500" style="width: 0%;"></div>
-                            </div>
-                            <p id="occLiveLabel" class="font-sans text-xs text-tb-champagne">Objectif soutien émission spéciale</p>
-                            <div class="flex gap-2">
-                                <button onclick="contributeOccasionPot('live', 5)" class="btn-crimson flex-1 py-2 rounded-lg font-display text-xs font-black uppercase cursor-pointer">+5 € LIVE</button>
-                                <button onclick="contributeOccasionPot('live', 10)" class="btn-gold flex-1 py-2 rounded-lg font-display text-xs font-black uppercase cursor-pointer">+10 € LIVE</button>
+
+                            <!-- CAGNOTTE 2 : CADEAU / BON D'ACHAT -->
+                            <div class="bg-tb-obsidian/90 border border-tb-amethyst/50 rounded-xl p-4 space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-display text-xs font-black uppercase text-purple-300">🎁 CAGNOTTE CADEAU</span>
+                                    <span class="font-display text-sm font-black text-tb-ivory"><span id="occGiftCurrent">0</span> € / <span id="occGiftGoal">50</span> €</span>
+                                </div>
+                                <div class="w-full h-3 rounded-full bg-tb-charcoal overflow-hidden border border-tb-amethyst/35">
+                                    <div id="occGiftProgressBar" class="h-full bg-gradient-to-r from-purple-700 via-tb-amethyst to-tb-steelblue transition-all duration-500" style="width: 0%;"></div>
+                                </div>
+                                <p id="occGiftLabel" class="font-sans text-xs text-tb-champagne">Bon d'achat / attention pour l'abonné</p>
+                                <a href="https://streamlabs.com/tbshow1/tip" target="_blank" rel="noopener noreferrer" class="btn-amethyst w-full py-2.5 rounded-lg font-display text-xs font-black uppercase block text-center">
+                                    🎁 PARTICIPER AU CADEAU (STREAMLABS) ↗
+                                </a>
                             </div>
                         </div>
 
-                        <!-- CAGNOTTE 2 : CADEAU / BON D'ACHAT -->
-                        <div class="bg-tb-obsidian/90 border border-tb-amethyst/50 rounded-xl p-4 space-y-3">
-                            <div class="flex items-center justify-between">
-                                <span class="font-display text-xs font-black uppercase text-purple-300">🎁 CAGNOTTE CADEAU</span>
-                                <span class="font-display text-sm font-black text-tb-ivory"><span id="occGiftCurrent">0</span> € / <span id="occGiftGoal">50</span> €</span>
+                        <!-- CONSIGNE DE DON RÉEL -->
+                        <div class="bg-tb-obsidian/70 border border-tb-gold/25 rounded-xl px-4 py-2.5 text-xs text-tb-champagne flex flex-wrap items-center justify-between gap-2">
+                            <span>💡 Les dons réels passent par <strong class="text-tb-goldlight">streamlabs.com/tbshow1/tip</strong>. Indique <strong class="text-tb-ivory">LIVE</strong> ou <strong class="text-tb-ivory">CADEAU</strong> + le prénom dans ton message de don.</span>
+                        </div>
+
+                        <!-- CONTRÔLE HÔTE SÉCURISÉ (PIN / VERROU) POUR VALIDER LES DONS REÇUS -->
+                        <div class="bg-tb-obsidian/90 border border-tb-gold/35 rounded-xl p-4 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <span id="hostPotLockBadge" class="px-2.5 py-0.5 rounded bg-tb-charcoal text-tb-champagne border border-tb-gold/30 font-display text-xs font-black uppercase">🔒 CONTRÔLE HÔTE VERROUILLÉ</span>
+                                    <span class="font-sans text-xs text-tb-champagne">Validation des montants réels reçus sur Streamlabs</span>
+                                </div>
+                                <div id="hostPinUnlockBox" class="flex items-center gap-2">
+                                    <input type="password" id="hostPotPinInput" placeholder="PIN hôte (défaut: 2026)" class="tb-input py-1.5 px-3 text-xs w-44" />
+                                    <button onclick="unlockHostPotControls()" class="btn-gold px-3.5 py-1.5 rounded-lg font-display text-xs font-black uppercase cursor-pointer">DÉVERROUILLER</button>
+                                </div>
+                                <button id="hostPinLockBtn" onclick="lockHostPotControls()" class="hidden px-3 py-1.5 rounded-lg bg-tb-charcoal border border-tb-gold/40 text-tb-goldlight font-display text-xs font-black uppercase cursor-pointer">VERROUILLER</button>
                             </div>
-                            <div class="w-full h-3 rounded-full bg-tb-charcoal overflow-hidden border border-tb-amethyst/35">
-                                <div id="occGiftProgressBar" class="h-full bg-gradient-to-r from-purple-700 via-tb-amethyst to-tb-steelblue transition-all duration-500" style="width: 0%;"></div>
-                            </div>
-                            <p id="occGiftLabel" class="font-sans text-xs text-tb-champagne">Bon d'achat / attention pour l'abonné</p>
-                            <div class="flex gap-2">
-                                <button onclick="contributeOccasionPot('gift', 5)" class="btn-amethyst flex-1 py-2 rounded-lg font-display text-xs font-black uppercase cursor-pointer">+5 € CADEAU</button>
-                                <button onclick="contributeOccasionPot('gift', 10)" class="btn-gold flex-1 py-2 rounded-lg font-display text-xs font-black uppercase cursor-pointer">+10 € CADEAU</button>
+
+                            <div id="hostPotControlsPanel" class="hidden pt-2 border-t border-tb-gold/20 space-y-3">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div class="bg-tb-charcoal/80 border border-tb-gold/25 rounded-lg p-3 space-y-2">
+                                        <div class="font-display text-xs font-black uppercase text-tb-goldlight">AJOUTER DON RÉEL — CAGNOTTE LIVE (€)</div>
+                                        <div class="flex gap-2">
+                                            <input type="number" id="hostAddLiveAmount" min="0.5" step="0.5" placeholder="Ex: 10" class="tb-input py-1.5 text-xs" />
+                                            <button onclick="hostAddRealDonation('live')" class="btn-crimson px-4 py-1.5 rounded-lg font-display text-xs font-black uppercase cursor-pointer whitespace-nowrap">+ VALIDER LIVE</button>
+                                        </div>
+                                    </div>
+                                    <div class="bg-tb-charcoal/80 border border-tb-amethyst/30 rounded-lg p-3 space-y-2">
+                                        <div class="font-display text-xs font-black uppercase text-purple-300">AJOUTER DON RÉEL — CAGNOTTE CADEAU (€)</div>
+                                        <div class="flex gap-2">
+                                            <input type="number" id="hostAddGiftAmount" min="0.5" step="0.5" placeholder="Ex: 15" class="tb-input py-1.5 text-xs" />
+                                            <button onclick="hostAddRealDonation('gift')" class="btn-amethyst px-4 py-1.5 rounded-lg font-display text-xs font-black uppercase cursor-pointer whitespace-nowrap">+ VALIDER CADEAU</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                                    <span class="text-tb-champagne">Mode test visuel (sans toucher aux cagnottes réelles) :</span>
+                                    <div class="flex gap-2">
+                                        <button onclick="triggerGiftCelebration('TEST_OVERLAY')" class="px-3 py-1.5 rounded-lg bg-tb-charcoal border border-tb-gold/40 text-tb-goldlight font-display text-xs font-black uppercase cursor-pointer">TEST POPUP OBS</button>
+                                        <button onclick="hostResetPots()" class="px-3 py-1.5 rounded-lg bg-tb-deepred/60 border border-tb-crimson text-tb-ivory font-display text-xs font-black uppercase cursor-pointer">RÉINITIALISER (0 €)</button>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1617,21 +1663,70 @@
             showRewardModal("CÉLÉBRATION PROGRAMMÉE", `L'événement de ${name} (${date} à ${time}) est actif sur le Hub et prêt pour l'overlay OBS !`, "🎂");
         };
 
-        window.contributeOccasionPot = function(potType, amount) {
+        const HOST_POT_PIN = localStorage.getItem("tb_host_pot_pin") || "2026";
+        let isHostPotUnlocked = false;
+
+        window.unlockHostPotControls = function() {
+            const entered = (document.getElementById("hostPotPinInput")?.value || "").trim();
+            if (entered !== HOST_POT_PIN) {
+                showRewardModal("PIN INCORRECT", "Code PIN hôte invalide (PIN par défaut : 2026).", "🔒");
+                return;
+            }
+            isHostPotUnlocked = true;
+            document.getElementById("hostPotLockBadge").innerText = "🔓 CONTRÔLE HÔTE ACTIF";
+            document.getElementById("hostPotLockBadge").className = "px-2.5 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-500/50 font-display text-xs font-black uppercase";
+            document.getElementById("hostPinUnlockBox").classList.add("hidden");
+            document.getElementById("hostPinLockBtn").classList.remove("hidden");
+            document.getElementById("hostPotControlsPanel").classList.remove("hidden");
+            playSound("coin_win");
+        };
+
+        window.lockHostPotControls = function() {
+            isHostPotUnlocked = false;
+            document.getElementById("hostPotLockBadge").innerText = "🔒 CONTRÔLE HÔTE VERROUILLÉ";
+            document.getElementById("hostPotLockBadge").className = "px-2.5 py-0.5 rounded bg-tb-charcoal text-tb-champagne border border-tb-gold/30 font-display text-xs font-black uppercase";
+            document.getElementById("hostPinUnlockBox").classList.remove("hidden");
+            document.getElementById("hostPinLockBtn").classList.add("hidden");
+            document.getElementById("hostPotControlsPanel").classList.add("hidden");
+        };
+
+        window.hostAddRealDonation = function(potType) {
+            if (!isHostPotUnlocked) {
+                showRewardModal("ACCÈS VERROUILLÉ", "Déverrouillez le contrôle hôte avec votre PIN pour valider un don réel.", "🔒");
+                return;
+            }
+            const inputId = potType === "live" ? "hostAddLiveAmount" : "hostAddGiftAmount";
+            const amount = Number(document.getElementById(inputId)?.value || 0);
+            if (!amount || amount <= 0) {
+                showRewardModal("MONTANT INVALIDE", "Saisissez un montant supérieur à 0 €.", "⚠️");
+                return;
+            }
+
             const field = potType === "live" ? "live_current" : "gift_current";
             runTransaction(ref(db, "tbshow/occasions/active"), (cur) => {
                 const data = cur || activeOccasionData || { name: "Abonné", live_current: 0, gift_current: 0 };
-                data[field] = (Number(data[field]) || 0) + amount;
+                data[field] = Math.round(((Number(data[field]) || 0) + amount) * 100) / 100;
                 return data;
             });
 
-            triggerGiftCelebration(userState.username || "Sponsor");
+            document.getElementById(inputId).value = "";
+            triggerGiftCelebration("DON VALIDÉ • STREAMLABS");
             playSound("coin_win");
             showRewardModal(
-                potType === "live" ? "SOUTIEN LIVE AJOUTÉ" : "CAGNOTTE CADEAU AUGMENTÉE",
-                `+${amount} € enregistrés pour ${activeOccasionData?.name || "la célébration"} !`,
+                potType === "live" ? "DON LIVE VALIDÉ" : "DON CADEAU VALIDÉ",
+                `+${amount} € ajoutés à la cagnotte ${potType === "live" ? "Live" : "Cadeau"} de ${activeOccasionData?.name || "la célébration"} !`,
                 potType === "live" ? "🎥" : "🎁"
             );
+        };
+
+        window.hostResetPots = function() {
+            if (!isHostPotUnlocked) return;
+            update(ref(db, "tbshow/occasions/active"), {
+                live_current: 0,
+                gift_current: 0,
+                updated_at: Date.now()
+            });
+            showRewardModal("CAGNOTTES RÉINITIALISÉES", "Les compteurs Live et Cadeau ont été remis à 0 €.", "🔄");
         };
 
         window.sendHubGiftCheer = function() {
