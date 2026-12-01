@@ -4,11 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>THE BEYOND SHOW — Community Hub</title>
-    <!-- Google Fonts: Big Shoulders Display & Big Shoulders Text -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Big+Shoulders+Text:wght@400;600;700&display=swap" rel="stylesheet">
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -63,8 +61,7 @@
         body {
             background-color: var(--bg-obsidian);
             background-image:
-                radial-gradient(circle at 50% -10%, rgba(184, 29, 44, 0.25) 0%, transparent 55%),
-                radial-gradient(circle at 85% 90%, rgba(74, 20, 29, 0.35) 0%, transparent 50%),
+                radial-gradient(circle at 50% -10%, rgba(184, 29, 44, 0.22) 0%, transparent 55%),
                 linear-gradient(180deg, #090607 0%, #0E090A 100%);
             color: var(--text-ivory);
             min-height: 100vh;
@@ -72,20 +69,17 @@
         }
 
         .tb-glass {
-            background: rgba(29, 11, 14, 0.90);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            background: rgba(29, 11, 14, 0.94);
             border: 1px solid rgba(212, 175, 55, 0.32);
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(243, 208, 107, 0.14);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.75);
         }
 
         .tb-card-lift {
-            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+            transition: transform 0.2s ease, border-color 0.2s ease;
         }
         .tb-card-lift:hover {
-            transform: translateY(-3px);
+            transform: translateY(-2px);
             border-color: rgba(243, 208, 107, 0.78);
-            box-shadow: 0 14px 30px rgba(184, 29, 44, 0.32), 0 0 18px rgba(212, 175, 55, 0.2);
         }
 
         .gold-text-gradient {
@@ -98,48 +92,40 @@
             background: linear-gradient(180deg, #F3D06B 0%, #D4AF37 55%, #997A15 100%);
             color: #090607;
             border: 1px solid #FFF2B2;
-            box-shadow: 0 4px 16px rgba(212, 175, 55, 0.35);
-            transition: all 0.18s ease;
+            transition: filter 0.18s ease, transform 0.18s ease;
         }
         .btn-gold:hover:not(:disabled) {
             filter: brightness(1.08);
             transform: translateY(-1px);
-            box-shadow: 0 6px 22px rgba(243, 208, 107, 0.5);
         }
 
         .btn-crimson {
             background: linear-gradient(180deg, #B81D2C 0%, #4A141D 65%, #2C1015 100%);
             color: #F3D06B;
             border: 1px solid rgba(212, 175, 55, 0.55);
-            box-shadow: 0 4px 14px rgba(184, 29, 44, 0.4);
-            transition: all 0.18s ease;
+            transition: background 0.18s ease, border-color 0.18s ease;
         }
         .btn-crimson:hover:not(:disabled) {
             background: linear-gradient(180deg, #E11D48 0%, #B81D2C 60%, #4A141D 100%);
             border-color: #F3D06B;
-            box-shadow: 0 6px 20px rgba(225, 29, 72, 0.5);
         }
 
         .btn-kick {
             background: linear-gradient(180deg, #6BFF38 0%, #53FC18 55%, #37B809 100%);
             color: #090607;
             border: 1px solid #B6FF9C;
-            box-shadow: 0 4px 16px rgba(83, 252, 24, 0.35);
-            transition: all 0.18s ease;
         }
 
         .btn-amethyst {
             background: linear-gradient(180deg, #C084FC 0%, #A855F7 55%, #6B21A8 100%);
             color: #090607;
             border: 1px solid #E9D5FF;
-            box-shadow: 0 4px 16px rgba(168, 85, 247, 0.35);
-            transition: all 0.18s ease;
         }
 
         .hub-tab {
             border-bottom: 3px solid transparent;
             color: #B8A99A;
-            transition: all 0.2s ease;
+            transition: color 0.18s ease, background 0.18s ease;
         }
         .hub-tab:hover {
             color: #F3D06B;
@@ -148,14 +134,13 @@
         .hub-tab.active {
             color: #F3D06B;
             border-bottom-color: #F3D06B;
-            background: linear-gradient(180deg, rgba(184, 29, 44, 0.35) 0%, rgba(44, 16, 21, 0.15) 100%);
+            background: rgba(184, 29, 44, 0.25);
         }
 
         .filter-pill {
             border: 1px solid rgba(212, 175, 55, 0.3);
             color: #B8A99A;
             background: rgba(14, 9, 10, 0.85);
-            transition: all 0.18s ease;
         }
         .filter-pill:hover, .filter-pill.active {
             border-color: #F3D06B;
@@ -183,7 +168,7 @@
         }
 
         .tb-input {
-            background: rgba(9, 6, 7, 0.9);
+            background: rgba(9, 6, 7, 0.92);
             border: 1px solid rgba(212, 175, 55, 0.35);
             color: #F5EFE6;
             border-radius: 0.75rem;
@@ -194,17 +179,16 @@
         .tb-input:focus {
             outline: none;
             border-color: #F3D06B;
-            box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
         }
     </style>
 </head>
 <body class="font-sans antialiased selection:bg-tb-crimson selection:text-tb-goldlight">
 
     <!-- LOGIN MODAL -->
-    <div id="authLoginOverlay" class="fixed inset-0 z-50 bg-tb-obsidian/95 backdrop-blur-md flex items-center justify-center p-4 hidden">
-        <div class="tb-glass rounded-2xl max-w-md w-full p-8 border-2 border-tb-gold shadow-2xl text-center space-y-6 relative">
+    <div id="authLoginOverlay" class="fixed inset-0 z-50 bg-tb-obsidian/95 flex items-center justify-center p-4 hidden">
+        <div class="tb-glass rounded-2xl max-w-md w-full p-8 border-2 border-tb-gold text-center space-y-6 relative">
             <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-tb-champagne hover:text-tb-mythic font-bold text-lg cursor-pointer" title="Fermer">✕</button>
-            <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-tb-crimson to-tb-deepred border-2 border-tb-gold flex items-center justify-center shadow-xl">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-tb-crimson to-tb-deepred border-2 border-tb-gold flex items-center justify-center">
                 <svg class="w-9 h-9 text-tb-goldlight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                     <polygon points="12 2 19 6.5 19 17.5 12 22 5 17.5 5 6.5 12 2"/>
                     <circle cx="12" cy="12" r="3.5" fill="#D4AF37" stroke="none"/>
@@ -218,10 +202,10 @@
                 Connectez votre compte Kick officiel pour synchroniser vos reliques, votre avatar et vos TB-Coins en direct.
             </p>
             <div class="space-y-3 pt-2">
-                <button onclick="loginWithKick()" class="btn-kick w-full py-3.5 rounded-xl font-display text-base font-black uppercase tracking-wider cursor-pointer shadow-lg flex items-center justify-center gap-2">
+                <button onclick="loginWithKick()" class="btn-kick w-full py-3.5 rounded-xl font-display text-base font-black uppercase tracking-wider cursor-pointer flex items-center justify-center gap-2">
                     <span data-i18n="modal_btn_kick">SE CONNECTER AVEC KICK (OAuth)</span>
                 </button>
-                <button onclick="activateGuestMode()" class="btn-crimson w-full py-3 rounded-xl font-display text-sm font-black uppercase tracking-wider cursor-pointer shadow-lg" data-i18n="modal_btn_guest">
+                <button onclick="activateGuestMode()" class="btn-crimson w-full py-3 rounded-xl font-display text-sm font-black uppercase tracking-wider cursor-pointer" data-i18n="modal_btn_guest">
                     CONTINUER EN INVITÉ
                 </button>
             </div>
@@ -232,7 +216,7 @@
     <header class="sticky top-0 z-40 tb-glass border-b border-tb-gold/40">
         <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
             <div class="flex items-center gap-3.5">
-                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-tb-crimson via-tb-deepred to-tb-obsidian border-2 border-tb-gold flex items-center justify-center shadow-lg shrink-0">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-tb-crimson via-tb-deepred to-tb-obsidian border-2 border-tb-gold flex items-center justify-center shrink-0">
                     <svg class="w-7 h-7 text-tb-goldlight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                         <polygon points="12 2 19 6.5 19 17.5 12 22 5 17.5 5 6.5 12 2"/>
                         <circle cx="12" cy="12" r="3.5" fill="#D4AF37" stroke="none"/>
@@ -243,12 +227,10 @@
                         <h1 class="font-display text-2xl sm:text-3xl font-black tracking-wider uppercase gold-text-gradient leading-none">
                             THE BEYOND SHOW
                         </h1>
-                        <!-- DATABASE STATUS -->
                         <div id="dbStatusBadge" class="px-2.5 py-1 text-xs font-display font-black tracking-widest uppercase rounded bg-tb-charcoal text-amber-300 border border-tb-gold/50 flex items-center gap-1.5 select-none">
-                            <span id="dbStatusDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                            <span id="dbStatusDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
                             <span id="dbStatusText">CONNECTING...</span>
                         </div>
-                        <!-- STREAM STATUS -->
                         <div id="streamStatusBadge" onclick="switchTab('live')" title="Ouvrir le studio Live & Listening" class="px-2.5 py-1 text-xs font-display font-black tracking-widest uppercase rounded bg-tb-charcoal text-tb-champagne border border-tb-gold/30 flex items-center gap-1.5 select-none cursor-pointer hover:border-tb-gold">
                             <span id="streamStatusDot" class="w-2 h-2 rounded-full bg-stone-500"></span>
                             <span id="streamStatusText">STREAM OFFLINE</span>
@@ -279,7 +261,6 @@
                     +500 SUPPLY
                 </button>
 
-                <!-- USER PROFILE BADGE WITH KICK AVATAR -->
                 <div id="headerUserControls" class="flex items-center gap-2.5 bg-tb-obsidian/95 border border-tb-gold/50 rounded-xl px-3 py-1">
                     <img id="headerUserAvatar" src="https://assets.kick.com/images/user/default-profile.png" alt="Avatar" class="w-7 h-7 rounded-full border border-tb-gold object-cover">
                     <span id="headerUsername" class="font-display text-sm font-black text-tb-goldlight">Ahmed Hakim Djendi</span>
@@ -290,7 +271,7 @@
     </header>
 
     <!-- NAVIGATION TABS -->
-    <nav class="tb-glass border-b border-tb-gold/25 shadow-md">
+    <nav class="tb-glass border-b border-tb-gold/25">
         <div class="max-w-7xl mx-auto px-4 flex overflow-x-auto">
             <button onclick="switchTab('hunt')" id="tabBtn-hunt" class="hub-tab active px-5 py-3 font-display text-base font-bold tracking-wider uppercase whitespace-nowrap cursor-pointer" data-i18n="tab_hunt">ROUE DE LA CHASSE & RELIQUES</button>
             <button onclick="switchTab('live')" id="tabBtn-live" class="hub-tab px-5 py-3 font-display text-base font-bold tracking-wider uppercase whitespace-nowrap cursor-pointer flex items-center gap-2">
@@ -312,7 +293,7 @@
     <main class="max-w-7xl mx-auto px-4 py-6 space-y-8">
         <!-- TAB 1: HUNT -->
         <section id="content-hunt" class="space-y-8">
-            <div class="tb-glass rounded-2xl p-6 md:p-8 relative overflow-hidden border border-tb-gold/50 shadow-2xl">
+            <div class="tb-glass rounded-2xl p-6 md:p-8 border border-tb-gold/50">
                 <h2 class="font-display text-3xl sm:text-4xl font-black uppercase gold-text-gradient tracking-wide" data-i18n="hunt_title">ROUE DE LA CHASSE & RELIQUES DIMENSIONNELLES</h2>
                 <p class="font-sans text-tb-champagne text-sm sm:text-base mt-2" data-i18n="hunt_desc">
                     Faites tourner la roue pour 100 TB-Coins, découvrez des reliques rares sur 4 niveaux et synchronisez votre coffre en direct.
@@ -320,7 +301,7 @@
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                <div class="lg:col-span-7 tb-glass rounded-2xl p-6 sm:p-8 flex flex-col items-center border border-tb-gold/45 relative shadow-xl">
+                <div class="lg:col-span-7 tb-glass rounded-2xl p-6 sm:p-8 flex flex-col items-center border border-tb-gold/45">
                     <div class="w-full flex items-center justify-between mb-2">
                         <span class="font-display text-xs font-black tracking-widest text-tb-gold uppercase" data-i18n="wheel_title">ROUE DE L'AU-DELÀ</span>
                         <span class="font-display text-xs font-bold text-tb-champagne uppercase"><span data-i18n="wheel_cost_label">COÛT</span> : <span class="text-tb-goldlight font-black">100 TB-COINS</span></span>
@@ -330,10 +311,10 @@
                         <div class="absolute -top-3.5 z-20">
                             <div class="w-0 h-0 border-l-[15px] border-l-transparent border-r-[15px] border-r-transparent border-t-[28px] border-t-tb-goldlight"></div>
                         </div>
-                        <canvas id="wheelCanvas" width="340" height="340" class="max-w-full h-auto rounded-full shadow-[0_0_38px_rgba(184,29,44,0.4)] border-4 border-tb-gold bg-tb-obsidian"></canvas>
+                        <canvas id="wheelCanvas" width="340" height="340" class="max-w-full h-auto rounded-full border-4 border-tb-gold bg-tb-obsidian"></canvas>
                     </div>
 
-                    <button id="spinBtn" onclick="spinWheel()" class="btn-gold w-full max-w-sm py-4 rounded-xl font-display text-xl font-black uppercase tracking-widest shadow-2xl cursor-pointer" data-i18n="spin_btn">
+                    <button id="spinBtn" onclick="spinWheel()" class="btn-gold w-full max-w-sm py-4 rounded-xl font-display text-xl font-black uppercase tracking-widest cursor-pointer" data-i18n="spin_btn">
                         TOURNER LA ROUE (100 TB)
                     </button>
                     <p id="spinMessage" class="font-display text-base font-bold tracking-wider text-tb-goldlight mt-3 min-h-[1.5rem] text-center" data-i18n="spin_ready">
@@ -342,7 +323,7 @@
                 </div>
 
                 <div class="lg:col-span-5 space-y-6">
-                    <div class="tb-glass rounded-2xl p-6 border border-tb-gold/40 shadow-xl">
+                    <div class="tb-glass rounded-2xl p-6 border border-tb-gold/40">
                         <h3 class="font-display text-lg font-black uppercase gold-text-gradient mb-4" data-i18n="stats_title">STATISTIQUES DU CHASSEUR</h3>
                         <div class="grid grid-cols-2 gap-3 text-center">
                             <div class="bg-tb-obsidian/80 border border-tb-gold/30 rounded-xl p-3">
@@ -358,8 +339,7 @@
                 </div>
             </div>
 
-            <!-- ARMORY -->
-            <div class="tb-glass rounded-2xl p-6 md:p-8 border border-tb-gold/45 shadow-2xl">
+            <div class="tb-glass rounded-2xl p-6 md:p-8 border border-tb-gold/45">
                 <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
                     <div>
                         <h3 class="font-display text-2xl sm:text-3xl font-black uppercase gold-text-gradient tracking-wide" data-i18n="armory_title">COLLECTION DES RELIQUES</h3>
@@ -379,8 +359,7 @@
 
         <!-- TAB 2: LIVE & LISTENING STUDIO -->
         <section id="content-live" class="space-y-8 hidden">
-            <!-- BANNIÈRE STUDIO -->
-            <div class="tb-glass rounded-2xl p-6 md:p-8 border border-tb-gold/50 shadow-2xl flex flex-wrap items-center justify-between gap-4">
+            <div class="tb-glass rounded-2xl p-6 md:p-8 border border-tb-gold/50 flex flex-wrap items-center justify-between gap-4">
                 <div class="space-y-2 max-w-3xl">
                     <span class="px-3 py-1 rounded bg-tb-deepred text-tb-goldlight border border-tb-gold/40 font-display text-xs font-black uppercase tracking-widest" data-i18n="live_badge">STUDIO DE DIFFUSION // MULTI-FLUX & SON</span>
                     <h2 class="font-display text-3xl sm:text-4xl font-black uppercase gold-text-gradient tracking-wide" data-i18n="live_title">DIRECTS, CHAÎNES OFFICIELLES & LISTENING PARTY</h2>
@@ -393,9 +372,7 @@
                 </button>
             </div>
 
-            <!-- 3 CHAÎNES OFFICIELLES (KICK / YOUTUBE / TWITCH) -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <!-- KICK -->
                 <div class="tb-glass rounded-2xl p-6 border border-tb-kick/45 tb-card-lift flex flex-col justify-between space-y-4">
                     <div class="space-y-2">
                         <div class="flex items-center justify-between">
@@ -403,7 +380,7 @@
                             <span id="kickChannelCardStatus" class="font-display text-xs font-bold text-tb-champagne uppercase">● KICK.COM</span>
                         </div>
                         <h3 class="font-display text-2xl font-black uppercase text-tb-ivory">KICK — THE BEYOND SHOW</h3>
-                        <p class="font-sans text-xs text-tb-champagne" data-i18n="ch_kick_desc">Talk-shows en direct, interactive chat (!hunt, !attack, !eco) et connexion OAuth officielle.</p>
+                        <p class="font-sans text-xs text-tb-champagne" data-i18n="ch_kick_desc">Talk-shows en direct, chat interactif (!hunt, !attack, !eco) et connexion OAuth officielle.</p>
                     </div>
                     <div class="flex gap-2">
                         <a href="https://kick.com/tbshow" target="_blank" rel="noopener noreferrer" class="btn-kick flex-1 py-2.5 rounded-xl font-display text-sm font-black uppercase text-center" data-i18n="ch_open_kick">OUVRIR KICK ↗</a>
@@ -411,7 +388,6 @@
                     </div>
                 </div>
 
-                <!-- YOUTUBE -->
                 <div class="tb-glass rounded-2xl p-6 border border-tb-crimson/55 tb-card-lift flex flex-col justify-between space-y-4">
                     <div class="space-y-2">
                         <div class="flex items-center justify-between">
@@ -427,7 +403,6 @@
                     </div>
                 </div>
 
-                <!-- TWITCH -->
                 <div class="tb-glass rounded-2xl p-6 border border-tb-amethyst/45 tb-card-lift flex flex-col justify-between space-y-4">
                     <div class="space-y-2">
                         <div class="flex items-center justify-between">
@@ -444,9 +419,8 @@
                 </div>
             </div>
 
-            <!-- LECTEUR MULTI-FLUX (CHARGEMENT LÉGER À LA DEMANDE) + MÉMO COMMANDES -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                <div class="lg:col-span-8 tb-glass rounded-2xl p-6 border border-tb-gold/45 space-y-4 shadow-xl">
+                <div class="lg:col-span-8 tb-glass rounded-2xl p-6 border border-tb-gold/45 space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-3">
                         <h3 class="font-display text-xl font-black uppercase gold-text-gradient" data-i18n="player_title">LECTEUR DE FLUX INTÉGRÉ</h3>
                         <div class="flex flex-wrap gap-2">
@@ -456,7 +430,6 @@
                         </div>
                     </div>
 
-                    <!-- CONTENEUR VIDÉO 16:9 -->
                     <div id="streamPlayerContainer" class="relative w-full aspect-video rounded-xl overflow-hidden bg-tb-obsidian border border-tb-gold/35 flex flex-col items-center justify-center p-6 text-center space-y-4">
                         <div class="text-4xl">📡</div>
                         <p class="font-display text-lg font-black uppercase text-tb-goldlight" data-i18n="player_idle_title">LECTEUR EN VEILLE (MODE ÉCONOMIE CPU)</p>
@@ -465,15 +438,13 @@
                         </p>
                     </div>
 
-                    <!-- CHAMP OPTIONNEL ID YOUTUBE LIVE / VIDÉO -->
                     <div class="flex flex-col sm:flex-row gap-2 pt-1">
-                        <input type="text" id="youtubeEmbedIdInput" placeholder="ID vidéo ou chaîne YouTube (ex: dQw4w9WgXcQ)" class="tb-input text-xs py-2" />
+                        <input type="text" id="youtubeEmbedIdInput" placeholder="ID vidéo YouTube (ex: dQw4w9WgXcQ)" class="tb-input text-xs py-2" />
                         <button onclick="loadStreamPlayer('youtube')" class="btn-gold px-4 py-2 rounded-xl font-display text-xs font-black uppercase whitespace-nowrap cursor-pointer" data-i18n="player_yt_apply">LIRE CET ID YOUTUBE</button>
                     </div>
                 </div>
 
-                <!-- MÉMO DES COMMANDES DU CHAT -->
-                <div class="lg:col-span-4 tb-glass rounded-2xl p-6 border border-tb-gold/45 space-y-4 shadow-xl">
+                <div class="lg:col-span-4 tb-glass rounded-2xl p-6 border border-tb-gold/45 space-y-4">
                     <h3 class="font-display text-xl font-black uppercase gold-text-gradient" data-i18n="cmd_title">COMMANDES DU CHAT EN DIRECT</h3>
                     <p class="font-sans text-xs text-tb-champagne" data-i18n="cmd_desc">Tapez ces commandes dans le chat Kick pendant l'émission pour agir en temps réel sur l'overlay :</p>
                     <div class="space-y-2.5 text-xs">
@@ -501,8 +472,8 @@
                 </div>
             </div>
 
-            <!-- WIDGET BANDCAMP LISTENING PARTY -->
-            <div class="tb-glass rounded-2xl p-6 md:p-8 border-2 border-tb-amethyst/60 shadow-2xl space-y-6">
+            <!-- BANDCAMP LISTENING PARTY -->
+            <div class="tb-glass rounded-2xl p-6 md:p-8 border-2 border-tb-amethyst/60 space-y-6">
                 <div class="flex flex-wrap items-center justify-between gap-4">
                     <div class="space-y-1">
                         <div class="flex items-center gap-2.5 flex-wrap">
@@ -514,7 +485,7 @@
                         <p id="lpDisplaySchedule" class="font-sans text-xs text-tb-champagne">Prochaine session annoncée en direct</p>
                     </div>
                     <div class="flex flex-wrap gap-2.5">
-                        <a id="lpExternalLinkBtn" href="https://bandcamp.com" target="_blank" rel="noopener noreferrer" class="btn-amethyst px-5 py-3 rounded-xl font-display text-sm font-black uppercase tracking-wider shadow-lg" data-i18n="lp_join_btn">
+                        <a id="lpExternalLinkBtn" href="https://bandcamp.com" target="_blank" rel="noopener noreferrer" class="btn-amethyst px-5 py-3 rounded-xl font-display text-sm font-black uppercase tracking-wider" data-i18n="lp_join_btn">
                             REJOINDRE SUR BANDCAMP ↗
                         </a>
                         <button onclick="copyLpUrl()" class="px-4 py-3 rounded-xl bg-tb-obsidian border border-tb-gold/40 text-tb-goldlight font-display text-xs font-black uppercase cursor-pointer" data-i18n="lp_copy_btn">
@@ -523,12 +494,10 @@
                     </div>
                 </div>
 
-                <!-- LECTEUR BANDCAMP INTÉGRÉ (SI UN ALBUM/TRACK ID EST RENSEIGNÉ) -->
                 <div id="lpEmbedWrapper" class="hidden rounded-xl overflow-hidden border border-tb-gold/40 bg-tb-obsidian p-2">
                     <iframe id="lpBandcampIframe" style="border: 0; width: 100%; height: 120px;" seamless></iframe>
                 </div>
 
-                <!-- PANNEAU DE CONTRÔLE RAPIDE (SYNCHRONISE HUB + OVERLAY OBS) -->
                 <details class="bg-tb-obsidian/85 border border-tb-gold/30 rounded-xl p-4">
                     <summary class="font-display text-xs font-black uppercase tracking-wider text-tb-goldlight cursor-pointer select-none" data-i18n="lp_admin_summary">
                         ⚙️ CONTRÔLE HÔTE : CONFIGURER LA LISTENING PARTY & L'OVERLAY OBS
@@ -544,11 +513,11 @@
                         </div>
                         <div>
                             <label class="block font-display text-xs font-bold uppercase text-tb-champagne mb-1">TITRE DE L'ALBUM / SESSION</label>
-                            <input type="text" id="lpInputTitle" placeholder="Ex: Listening Party #01 — Kosmische Musik" class="tb-input" />
+                            <input type="text" id="lpInputTitle" placeholder="Ex: Listening Party #01" class="tb-input" />
                         </div>
                         <div>
                             <label class="block font-display text-xs font-bold uppercase text-tb-champagne mb-1">ARTISTE / LABEL</label>
-                            <input type="text" id="lpInputArtist" placeholder="Ex: Artiste ou Sélection TB Show" class="tb-input" />
+                            <input type="text" id="lpInputArtist" placeholder="Ex: Sélection TB Show" class="tb-input" />
                         </div>
                         <div>
                             <label class="block font-display text-xs font-bold uppercase text-tb-champagne mb-1">HORAIRE / NOTE</label>
@@ -560,11 +529,11 @@
                         </div>
                         <div>
                             <label class="block font-display text-xs font-bold uppercase text-tb-champagne mb-1">ID EMBED ALBUM (OPTIONNEL)</label>
-                            <input type="text" id="lpInputEmbedId" placeholder="Ex: 1234567890 (album=ID)" class="tb-input" />
+                            <input type="text" id="lpInputEmbedId" placeholder="Ex: 1234567890" class="tb-input" />
                         </div>
                     </div>
                     <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
-                        <span class="font-sans text-xs text-tb-champagne">La sauvegarde met à jour instantanément le Hub et la source navigateur <code class="text-tb-goldlight">bandcamp_obs.html</code>.</span>
+                        <span class="font-sans text-xs text-tb-champagne">La sauvegarde met à jour le Hub et <code class="text-tb-goldlight">bandcamp_obs.html</code>.</span>
                         <button onclick="saveListeningPartySettings()" class="btn-gold px-5 py-2.5 rounded-xl font-display text-xs font-black uppercase tracking-wider cursor-pointer">
                             PUBLIER SUR LE HUB & OBS
                         </button>
@@ -575,7 +544,7 @@
 
         <!-- TAB 3: MINI-GAMES -->
         <section id="content-minigames" class="space-y-8 hidden">
-            <div class="tb-glass rounded-2xl p-6 md:p-8 border border-tb-gold/50 shadow-2xl">
+            <div class="tb-glass rounded-2xl p-6 md:p-8 border border-tb-gold/50">
                 <h2 class="font-display text-3xl font-black uppercase gold-text-gradient tracking-wide" data-i18n="games_heading">ARÈNE DES MINI-JEUX</h2>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -616,14 +585,14 @@
 
         <!-- TAB 4: TERRA 4.0 // ECO-LAB -->
         <section id="content-ecolab" class="space-y-8 hidden">
-            <div class="tb-glass rounded-2xl p-6 md:p-8 border border-tb-gold/50 shadow-2xl space-y-3">
+            <div class="tb-glass rounded-2xl p-6 md:p-8 border border-tb-gold/50 space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <span class="px-3 py-1 rounded bg-tb-deepred text-tb-goldlight border border-tb-gold/40 font-display text-xs font-black uppercase tracking-widest" data-i18n="eco_badge">DU VIRTUEL AU RÉEL // INITIATIVE FONDATRICE</span>
                     <span class="font-display text-xs font-bold text-emerald-400 uppercase" data-i18n="eco_obs_status">● SYNC OBS & CHAT (!eco) ACTIF</span>
                 </div>
                 <h2 class="font-display text-3xl sm:text-4xl font-black uppercase gold-text-gradient tracking-wide" data-i18n="eco_title">PROJET ECO-SYSTEM 4.0 — MICRO-FERME AUTONOME</h2>
                 <p class="font-sans text-sm sm:text-base text-tb-champagne leading-relaxed max-w-4xl" data-i18n="eco_desc">
-                    Conçu comme un laboratoire d'ingénierie durable et bio-intensive, Eco-System 4.0 relie notre communauté numérique à un actif agricole réel. Participez à l'amorçage via vos TB-Coins en direct sur le stream ou manifestez votre intention d'apport en numéraire pour la future Société par Actions (SPA).
+                    Conçu comme un laboratoire d'ingénierie durable et bio-intensive, Eco-System 4.0 relie notre communauté numérique à un actif agricole réel.
                 </p>
             </div>
 
@@ -651,14 +620,14 @@
                         <div class="text-3xl">🌱</div>
                         <h3 class="font-display text-2xl font-black uppercase gold-text-gradient" data-i18n="eco_live_title">1. ENGAGEMENT COMMUNAUTAIRE & ALERTE OBS</h3>
                         <p class="font-sans text-sm text-tb-champagne leading-relaxed" data-i18n="eco_live_desc">
-                            Convertissez vos TB-Coins gratuits pour débloquer des parcelles virtuelles et déclencher une alerte visuelle en direct sur l'overlay OBS du stream (ou tapez <strong class="text-tb-goldlight">!eco</strong> dans le chat Kick).
+                            Convertissez vos TB-Coins gratuits pour débloquer des parcelles virtuelles et déclencher une alerte visuelle sur l'overlay OBS.
                         </p>
                         <div class="bg-tb-obsidian/80 border border-tb-gold/25 rounded-xl p-4 text-xs text-tb-ivory space-y-1">
                             <div class="font-bold text-tb-goldlight uppercase" data-i18n="eco_rule_title">Règle de transparence :</div>
-                            <p class="text-tb-champagne" data-i18n="eco_rule_desc">Les TB-Coins sont des points de fidélité gratuits sans valeur monétaire légale. Ils vous confèrent un statut de Pionnier et un accès prioritaire (Whitelist) lors de l'ouverture du capital.</p>
+                            <p class="text-tb-champagne" data-i18n="eco_rule_desc">Les TB-Coins sont des points de fidélité gratuits sans valeur monétaire légale.</p>
                         </div>
                     </div>
-                    <button onclick="pledgeEcoCoins()" class="btn-crimson w-full py-3.5 rounded-xl font-display text-base font-black uppercase tracking-wider cursor-pointer shadow-lg" data-i18n="eco_btn_coins">
+                    <button onclick="pledgeEcoCoins()" class="btn-crimson w-full py-3.5 rounded-xl font-display text-base font-black uppercase tracking-wider cursor-pointer" data-i18n="eco_btn_coins">
                         ACTIVER 1 m² AVEC 100 TB-COINS (TRIGGER OBS)
                     </button>
                 </div>
@@ -671,7 +640,7 @@
                         </div>
                         <h3 class="font-display text-2xl font-black uppercase gold-text-gradient" data-i18n="eco_cap_title">2. REGISTRE D'INTENTION EN NUMÉRAIRE (€)</h3>
                         <p class="font-sans text-sm text-tb-champagne leading-relaxed" data-i18n="eco_cap_desc">
-                            Vous souhaitez participer au capital réel de la future société d'exploitation (particulier ou partenaire stratégique) ? Enregistrez votre intention d'apport en numéraire (50 € par part indicative).
+                            Enregistrez votre intention d'apport en numéraire (50 € par part indicative).
                         </p>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
@@ -688,35 +657,30 @@
                             <input type="email" id="ecoContactInput" placeholder="votre@email.com" class="tb-input" />
                         </div>
                     </div>
-                    <button onclick="registerCapitalIntent()" class="btn-gold w-full py-3.5 rounded-xl font-display text-base font-black uppercase tracking-wider cursor-pointer shadow-lg" data-i18n="eco_btn_capital">
+                    <button onclick="registerCapitalIntent()" class="btn-gold w-full py-3.5 rounded-xl font-display text-base font-black uppercase tracking-wider cursor-pointer" data-i18n="eco_btn_capital">
                         ENREGISTRER MON INTENTION DE SOUSCRIPTION
                     </button>
                 </div>
             </div>
         </section>
 
-        <!-- TAB: ANNIV & OCCASIONS -->
+        <!-- TAB 5: ANNIV & OCCASIONS -->
         <section id="content-occasions" class="space-y-8 hidden">
-            <!-- HERO BANNER -->
-            <div class="tb-glass rounded-2xl p-6 md:p-8 border border-tb-gold/55 shadow-2xl relative overflow-hidden">
-                <div class="flex flex-wrap items-center justify-between gap-4">
-                    <div class="space-y-2 max-w-3xl">
-                        <span class="px-3 py-1 rounded bg-tb-amethyst/20 text-purple-300 border border-tb-amethyst/50 font-display text-xs font-black uppercase tracking-widest" data-i18n="occ_badge">CÉLÉBRATIONS & SPONSORING COMMUNAUTAIRE // SYNC OBS</span>
-                        <h2 class="font-display text-3xl sm:text-4xl font-black uppercase gold-text-gradient tracking-wide" data-i18n="occ_title">C'EST TON MOMENT ? MARQUE LE COUP EN DIRECT !</h2>
-                        <p class="font-sans text-sm sm:text-base text-tb-champagne leading-relaxed" data-i18n="occ_desc">
-                            Un anniversaire, une réussite ou une date symbolique approche ? Inscris ta date et ton horaire ci-dessous. Le Jour J, ton compte à rebours déclenche l'overlay OBS « Joyeux Anniversaire » avec ta double cagnotte (Live + Cadeau / Bon d'achat) et la commande chat <strong class="text-tb-goldlight">!gift</strong> !
-                        </p>
-                    </div>
-                    <button onclick="triggerGiftCelebration('HUB_MANUAL')" class="btn-amethyst px-5 py-3 rounded-xl font-display text-sm font-black uppercase tracking-wider cursor-pointer shadow-lg">
-                        🎉 DÉCLENCHER L'ALERTE OBS (!gift)
-                    </button>
+            <div class="tb-glass rounded-2xl p-6 md:p-8 border border-tb-gold/55 flex flex-wrap items-center justify-between gap-4">
+                <div class="space-y-2 max-w-3xl">
+                    <span class="px-3 py-1 rounded bg-tb-amethyst/20 text-purple-300 border border-tb-amethyst/50 font-display text-xs font-black uppercase tracking-widest" data-i18n="occ_badge">CÉLÉBRATIONS & SPONSORING COMMUNAUTAIRE // SYNC OBS</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-black uppercase gold-text-gradient tracking-wide" data-i18n="occ_title">C'EST TON MOMENT ? MARQUE LE COUP EN DIRECT !</h2>
+                    <p class="font-sans text-sm sm:text-base text-tb-champagne leading-relaxed" data-i18n="occ_desc">
+                        Inscris ta date et ton horaire ci-dessous pour déclencher l'overlay OBS « Joyeux Anniversaire » et la commande chat <strong class="text-tb-goldlight">!gift</strong>.
+                    </p>
                 </div>
+                <button onclick="triggerGiftCelebration('HUB_MANUAL')" class="btn-amethyst px-5 py-3 rounded-xl font-display text-sm font-black uppercase tracking-wider cursor-pointer">
+                    🎉 DÉCLENCHER L'ALERTE OBS (!gift)
+                </button>
             </div>
 
-            <!-- CELEBRATION À LA UNE + COMPTE À REBOURS + DOUBLE CAGNOTTE -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                <!-- CARTE PRINCIPALE À LA UNE -->
-                <div class="lg:col-span-7 tb-glass rounded-2xl p-6 md:p-8 border-2 border-tb-gold/65 shadow-2xl space-y-6">
+                <div class="lg:col-span-7 tb-glass rounded-2xl p-6 md:p-8 border-2 border-tb-gold/65 space-y-6">
                     <div class="flex flex-wrap items-center justify-between gap-3">
                         <div class="flex items-center gap-2">
                             <span id="occHeroTag" class="px-3 py-1 rounded bg-tb-deepred text-tb-goldlight border border-tb-gold/45 font-display text-xs font-black uppercase tracking-widest">🎂 ANNIVERSAIRE À LA UNE</span>
@@ -733,7 +697,6 @@
                         </p>
                     </div>
 
-                    <!-- COMPTE À REBOURS DYNAMIQUE -->
                     <div class="grid grid-cols-4 gap-3 text-center">
                         <div class="bg-tb-obsidian/90 border border-tb-gold/40 rounded-xl p-3">
                             <div id="cdDays" class="font-display text-3xl sm:text-4xl font-black text-tb-goldlight">00</div>
@@ -753,17 +716,15 @@
                         </div>
                     </div>
 
-                    <!-- DOUBLE CAGNOTTE (DON RÉEL STREAMLABS + VALIDATION HÔTE PROTÉGÉE) -->
                     <div class="space-y-4 pt-2">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <!-- CAGNOTTE 1 : SOUTIEN LIVE -->
                             <div class="bg-tb-obsidian/90 border border-tb-gold/45 rounded-xl p-4 space-y-3">
                                 <div class="flex items-center justify-between">
                                     <span class="font-display text-xs font-black uppercase text-tb-goldlight">🎥 CAGNOTTE LIVE SHOW</span>
                                     <span class="font-display text-sm font-black text-tb-ivory"><span id="occLiveCurrent">0</span> € / <span id="occLiveGoal">100</span> €</span>
                                 </div>
                                 <div class="w-full h-3 rounded-full bg-tb-charcoal overflow-hidden border border-tb-gold/30">
-                                    <div id="occLiveProgressBar" class="h-full bg-gradient-to-r from-tb-crimson via-tb-gold to-tb-goldlight transition-all duration-500" style="width: 0%;"></div>
+                                    <div id="occLiveProgressBar" class="h-full bg-gradient-to-r from-tb-crimson via-tb-gold to-tb-goldlight transition-all duration-300" style="width: 0%;"></div>
                                 </div>
                                 <p id="occLiveLabel" class="font-sans text-xs text-tb-champagne">Objectif soutien émission spéciale</p>
                                 <a href="https://streamlabs.com/tbshow1/tip" target="_blank" rel="noopener noreferrer" class="btn-gold w-full py-2.5 rounded-lg font-display text-xs font-black uppercase block text-center">
@@ -771,14 +732,13 @@
                                 </a>
                             </div>
 
-                            <!-- CAGNOTTE 2 : CADEAU / BON D'ACHAT -->
                             <div class="bg-tb-obsidian/90 border border-tb-amethyst/50 rounded-xl p-4 space-y-3">
                                 <div class="flex items-center justify-between">
                                     <span class="font-display text-xs font-black uppercase text-purple-300">🎁 CAGNOTTE CADEAU</span>
                                     <span class="font-display text-sm font-black text-tb-ivory"><span id="occGiftCurrent">0</span> € / <span id="occGiftGoal">50</span> €</span>
                                 </div>
                                 <div class="w-full h-3 rounded-full bg-tb-charcoal overflow-hidden border border-tb-amethyst/35">
-                                    <div id="occGiftProgressBar" class="h-full bg-gradient-to-r from-purple-700 via-tb-amethyst to-tb-steelblue transition-all duration-500" style="width: 0%;"></div>
+                                    <div id="occGiftProgressBar" class="h-full bg-gradient-to-r from-purple-700 via-tb-amethyst to-tb-steelblue transition-all duration-300" style="width: 0%;"></div>
                                 </div>
                                 <p id="occGiftLabel" class="font-sans text-xs text-tb-champagne">Bon d'achat / attention pour l'abonné</p>
                                 <a href="https://streamlabs.com/tbshow1/tip" target="_blank" rel="noopener noreferrer" class="btn-amethyst w-full py-2.5 rounded-lg font-display text-xs font-black uppercase block text-center">
@@ -787,12 +747,10 @@
                             </div>
                         </div>
 
-                        <!-- CONSIGNE DE DON RÉEL -->
-                        <div class="bg-tb-obsidian/70 border border-tb-gold/25 rounded-xl px-4 py-2.5 text-xs text-tb-champagne flex flex-wrap items-center justify-between gap-2">
-                            <span>💡 Les dons réels passent par <strong class="text-tb-goldlight">streamlabs.com/tbshow1/tip</strong>. Indique <strong class="text-tb-ivory">LIVE</strong> ou <strong class="text-tb-ivory">CADEAU</strong> + le prénom dans ton message de don.</span>
+                        <div class="bg-tb-obsidian/70 border border-tb-gold/25 rounded-xl px-4 py-2.5 text-xs text-tb-champagne">
+                            💡 Les dons réels passent par <strong class="text-tb-goldlight">streamlabs.com/tbshow1/tip</strong>. Indique <strong class="text-tb-ivory">LIVE</strong> ou <strong class="text-tb-ivory">CADEAU</strong> + le prénom dans ton message de don.
                         </div>
 
-                        <!-- CONTRÔLE HÔTE SÉCURISÉ (PIN / VERROU) POUR VALIDER LES DONS REÇUS -->
                         <div class="bg-tb-obsidian/90 border border-tb-gold/35 rounded-xl p-4 space-y-3">
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <div class="flex items-center gap-2">
@@ -809,7 +767,7 @@
                             <div id="hostPotControlsPanel" class="hidden pt-2 border-t border-tb-gold/20 space-y-3">
                                 <div class="bg-tb-charcoal/60 border border-tb-gold/20 rounded-lg p-3">
                                     <label class="block font-display text-[11px] font-black uppercase text-tb-champagne mb-1">PSEUDO DU DONATEUR STREAMLABS (OPTIONNEL)</label>
-                                    <input type="text" id="hostDonorNameInput" placeholder="Ex: Yann, Dudusse, Anonyme..." class="tb-input py-1.5 text-xs" />
+                                    <input type="text" id="hostDonorNameInput" placeholder="Ex: Yann, Dudusse..." class="tb-input py-1.5 text-xs" />
                                 </div>
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                     <div class="bg-tb-charcoal/80 border border-tb-gold/25 rounded-lg p-3 space-y-2">
@@ -828,7 +786,6 @@
                                     </div>
                                 </div>
 
-                                <!-- JOURNAL DES DONS VALIDÉS EN DIRECT -->
                                 <div class="bg-tb-charcoal/80 border border-tb-gold/25 rounded-lg p-3 space-y-2">
                                     <div class="flex items-center justify-between">
                                         <span class="font-display text-xs font-black uppercase text-tb-goldlight">📜 JOURNAL DES DONS VALIDÉS (STREAMLABS)</span>
@@ -840,7 +797,7 @@
                                 </div>
 
                                 <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-                                    <span class="text-tb-champagne">Mode test visuel (sans toucher aux cagnottes réelles) :</span>
+                                    <span class="text-tb-champagne">Mode test visuel :</span>
                                     <div class="flex gap-2">
                                         <button onclick="triggerGiftCelebration('TEST_OVERLAY')" class="px-3 py-1.5 rounded-lg bg-tb-charcoal border border-tb-gold/40 text-tb-goldlight font-display text-xs font-black uppercase cursor-pointer">TEST POPUP OBS</button>
                                         <button onclick="hostResetPots()" class="px-3 py-1.5 rounded-lg bg-tb-deepred/60 border border-tb-crimson text-tb-ivory font-display text-xs font-black uppercase cursor-pointer">RÉINITIALISER (0 €)</button>
@@ -850,7 +807,6 @@
                         </div>
                     </div>
 
-                    <!-- INTERACTION TB-COINS (!gift) -->
                     <div class="flex flex-wrap items-center justify-between gap-3 bg-tb-deepred/35 border border-tb-gold/35 rounded-xl p-4">
                         <div class="text-xs">
                             <span class="font-display font-black uppercase text-tb-goldlight">SOUHAITER UN JOYEUX ANNIVERSAIRE EN DIRECT :</span>
@@ -862,14 +818,10 @@
                     </div>
                 </div>
 
-                <!-- FORMULAIRE D'INSCRIPTION ABONNÉ / INITIATEUR -->
-                <div class="lg:col-span-5 tb-glass rounded-2xl p-6 md:p-8 border border-tb-gold/45 shadow-xl space-y-5">
+                <div class="lg:col-span-5 tb-glass rounded-2xl p-6 md:p-8 border border-tb-gold/45 space-y-5">
                     <div>
                         <span class="font-display text-xs font-black uppercase tracking-widest text-tb-gold">ESPACE ABONNÉ & SPONSORING</span>
                         <h3 class="font-display text-2xl font-black uppercase gold-text-gradient mt-0.5">PROGRAMMER MA DATE & MA CAGNOTTE</h3>
-                        <p class="font-sans text-xs text-tb-champagne mt-1">
-                            Choisis la fête, le prénom du concerné, la date, l'horaire souhaité pour le déclenchement OBS et les objectifs de cagnottes.
-                        </p>
                     </div>
 
                     <div class="space-y-3.5">
@@ -885,7 +837,7 @@
                             </div>
                             <div>
                                 <label class="block font-display text-xs font-bold uppercase text-tb-champagne mb-1">PRÉNOM / PSEUDO CONCERNÉ</label>
-                                <input type="text" id="occInputName" placeholder="Ex: Yann, Nina, Pyramide..." class="tb-input" />
+                                <input type="text" id="occInputName" placeholder="Ex: Yann, Nina..." class="tb-input" />
                             </div>
                         </div>
 
@@ -895,14 +847,14 @@
                                 <input type="date" id="occInputDate" class="tb-input" />
                             </div>
                             <div>
-                                <label class="block font-display text-xs font-bold uppercase text-tb-champagne mb-1">HORAIRE CHOISI (DÉCLENCHEMENT)</label>
+                                <label class="block font-display text-xs font-bold uppercase text-tb-champagne mb-1">HORAIRE CHOISI</label>
                                 <input type="time" id="occInputTime" value="21:00" class="tb-input" />
                             </div>
                         </div>
 
                         <div>
                             <label class="block font-display text-xs font-bold uppercase text-tb-champagne mb-1">MESSAGE / DÉDICACE POUR L'OVERLAY</label>
-                            <input type="text" id="occInputMessage" placeholder="Ex: Joyeux anniversaire ! Ce soir on fête ça ensemble !" class="tb-input" />
+                            <input type="text" id="occInputMessage" placeholder="Ex: Joyeux anniversaire !" class="tb-input" />
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -911,43 +863,42 @@
                                 <input type="number" id="occInputLiveGoal" min="0" value="100" class="tb-input" />
                             </div>
                             <div>
-                                <label class="block font-display text-xs font-bold uppercase text-tb-champagne mb-1">OBJECTIF CADEAU / BON D'ACHAT (€)</label>
+                                <label class="block font-display text-xs font-bold uppercase text-tb-champagne mb-1">OBJECTIF CADEAU (€)</label>
                                 <input type="number" id="occInputGiftGoal" min="0" value="50" class="tb-input" />
                             </div>
                         </div>
 
                         <div>
-                            <label class="block font-display text-xs font-bold uppercase text-tb-champagne mb-1">SOUHAIT CADEAU (BON D'ACHAT, VINYLE, JEU...)</label>
-                            <input type="text" id="occInputGiftWish" placeholder="Ex: Bon d'achat Bandcamp / Steam / Livre" class="tb-input" />
+                            <label class="block font-display text-xs font-bold uppercase text-tb-champagne mb-1">SOUHAIT CADEAU</label>
+                            <input type="text" id="occInputGiftWish" placeholder="Ex: Bon d'achat Bandcamp" class="tb-input" />
                         </div>
 
-                        <button onclick="saveOccasionEvent()" class="btn-gold w-full py-3.5 rounded-xl font-display text-base font-black uppercase tracking-wider cursor-pointer shadow-lg">
+                        <button onclick="saveOccasionEvent()" class="btn-gold w-full py-3.5 rounded-xl font-display text-base font-black uppercase tracking-wider cursor-pointer">
                             ENREGISTRER & ACTIVER LE COMPTE À REBOURS
                         </button>
                     </div>
                 </div>
             </div>
 
-            <!-- CALENDRIER / FILE DES PROCHAINES OCCASIONS -->
-            <div class="tb-glass rounded-2xl p-6 md:p-8 border border-tb-gold/45 shadow-xl space-y-4">
+            <div class="tb-glass rounded-2xl p-6 md:p-8 border border-tb-gold/45 space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <h3 class="font-display text-2xl font-black uppercase gold-text-gradient">CALENDRIER DES CÉLÉBRATIONS INSCRITES</h3>
-                    <span class="font-sans text-xs text-tb-champagne">Cliquez sur « Mettre à la une » pour basculer l'overlay OBS sur un abonné</span>
+                    <span class="font-sans text-xs text-tb-champagne">Cliquez sur « Mettre à la une » pour basculer l'overlay OBS</span>
                 </div>
                 <div id="occasionsQueueList" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
             </div>
         </section>
 
-        <!-- TAB 5: TRAVEL -->
+        <!-- TAB 6: TRAVEL -->
         <section id="content-travel" class="space-y-8 hidden">
-            <div class="tb-glass rounded-2xl p-6 md:p-8 border border-tb-gold/50 shadow-2xl space-y-3">
+            <div class="tb-glass rounded-2xl p-6 md:p-8 border border-tb-gold/50 space-y-3">
                 <h2 class="font-display text-3xl font-black uppercase gold-text-gradient tracking-wide" data-i18n="travel_heading">BONS PLANS VOYAGE & PARTENARIATS</h2>
                 <p class="font-sans text-sm text-tb-champagne" data-i18n="travel_desc">
                     Explorez et planifiez vos déplacements et séjours sélectionnés pour la communauté de The Beyond Show.
                 </p>
             </div>
 
-            <div class="tb-glass rounded-2xl p-6 md:p-8 border border-tb-gold/45 shadow-xl space-y-6">
+            <div class="tb-glass rounded-2xl p-6 md:p-8 border border-tb-gold/45 space-y-6">
                 <h3 class="font-display text-xl font-black uppercase gold-text-gradient" data-i18n="travel_search_title">🔍 COMPARATEUR DE VOYAGE RAPIDE</h3>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     <div>
@@ -996,9 +947,9 @@
             </div>
         </section>
 
-        <!-- TAB 6: LEADERBOARD -->
+        <!-- TAB 7: LEADERBOARD -->
         <section id="content-leaderboard" class="space-y-8 hidden">
-            <div class="tb-glass rounded-2xl overflow-hidden border border-tb-gold/45 shadow-2xl">
+            <div class="tb-glass rounded-2xl overflow-hidden border border-tb-gold/45">
                 <div class="p-5 border-b border-tb-gold/30">
                     <h3 class="font-display text-xl font-black uppercase gold-text-gradient" data-i18n="lb_title">CLASSEMENT COMMUNAUTAIRE</h3>
                 </div>
@@ -1018,8 +969,8 @@
     </main>
 
     <!-- REWARD MODAL -->
-    <div id="rewardModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
-        <div class="tb-glass rounded-2xl max-w-sm w-full p-6 text-center border-2 border-tb-gold shadow-2xl space-y-4">
+    <div id="rewardModal" class="fixed inset-0 z-50 bg-black/80 hidden flex items-center justify-center p-4">
+        <div class="tb-glass rounded-2xl max-w-sm w-full p-6 text-center border-2 border-tb-gold space-y-4">
             <div id="rewardModalIcon" class="text-3xl">🏆</div>
             <h3 id="rewardModalTitle" class="font-display text-2xl font-black uppercase gold-text-gradient">SUCCÈS</h3>
             <p id="rewardModalDesc" class="text-sm text-tb-champagne">Opération réussie !</p>
@@ -1027,7 +978,6 @@
         </div>
     </div>
 
-    <!-- SCRIPT -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getDatabase, ref, onValue, update, push, runTransaction } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
@@ -1049,13 +999,30 @@
         const REDIRECT_URI = "https://teebeeshow-cloud.github.io/tbshow/";
         const WORKER_URL = "https://nameless-base-1ca1.teebeeshow.workers.dev";
 
-        // Dictionnaire Bilingue Complet (FR / EN)
+        function escapeHtml(value) {
+            return String(value ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function safeUrl(rawUrl, fallback = "https://bandcamp.com") {
+            try {
+                const parsed = new URL(String(rawUrl || ""));
+                if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+                    return parsed.toString();
+                }
+            } catch (e) {}
+            return fallback;
+        }
+
         const i18n = {
             fr: {
                 subtitle: "OFFICIAL COMMUNITY HUB // COFFRE DIMENSIONNEL",
                 tab_hunt: "ROUE DE LA CHASSE & RELIQUES",
                 tab_live: "LIVE & LISTENING",
-                tab_occasions: "BIRTHDAYS & OCCASIONS",
                 tab_occasions: "ANNIV & OCCASIONS",
                 tab_games: "ARÈNE DES MINI-JEUX",
                 tab_ecolab: "TERRA 4.0 // ECO-LAB",
@@ -1077,7 +1044,7 @@
                 live_title: "DIRECTS, CHAÎNES OFFICIELLES & LISTENING PARTY",
                 live_desc: "Suivez les émissions en direct sur Kick, retrouvez nos 3 canaux officiels et rejoignez les sessions d'écoute collectives Bandcamp.",
                 live_copy_hub: "COPIER LE LIEN DU HUB",
-                ch_kick_desc: "Talk-shows en direct, interactive chat (!hunt, !attack, !eco) et connexion OAuth officielle.",
+                ch_kick_desc: "Talk-shows en direct, chat interactif (!hunt, !attack, !eco) et connexion OAuth officielle.",
                 ch_open_kick: "OUVRIR KICK ↗",
                 ch_yt_desc: "Rediffusions intégrales, extraits thématiques, philosophie, technologie et diffusions simultanées.",
                 ch_open_yt: "OUVRIR YOUTUBE ↗",
@@ -1104,7 +1071,7 @@
                 eco_badge: "DU VIRTUEL AU RÉEL // INITIATIVE FONDATRICE",
                 eco_obs_status: "● SYNC OBS & CHAT (!eco) ACTIF",
                 eco_title: "PROJET ECO-SYSTEM 4.0 — MICRO-FERME AUTONOME",
-                eco_desc: "Conçu comme un laboratoire d'ingénierie durable et bio-intensive, Eco-System 4.0 relie notre communauté numérique à un actif agricole réel. Participez à l'amorçage via vos TB-Coins en direct sur le stream ou manifestez votre intention d'apport en numéraire pour la future Société par Actions (SPA).",
+                eco_desc: "Conçu comme un laboratoire d'ingénierie durable et bio-intensive, Eco-System 4.0 relie notre communauté numérique à un actif agricole réel.",
                 eco_stat_sqm: "SURFACE BIO-INTENSIVE SOUTENUE",
                 eco_stat_sqm_sub: "100 TB-Coins = 1 m² activé en live",
                 eco_stat_capital: "INTENTIONS D'APPORT NUMÉRAIRE",
@@ -1112,13 +1079,13 @@
                 eco_stat_backers: "PIONNIERS & PARTENAIRES INSCRITS",
                 eco_stat_backers_sub: "Registre préparatoire Société par Actions",
                 eco_live_title: "1. ENGAGEMENT COMMUNAUTAIRE & ALERTE OBS",
-                eco_live_desc: "Convertissez vos TB-Coins gratuits pour débloquer des parcelles virtuelles et déclencher une alerte visuelle en direct sur l'overlay OBS du stream (ou tapez !eco dans le chat Kick).",
+                eco_live_desc: "Convertissez vos TB-Coins gratuits pour débloquer des parcelles virtuelles et déclencher une alerte visuelle sur l'overlay OBS.",
                 eco_rule_title: "Règle de transparence :",
-                eco_rule_desc: "Les TB-Coins sont des points de fidélité gratuits sans valeur monétaire légale. Ils vous confèrent un statut de Pionnier et un accès prioritaire (Whitelist) lors de l'ouverture du capital.",
+                eco_rule_desc: "Les TB-Coins sont des points de fidélité gratuits sans valeur monétaire légale.",
                 eco_btn_coins: "ACTIVER 1 m² AVEC 100 TB-COINS (TRIGGER OBS)",
                 eco_spa_badge: "FUTUR ACTIONNARIAT (SPA)",
                 eco_cap_title: "2. REGISTRE D'INTENTION EN NUMÉRAIRE (€)",
-                eco_cap_desc: "Vous souhaitez participer au capital réel de la future société d'exploitation (particulier ou partenaire stratégique) ? Enregistrez votre intention d'apport en numéraire (50 € par part indicative).",
+                eco_cap_desc: "Enregistrez votre intention d'apport en numéraire (50 € par part indicative).",
                 eco_label_shares: "NOMBRE DE PARTS (50 € / PART)",
                 eco_label_total: "APPORT INDICATIF (€)",
                 eco_label_contact: "EMAIL OU CONTACT PARTENAIRE",
@@ -1154,7 +1121,6 @@
                 subtitle: "OFFICIAL COMMUNITY HUB // DIMENSIONAL VAULT",
                 tab_hunt: "THE HUNT WHEEL & RELICS",
                 tab_live: "LIVE & LISTENING",
-                tab_occasions: "BIRTHDAYS & OCCASIONS",
                 tab_occasions: "ANNIV & OCCASIONS",
                 tab_games: "MINI-GAMES ARENA",
                 tab_ecolab: "TERRA 4.0 // ECO-LAB",
@@ -1203,7 +1169,7 @@
                 eco_badge: "VIRTUAL TO REALITY // FOUNDING INITIATIVE",
                 eco_obs_status: "● LIVE OBS & CHAT (!eco) SYNC ACTIVE",
                 eco_title: "ECO-SYSTEM 4.0 PROJECT — AUTONOMOUS MICRO-FARM",
-                eco_desc: "Engineered as a sustainable bio-intensive laboratory, Eco-System 4.0 connects our digital community to a real agricultural asset. Support seed milestones with TB-Coins live on stream or register your cash equity intent for the upcoming Joint-Stock Company.",
+                eco_desc: "Engineered as a sustainable bio-intensive laboratory, Eco-System 4.0 connects our digital community to a real agricultural asset.",
                 eco_stat_sqm: "BIO-INTENSIVE AREA SUPPORTED",
                 eco_stat_sqm_sub: "100 TB-Coins = 1 m² activated live",
                 eco_stat_capital: "CASH EQUITY INTENTS",
@@ -1211,13 +1177,13 @@
                 eco_stat_backers: "REGISTERED PIONEERS & PARTNERS",
                 eco_stat_backers_sub: "Preparatory Joint-Stock Registry",
                 eco_live_title: "1. COMMUNITY ENGAGEMENT & OBS ALERT",
-                eco_live_desc: "Convert your free TB-Coins to unlock virtual plots and trigger a live visual alert on the stream's OBS overlay (or type !eco in Kick chat).",
+                eco_live_desc: "Convert your free TB-Coins to unlock virtual plots and trigger a live visual alert on the stream's OBS overlay.",
                 eco_rule_title: "Transparency Rule:",
-                eco_rule_desc: "TB-Coins are free loyalty points with no legal monetary value. They grant Pioneer status and Whitelist priority when equity opens.",
+                eco_rule_desc: "TB-Coins are free loyalty points with no legal monetary value.",
                 eco_btn_coins: "ACTIVATE 1 m² WITH 100 TB-COINS (OBS TRIGGER)",
                 eco_spa_badge: "FUTURE EQUITY (JOINT-STOCK)",
                 eco_cap_title: "2. CASH SUBSCRIPTION INTENT REGISTRY (€)",
-                eco_cap_desc: "Want to participate in the real capital of the operating company (individual or strategic partner)? Register your cash contribution intent (€50 per indicative share).",
+                eco_cap_desc: "Register your cash contribution intent (€50 per indicative share).",
                 eco_label_shares: "NUMBER OF SHARES (€50 / SHARE)",
                 eco_label_total: "INDICATIVE CONTRIBUTION (€)",
                 eco_label_contact: "EMAIL OR PARTNER CONTACT",
@@ -1254,21 +1220,28 @@
         let currentLang = localStorage.getItem("tb_hub_lang") || "fr";
 
         window.setLanguage = function(lang) {
-            currentLang = lang;
-            localStorage.setItem("tb_hub_lang", lang);
-            document.getElementById("langBtn-fr").classList.toggle("active", lang === "fr");
-            document.getElementById("langBtn-en").classList.toggle("active", lang === "en");
+            currentLang = lang === "en" ? "en" : "fr";
+            localStorage.setItem("tb_hub_lang", currentLang);
+            document.getElementById("langBtn-fr").classList.toggle("active", currentLang === "fr");
+            document.getElementById("langBtn-en").classList.toggle("active", currentLang === "en");
 
             document.querySelectorAll("[data-i18n]").forEach(el => {
                 const key = el.getAttribute("data-i18n");
-                if (i18n[lang][key]) el.innerText = i18n[lang][key];
+                if (i18n[currentLang][key]) el.innerText = i18n[currentLang][key];
             });
         };
 
-        // Audio & SFX Setup
         let isAudioMuted = localStorage.getItem("tb_hub_muted") === "true";
         let audioCtx = null;
-        try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) {}
+        function ensureAudioCtx() {
+            if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx && audioCtx.state === "suspended") {
+                audioCtx.resume().catch(() => {});
+            }
+            return audioCtx;
+        }
 
         window.toggleAudioMute = function() {
             isAudioMuted = !isAudioMuted;
@@ -1278,6 +1251,7 @@
 
         function updateAudioButtonUI() {
             const btn = document.getElementById("audioToggleBtn");
+            if (!btn) return;
             if (isAudioMuted) {
                 btn.classList.add("muted");
                 document.getElementById("audioIcon").innerText = "🔇";
@@ -1290,22 +1264,23 @@
         }
 
         function playSound(type) {
-            if (isAudioMuted || !audioCtx) return;
-            if (audioCtx.state === 'suspended') audioCtx.resume();
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
+            if (isAudioMuted) return;
+            const ctx = ensureAudioCtx();
+            if (!ctx) return;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
             osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            const now = audioCtx.currentTime;
-            if (type === 'spin_click') {
-                osc.type = 'triangle';
+            gain.connect(ctx.destination);
+            const now = ctx.currentTime;
+            if (type === "spin_click") {
+                osc.type = "triangle";
                 osc.frequency.setValueAtTime(320, now);
                 osc.frequency.exponentialRampToValueAtTime(120, now + 0.05);
                 gain.gain.setValueAtTime(0.1, now);
                 gain.gain.linearRampToValueAtTime(0.01, now + 0.05);
                 osc.start(now); osc.stop(now + 0.05);
-            } else if (type === 'coin_win') {
-                osc.type = 'sine';
+            } else if (type === "coin_win") {
+                osc.type = "sine";
                 osc.frequency.setValueAtTime(587.33, now);
                 osc.frequency.setValueAtTime(880, now + 0.08);
                 gain.gain.setValueAtTime(0.12, now);
@@ -1321,7 +1296,7 @@
             if (snap.val() === true) {
                 if (el) el.innerText = "DATABASE ONLINE";
                 if (badge) badge.className = "px-2.5 py-1 text-xs font-display font-black tracking-widest uppercase rounded bg-tb-obsidian text-emerald-400 border border-emerald-500/60 flex items-center gap-1.5 select-none";
-                if (dot) dot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
+                if (dot) dot.className = "w-2 h-2 rounded-full bg-emerald-400";
             } else {
                 if (el) el.innerText = "LOCAL VAULT";
                 if (badge) badge.className = "px-2.5 py-1 text-xs font-display font-black tracking-widest uppercase rounded bg-tb-deepred text-tb-goldlight border border-tb-crimson flex items-center gap-1.5 select-none";
@@ -1329,7 +1304,6 @@
             }
         });
 
-        // STATUT LIVE KICK (WORKER + FIREBASE REALTIME)
         function applyStreamBadgeUI(isLive) {
             const badge = document.getElementById("streamStatusBadge");
             const dot = document.getElementById("streamStatusDot");
@@ -1337,12 +1311,12 @@
             const kickCardStatus = document.getElementById("kickChannelCardStatus");
 
             if (isLive) {
-                badge.className = "px-2.5 py-1 text-xs font-display font-black tracking-widest uppercase rounded bg-tb-obsidian text-tb-kick border border-tb-kick/60 flex items-center gap-1.5 select-none shadow-[0_0_10px_rgba(83,252,24,0.3)] cursor-pointer";
-                dot.className = "w-2 h-2 rounded-full bg-tb-kick animate-ping";
+                badge.className = "px-2.5 py-1 text-xs font-display font-black tracking-widest uppercase rounded bg-tb-obsidian text-tb-kick border border-tb-kick/60 flex items-center gap-1.5 select-none cursor-pointer";
+                dot.className = "w-2 h-2 rounded-full bg-tb-kick";
                 text.innerText = "STREAM ONLINE";
                 if (kickCardStatus) {
                     kickCardStatus.innerText = "● EN DIRECT MAINTENANT";
-                    kickCardStatus.className = "font-display text-xs font-black text-tb-kick uppercase animate-pulse";
+                    kickCardStatus.className = "font-display text-xs font-black text-tb-kick uppercase";
                 }
             } else {
                 badge.className = "px-2.5 py-1 text-xs font-display font-black tracking-widest uppercase rounded bg-tb-charcoal text-tb-champagne border border-tb-gold/30 flex items-center gap-1.5 select-none cursor-pointer";
@@ -1355,49 +1329,24 @@
             }
         }
 
-        async function checkKickLiveStatus() {
-            try {
-                const response = await fetch(`${WORKER_URL}/status`, { cache: "no-store" });
-                const data = await response.json();
-                applyStreamBadgeUI(Boolean(data && data.is_live === true));
-            } catch (e) {
-                console.warn("Erreur vérification live via Worker :", e);
-            }
-        }
-
         onValue(ref(db, "tbshow/stream/is_live"), (snap) => {
             if (snap.exists()) {
                 applyStreamBadgeUI(snap.val() === true);
             }
         });
 
-        // LECTEUR MULTI-FLUX À LA DEMANDE (KICK / YOUTUBE)
         window.loadStreamPlayer = function(platform) {
             const container = document.getElementById("streamPlayerContainer");
             if (!container) return;
 
             if (platform === "kick") {
-                container.innerHTML = `
-                    <iframe
-                        src="https://player.kick.com/tbshow"
-                        class="w-full h-full border-0"
-                        allowfullscreen="true"
-                        scrolling="no">
-                    </iframe>
-                `;
+                container.innerHTML = `<iframe src="https://player.kick.com/tbshow" class="w-full h-full border-0" allowfullscreen="true" scrolling="no"></iframe>`;
             } else if (platform === "youtube") {
-                const rawId = (document.getElementById("youtubeEmbedIdInput")?.value || "").trim();
+                const rawId = (document.getElementById("youtubeEmbedIdInput")?.value || "").trim().replace(/[^a-zA-Z0-9_-]/g, "");
                 const embedSrc = rawId
                     ? `https://www.youtube.com/embed/${encodeURIComponent(rawId)}?autoplay=1`
                     : `https://www.youtube.com/embed?listType=user_uploads&list=tbshow`;
-                container.innerHTML = `
-                    <iframe
-                        src="${embedSrc}"
-                        class="w-full h-full border-0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowfullscreen>
-                    </iframe>
-                `;
+                container.innerHTML = `<iframe src="${embedSrc}" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
             }
         };
 
@@ -1414,14 +1363,14 @@
         };
 
         window.copyShareLink = function(link) {
-            navigator.clipboard?.writeText(link).then(() => {
-                showRewardModal("LIEN COPIÉ", `Lien copié dans le presse-papiers : ${link}`, "📋");
+            const cleanLink = safeUrl(link, "https://teebeeshow-cloud.github.io/tbshow/");
+            navigator.clipboard?.writeText(cleanLink).then(() => {
+                showRewardModal("LIEN COPIÉ", `Lien copié dans le presse-papiers : ${cleanLink}`, "📋");
             }).catch(() => {
-                showRewardModal("LIEN DU SHOW", link, "🔗");
+                showRewardModal("LIEN DU SHOW", cleanLink, "🔗");
             });
         };
 
-        // BANDCAMP LISTENING PARTY (FIREBASE SYNC HUB + OBS)
         let currentLpUrl = "https://bandcamp.com";
 
         onValue(ref(db, "tbshow/listening_party"), (snap) => {
@@ -1434,7 +1383,7 @@
                 embed_id: ""
             };
 
-            currentLpUrl = lp.url || "https://bandcamp.com";
+            currentLpUrl = safeUrl(lp.url, "https://bandcamp.com");
 
             const titleEl = document.getElementById("lpDisplayTitle");
             const artistEl = document.getElementById("lpDisplayArtist");
@@ -1452,7 +1401,7 @@
             if (pillEl) {
                 if (lp.status === "LIVE") {
                     pillEl.innerText = "🔴 ON AIR // LIVE";
-                    pillEl.className = "px-2.5 py-0.5 rounded bg-tb-mythic/20 text-tb-mythic border border-tb-mythic font-display text-xs font-black uppercase animate-pulse";
+                    pillEl.className = "px-2.5 py-0.5 rounded bg-tb-mythic/20 text-tb-mythic border border-tb-mythic font-display text-xs font-black uppercase";
                 } else if (lp.status === "UPCOMING") {
                     pillEl.innerText = "🟡 À VENIR";
                     pillEl.className = "px-2.5 py-0.5 rounded bg-tb-gold/20 text-tb-goldlight border border-tb-gold/50 font-display text-xs font-black uppercase";
@@ -1462,27 +1411,13 @@
                 }
             }
 
-            // Pré-remplit les champs admin s'ils sont vides
-            const inStatus = document.getElementById("lpInputStatus");
-            const inTitle = document.getElementById("lpInputTitle");
-            const inArtist = document.getElementById("lpInputArtist");
-            const inSched = document.getElementById("lpInputSchedule");
-            const inUrl = document.getElementById("lpInputUrl");
-            const inEmbed = document.getElementById("lpInputEmbedId");
-            if (inStatus && !inStatus.dataset.dirty) inStatus.value = lp.status || "UPCOMING";
-            if (inTitle && !inTitle.value) inTitle.value = lp.title || "";
-            if (inArtist && !inArtist.value) inArtist.value = lp.artist || "";
-            if (inSched && !inSched.value) inSched.value = lp.schedule || "";
-            if (inUrl && !inUrl.value) inUrl.value = lp.url || "";
-            if (inEmbed && !inEmbed.value) inEmbed.value = lp.embed_id || "";
-
-            // Affichage du lecteur intégré Bandcamp si un embed_id numérique est fourni
             const cleanEmbedId = String(lp.embed_id || "").replace(/[^0-9]/g, "");
             if (cleanEmbedId && embedWrap && iframeEl) {
                 const targetSrc = `https://bandcamp.com/EmbeddedPlayer/album=${cleanEmbedId}/size=large/bgcol=181a1b/linkcol=d4af37/tracklist=false/artwork=small/transparent=true/`;
                 if (iframeEl.src !== targetSrc) iframeEl.src = targetSrc;
                 embedWrap.classList.remove("hidden");
             } else if (embedWrap) {
+                if (iframeEl && iframeEl.src) iframeEl.removeAttribute("src");
                 embedWrap.classList.add("hidden");
             }
         });
@@ -1490,11 +1425,11 @@
         window.saveListeningPartySettings = function() {
             const payload = {
                 status: document.getElementById("lpInputStatus").value,
-                title: document.getElementById("lpInputTitle").value.trim() || "SESSION D'ÉCOUTE COLLECTIVE — THE BEYOND SHOW",
-                artist: document.getElementById("lpInputArtist").value.trim() || "THE BEYOND SHOW",
-                schedule: document.getElementById("lpInputSchedule").value.trim() || "En direct sur Bandcamp",
-                url: document.getElementById("lpInputUrl").value.trim() || "https://bandcamp.com",
-                embed_id: document.getElementById("lpInputEmbedId").value.trim(),
+                title: (document.getElementById("lpInputTitle").value || "").trim().slice(0, 100) || "SESSION D'ÉCOUTE COLLECTIVE — THE BEYOND SHOW",
+                artist: (document.getElementById("lpInputArtist").value || "").trim().slice(0, 80) || "THE BEYOND SHOW",
+                schedule: (document.getElementById("lpInputSchedule").value || "").trim().slice(0, 80) || "En direct sur Bandcamp",
+                url: safeUrl(document.getElementById("lpInputUrl").value, "https://bandcamp.com"),
+                embed_id: String(document.getElementById("lpInputEmbedId").value || "").replace(/[^0-9]/g, "").slice(0, 20),
                 updated_at: Date.now()
             };
 
@@ -1524,6 +1459,7 @@
         ];
 
         let currentFilter = "ALL";
+        let latestUsersSnapshot = null;
 
         let userState = {
             id: null,
@@ -1540,7 +1476,7 @@
             if (current) {
                 userState = { ...userState, ...JSON.parse(current) };
             }
-        } catch(e) {}
+        } catch (e) {}
 
         window.switchTab = function(tabId) {
             ["hunt", "live", "minigames", "ecolab", "occasions", "travel", "leaderboard"].forEach(id => {
@@ -1553,11 +1489,9 @@
             const targetBtn = document.getElementById(`tabBtn-${tabId}`);
             if (targetSec) targetSec.classList.remove("hidden");
             if (targetBtn) targetBtn.classList.add("active");
-            if (tabId === 'leaderboard') renderLeaderboard();
+            if (tabId === "leaderboard") renderLeaderboard();
         };
 
-        
-        // --- ANNIV & OCCASIONS (COMPTE À REBOURS + DOUBLE CAGNOTTE + SYNC OBS !gift) ---
         let activeOccasionData = null;
         let occasionCountdownTimer = null;
 
@@ -1604,15 +1538,16 @@
         });
 
         function startOccasionCountdown() {
-            if (occasionCountdownTimer) clearInterval(occasionCountdownTimer);
+            if (occasionCountdownTimer) {
+                clearInterval(occasionCountdownTimer);
+                occasionCountdownTimer = null;
+            }
 
             function tick() {
                 if (!activeOccasionData || !activeOccasionData.date) return;
                 const timeStr = activeOccasionData.time || "21:00";
                 const targetTs = new Date(`${activeOccasionData.date}T${timeStr}:00`).getTime();
-                const now = Date.now();
-                const diff = targetTs - now;
-
+                const diff = targetTs - Date.now();
                 const badge = document.getElementById("occLiveStatusBadge");
 
                 if (isNaN(targetTs) || diff <= 0) {
@@ -1622,7 +1557,7 @@
                     document.getElementById("cdSeconds").innerText = "00";
                     if (badge) {
                         badge.innerText = "🎉 JOUR J // ON AIR !";
-                        badge.className = "px-2.5 py-1 rounded bg-tb-mythic/25 text-tb-mythic border border-tb-mythic font-display text-xs font-black uppercase animate-pulse";
+                        badge.className = "px-2.5 py-1 rounded bg-tb-mythic/25 text-tb-mythic border border-tb-mythic font-display text-xs font-black uppercase";
                     }
                     return;
                 }
@@ -1647,14 +1582,14 @@
         }
 
         window.saveOccasionEvent = function() {
-            const name = document.getElementById("occInputName").value.trim() || userState.username || "Abonné TB Show";
+            const name = (document.getElementById("occInputName").value || "").trim().slice(0, 60) || userState.username || "Abonné TB Show";
             const type = document.getElementById("occInputType").value;
             const date = document.getElementById("occInputDate").value || new Date().toISOString().split("T")[0];
             const time = document.getElementById("occInputTime").value || "21:00";
-            const message = document.getElementById("occInputMessage").value.trim() || `Joyeux anniversaire ${name} !`;
+            const message = (document.getElementById("occInputMessage").value || "").trim().slice(0, 140) || `Joyeux anniversaire ${name} !`;
             const liveGoal = Math.max(0, Number(document.getElementById("occInputLiveGoal").value) || 100);
             const giftGoal = Math.max(0, Number(document.getElementById("occInputGiftGoal").value) || 50);
-            const giftWish = document.getElementById("occInputGiftWish").value.trim() || "Bon d'achat / Cadeau communautaire";
+            const giftWish = (document.getElementById("occInputGiftWish").value || "").trim().slice(0, 80) || "Bon d'achat / Cadeau communautaire";
 
             const payload = {
                 type,
@@ -1671,7 +1606,6 @@
                 updated_at: Date.now()
             };
 
-            // 1. Mettre à la une + enregistrer dans la liste des occasions
             update(ref(db, "tbshow/occasions/active"), payload);
             push(ref(db, "tbshow/occasions/queue"), payload);
 
@@ -1685,7 +1619,7 @@
         window.unlockHostPotControls = function() {
             const entered = (document.getElementById("hostPotPinInput")?.value || "").trim();
             if (entered !== HOST_POT_PIN) {
-                showRewardModal("PIN INCORRECT", "Code PIN hôte invalide (PIN par défaut : 2026).", "🔒");
+                showRewardModal("PIN INCORRECT", "Code PIN hôte invalide.", "🔒");
                 return;
             }
             isHostPotUnlocked = true;
@@ -1719,7 +1653,7 @@
             }
 
             const donorInput = document.getElementById("hostDonorNameInput");
-            const donorName = (donorInput?.value || "").trim() || "Donateur Streamlabs";
+            const donorName = (donorInput?.value || "").trim().slice(0, 50) || "Donateur Streamlabs";
             const honoreeName = activeOccasionData?.name || "la célébration";
             const field = potType === "live" ? "live_current" : "gift_current";
 
@@ -1788,9 +1722,9 @@
                 return `
                     <div class="py-2 flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2 min-w-0">
-                            <span class="text-[10px] text-tb-champagne font-mono">${timeStr}</span>
+                            <span class="text-[10px] text-tb-champagne font-mono">${escapeHtml(timeStr)}</span>
                             <span class="px-1.5 py-0.5 rounded border text-[10px] font-display font-black uppercase ${badgeClass}">${badgeLabel}</span>
-                            <span class="font-bold text-tb-ivory truncate">${item.donor || "Donateur"}</span>
+                            <span class="font-bold text-tb-ivory truncate">${escapeHtml(item.donor || "Donateur")}</span>
                         </div>
                         <span class="font-display font-black text-emerald-400 whitespace-nowrap">+${Number(item.amount || 0).toLocaleString()} €</span>
                     </div>
@@ -1815,10 +1749,10 @@
             const targetName = activeOccasionData?.name || "la Communauté";
             const occType = activeOccasionData?.type || "ANNIVERSAIRE";
             update(ref(db, "tbshow/occasions/trigger"), {
-                sender: senderName || "TB Show",
-                honoree: targetName,
-                type: occType,
-                message: activeOccasionData?.message || `Joyeux anniversaire ${targetName} !`,
+                sender: String(senderName || "TB Show").slice(0, 50),
+                honoree: String(targetName).slice(0, 60),
+                type: String(occType).slice(0, 40),
+                message: String(activeOccasionData?.message || `Joyeux anniversaire ${targetName} !`).slice(0, 140),
                 timestamp: Date.now()
             });
         };
@@ -1840,33 +1774,32 @@
                 card.innerHTML = `
                     <div>
                         <div class="flex items-center justify-between text-xs">
-                            <span class="font-display font-black uppercase text-tb-goldlight">${item.type || "ANNIVERSAIRE"}</span>
-                            <span class="text-tb-steelblue font-bold">${item.date || ""} • ${item.time || ""}</span>
+                            <span class="font-display font-black uppercase text-tb-goldlight">${escapeHtml(item.type || "ANNIVERSAIRE")}</span>
+                            <span class="text-tb-steelblue font-bold">${escapeHtml(item.date || "")} • ${escapeHtml(item.time || "")}</span>
                         </div>
-                        <h4 class="font-display text-xl font-black uppercase text-tb-ivory mt-1">${item.name || "Abonné"}</h4>
-                        <p class="font-sans text-xs text-tb-champagne mt-1 line-clamp-2">${item.message || ""}</p>
+                        <h4 class="font-display text-xl font-black uppercase text-tb-ivory mt-1">${escapeHtml(item.name || "Abonné")}</h4>
+                        <p class="font-sans text-xs text-tb-champagne mt-1 line-clamp-2">${escapeHtml(item.message || "")}</p>
                     </div>
-                    <button data-key="${key}" class="btn-crimson w-full py-2 rounded-lg font-display text-xs font-black uppercase cursor-pointer">
+                    <button class="btn-crimson w-full py-2 rounded-lg font-display text-xs font-black uppercase cursor-pointer">
                         METTRE À LA UNE (OBS)
                     </button>
                 `;
                 card.querySelector("button").onclick = () => {
                     update(ref(db, "tbshow/occasions/active"), { ...item, updated_at: Date.now() });
-                    showRewardModal("MIS À LA UNE", `${item.name} est maintenant affiché sur le Hub et l'overlay OBS !`, "✨");
+                    showRewardModal("MIS À LA UNE", `${item.name || "Abonné"} est maintenant affiché sur le Hub et l'overlay OBS !`, "✨");
                 };
                 listEl.appendChild(card);
             });
         });
 
-        // ECO-LAB LIVE STATS & ACTIONS
         onValue(ref(db, "tbshow/ecolab/stats"), (snap) => {
             const val = snap.val() || { sqm: 0, euros: 0, backers: 0 };
             const sqmEl = document.getElementById("ecoStatSqm");
             const eurEl = document.getElementById("ecoStatEuros");
             const bckEl = document.getElementById("ecoStatBackers");
-            if (sqmEl) sqmEl.innerText = (val.sqm || 0).toLocaleString();
-            if (eurEl) eurEl.innerText = (val.euros || 0).toLocaleString();
-            if (bckEl) bckEl.innerText = (val.backers || 0).toLocaleString();
+            if (sqmEl) sqmEl.innerText = (Number(val.sqm) || 0).toLocaleString();
+            if (eurEl) eurEl.innerText = (Number(val.euros) || 0).toLocaleString();
+            if (bckEl) bckEl.innerText = (Number(val.backers) || 0).toLocaleString();
         });
 
         window.pledgeEcoCoins = function() {
@@ -1877,18 +1810,18 @@
             userState.coins -= 100;
             saveProgress();
             refreshUI();
-            playSound('coin_win');
+            playSound("coin_win");
 
             runTransaction(ref(db, "tbshow/ecolab/stats"), (current) => {
                 const data = current || { sqm: 0, euros: 0, backers: 0 };
-                data.sqm = (data.sqm || 0) + 1;
+                data.sqm = (Number(data.sqm) || 0) + 1;
                 return data;
             });
 
             push(ref(db, "tbshow/ecolab/events"), {
                 type: "eco_pledge",
                 username: userState.username || "Pionnier",
-                avatar: userState.avatar,
+                avatar: safeUrl(userState.avatar, "https://assets.kick.com/images/user/default-profile.png"),
                 sqm: 1,
                 timestamp: Date.now()
             });
@@ -1897,36 +1830,36 @@
         };
 
         window.updateEcoEuroPreview = function() {
-            const shares = Math.max(1, parseInt(document.getElementById("ecoSharesInput").value) || 1);
+            const shares = Math.max(1, parseInt(document.getElementById("ecoSharesInput").value, 10) || 1);
             document.getElementById("ecoEuroPreview").innerText = (shares * 50).toLocaleString() + " €";
         };
 
         window.registerCapitalIntent = function() {
-            const shares = Math.max(1, parseInt(document.getElementById("ecoSharesInput").value) || 1);
-            const contact = document.getElementById("ecoContactInput").value.trim();
+            const shares = Math.max(1, parseInt(document.getElementById("ecoSharesInput").value, 10) || 1);
+            const contact = (document.getElementById("ecoContactInput").value || "").trim().slice(0, 100);
             if (!contact) {
-                showRewardModal("CONTACT REQUIS", "Veuillez renseigner une adresse email valide pour le registre d'intention SPA.", "✉️");
+                showRewardModal("CONTACT REQUIS", "Veuillez renseigner un contact valide pour le registre d'intention SPA.", "✉️");
                 return;
             }
             const amountEuros = shares * 50;
 
             push(ref(db, "tbshow/ecolab/backers"), {
                 username: userState.username || "Investisseur",
-                contact: contact,
-                shares: shares,
+                contact,
+                shares,
                 amount_euros: amountEuros,
                 timestamp: Date.now()
             });
 
             runTransaction(ref(db, "tbshow/ecolab/stats"), (current) => {
                 const data = current || { sqm: 0, euros: 0, backers: 0 };
-                data.euros = (data.euros || 0) + amountEuros;
-                data.backers = (data.backers || 0) + 1;
+                data.euros = (Number(data.euros) || 0) + amountEuros;
+                data.backers = (Number(data.backers) || 0) + 1;
                 return data;
             });
 
             document.getElementById("ecoContactInput").value = "";
-            playSound('coin_win');
+            playSound("coin_win");
             showRewardModal("INTENTION ENREGISTRÉE", `Souscription indicative de ${amountEuros} € (${shares} parts) inscrite au registre préparatoire SPA.`, "🏛️");
         };
 
@@ -1987,7 +1920,7 @@
 
         window.claimDailySupply = function() {
             userState.coins += 500;
-            playSound('coin_win');
+            playSound("coin_win");
             saveProgress();
             refreshUI();
             showRewardModal("SUPPLY", "+500 TB-Coins ajoutés !", "🎁");
@@ -1997,31 +1930,38 @@
             const orig = document.getElementById("travelOrigin").value;
             const dest = document.getElementById("travelDestination").value;
             const date = document.getElementById("travelDate").value;
-            showRewardModal("RECHERCHE LANCÉE", `Vol ${orig} ➔ ${dest} (${date || 'Date flexible'}) : Redirection vers Travelpayouts...`, "✈️");
+            showRewardModal("RECHERCHE LANCÉE", `Vol ${orig} ➔ ${dest} (${date || "Date flexible"}) : Redirection vers Travelpayouts...`, "✈️");
             setTimeout(() => {
-                window.open("https://www.travelpayouts.com", "_blank");
+                window.open("https://www.travelpayouts.com", "_blank", "noopener,noreferrer");
             }, 1200);
         };
 
+        function sanitizeDbKey(raw, fallback = "guest") {
+            return String(raw || fallback)
+                .trim()
+                .replace(/[^a-zA-Z0-9_-]/g, "_")
+                .slice(0, 64) || fallback;
+        }
+
         function saveProgress() {
             localStorage.setItem("tb_hub_user_v15", JSON.stringify(userState));
-            const uniqueKey = userState.id ? `user_${userState.id}` : `guest_${(userState.username || "Ahmed").replace(/\s+/g, '_')}`;
+            const uniqueKey = userState.id
+                ? `user_${sanitizeDbKey(userState.id)}`
+                : `guest_${sanitizeDbKey(userState.username || "Ahmed")}`;
             update(ref(db, "tbshow/users/" + uniqueKey), {
-                username: userState.username || "Ahmed Hakim Djendi",
-                avatar: userState.avatar,
-                coins: userState.coins,
-                total_spins: userState.total_spins,
+                username: String(userState.username || "Ahmed Hakim Djendi").slice(0, 50),
+                avatar: safeUrl(userState.avatar, "https://assets.kick.com/images/user/default-profile.png"),
+                coins: Number(userState.coins) || 0,
+                total_spins: Number(userState.total_spins) || 0,
                 collection: userState.collection || {}
             }).catch(e => console.warn(e));
         }
 
         function refreshUI() {
-            document.getElementById("headerCoins").innerText = userState.coins.toLocaleString();
+            document.getElementById("headerCoins").innerText = (Number(userState.coins) || 0).toLocaleString();
             document.getElementById("headerUsername").innerText = userState.username || "Ahmed Hakim Djendi";
-            if (userState.avatar) {
-                document.getElementById("headerUserAvatar").src = userState.avatar;
-            }
-            document.getElementById("statTotalSpins").innerText = userState.total_spins || 0;
+            document.getElementById("headerUserAvatar").src = safeUrl(userState.avatar, "https://assets.kick.com/images/user/default-profile.png");
+            document.getElementById("statTotalSpins").innerText = Number(userState.total_spins) || 0;
 
             const unlockedCount = Object.keys(userState.collection || {}).filter(k => userState.collection[k] > 0).length;
             document.getElementById("statRelicRatio").innerText = `${unlockedCount} / ${RELICS_CATALOG.length}`;
@@ -2057,79 +1997,77 @@
                 card.innerHTML = `
                     <div>
                         <div class="flex items-center justify-between mb-2.5">
-                            <span class="font-display text-xs font-bold text-tb-champagne">${item.code}</span>
-                            <span class="font-display text-[11px] font-black uppercase px-2 py-0.5 rounded bg-amber-900/50 text-amber-400">${item.rarity}</span>
+                            <span class="font-display text-xs font-bold text-tb-champagne">${escapeHtml(item.code)}</span>
+                            <span class="font-display text-[11px] font-black uppercase px-2 py-0.5 rounded bg-amber-900/50 text-amber-400">${escapeHtml(item.rarity)}</span>
                         </div>
                         <div class="text-3xl mb-2">${unlocked ? item.icon : "🔒"}</div>
-                        <h4 class="font-display text-lg font-black uppercase gold-text-gradient">${item.name}</h4>
-                        <p class="font-sans text-xs text-tb-champagne mt-1">${unlocked ? item.desc : "Scellé."}</p>
+                        <h4 class="font-display text-lg font-black uppercase gold-text-gradient">${escapeHtml(item.name)}</h4>
+                        <p class="font-sans text-xs text-tb-champagne mt-1">${unlocked ? escapeHtml(item.desc) : "Scellé."}</p>
                     </div>
                 `;
                 grid.appendChild(card);
             });
         }
 
+        onValue(ref(db, "tbshow/users"), (snapshot) => {
+            latestUsersSnapshot = snapshot.val();
+            if (!document.getElementById("content-leaderboard")?.classList.contains("hidden")) {
+                renderLeaderboard();
+            }
+        });
+
         function renderLeaderboard() {
             const tbody = document.getElementById("leaderboardBody");
             if (!tbody) return;
             tbody.innerHTML = "";
 
-            onValue(ref(db, "tbshow/users"), (snapshot) => {
-                tbody.innerHTML = "";
-                const data = snapshot.val();
-                let userMap = new Map();
+            const data = latestUsersSnapshot;
+            const userMap = new Map();
 
-                if (data) {
-                    Object.values(data).forEach(u => {
-                        const nameKey = (u.username || "Chasseur").trim().toLowerCase();
-                        const currentCoins = u.coins || 0;
-                        const currentRelics = u.collection ? Object.keys(u.collection).length : 0;
+            if (data) {
+                Object.values(data).forEach(u => {
+                    const nameKey = String(u.username || "Chasseur").trim().toLowerCase();
+                    const currentCoins = Number(u.coins) || 0;
+                    const currentRelics = u.collection ? Object.keys(u.collection).filter(k => u.collection[k] > 0).length : 0;
 
-                        if (!userMap.has(nameKey) || userMap.get(nameKey).coins < currentCoins) {
-                            userMap.set(nameKey, {
-                                username: u.username || "Chasseur",
-                                coins: currentCoins,
-                                relics: currentRelics,
-                                isYou: (u.username && userState.username && u.username.toLowerCase() === userState.username.toLowerCase())
-                            });
-                        }
-                    });
-                }
-
-                let activeList = Array.from(userMap.values());
-
-                const currentNameKey = (userState.username || "Ahmed Hakim Djendi").trim().toLowerCase();
-                if (!userMap.has(currentNameKey)) {
-                    activeList.push({
-                        username: userState.username || "Ahmed Hakim Djendi",
-                        coins: userState.coins,
-                        relics: Object.keys(userState.collection || {}).length,
-                        isYou: true
-                    });
-                }
-
-                activeList.sort((a, b) => b.coins - a.coins);
-
-                if (activeList.length === 0) {
-                    tbody.innerHTML = `<tr><td colspan="4" class="p-6 text-center text-tb-champagne font-sans text-sm">Aucun chasseur enregistré pour l'instant. Tournez la roue ou jouez pour ouvrir le classement !</td></tr>`;
-                    return;
-                }
-
-                activeList.forEach((entry, idx) => {
-                    const row = document.createElement("tr");
-                    row.className = entry.isYou ? "bg-tb-deepred/40 border-b border-tb-gold/30 font-bold" : "border-b border-tb-gold/15";
-                    row.innerHTML = `
-                        <td class="p-4 font-display text-tb-goldlight">#${idx + 1}</td>
-                        <td class="p-4 flex items-center gap-2">
-                            <span>${entry.username}</span>
-                            ${entry.isYou ? '<span class="text-[10px] bg-tb-gold text-tb-obsidian font-black px-1.5 py-0.5 rounded">VOUS</span>' : ''}
-                        </td>
-                        <td class="p-4 text-tb-champagne">${entry.relics} / 8</td>
-                        <td class="p-4 text-tb-goldlight font-display font-black">${entry.coins.toLocaleString()} TB</td>
-                    `;
-                    tbody.appendChild(row);
+                    if (!userMap.has(nameKey) || userMap.get(nameKey).coins < currentCoins) {
+                        userMap.set(nameKey, {
+                            username: u.username || "Chasseur",
+                            coins: currentCoins,
+                            relics: currentRelics,
+                            isYou: Boolean(u.username && userState.username && u.username.toLowerCase() === userState.username.toLowerCase())
+                        });
+                    }
                 });
-            }, { onlyOnce: true });
+            }
+
+            const activeList = Array.from(userMap.values());
+            const currentNameKey = String(userState.username || "Ahmed Hakim Djendi").trim().toLowerCase();
+            if (!userMap.has(currentNameKey)) {
+                activeList.push({
+                    username: userState.username || "Ahmed Hakim Djendi",
+                    coins: Number(userState.coins) || 0,
+                    relics: Object.keys(userState.collection || {}).filter(k => userState.collection[k] > 0).length,
+                    isYou: true
+                });
+            }
+
+            activeList.sort((a, b) => b.coins - a.coins);
+
+            activeList.forEach((entry, idx) => {
+                const row = document.createElement("tr");
+                row.className = entry.isYou ? "bg-tb-deepred/40 border-b border-tb-gold/30 font-bold" : "border-b border-tb-gold/15";
+                row.innerHTML = `
+                    <td class="p-4 font-display text-tb-goldlight">#${idx + 1}</td>
+                    <td class="p-4 flex items-center gap-2">
+                        <span>${escapeHtml(entry.username)}</span>
+                        ${entry.isYou ? '<span class="text-[10px] bg-tb-gold text-tb-obsidian font-black px-1.5 py-0.5 rounded">VOUS</span>' : ""}
+                    </td>
+                    <td class="p-4 text-tb-champagne">${entry.relics} / 8</td>
+                    <td class="p-4 text-tb-goldlight font-display font-black">${entry.coins.toLocaleString()} TB</td>
+                `;
+                tbody.appendChild(row);
+            });
         }
 
         function showRewardModal(title, desc, icon) {
@@ -2190,13 +2128,13 @@
         window.spinWheel = function() {
             if (isWheelSpinning || userState.coins < 100) return;
             userState.coins -= 100;
-            userState.total_spins = (userState.total_spins || 0) + 1;
+            userState.total_spins = (Number(userState.total_spins) || 0) + 1;
 
             const wonSeg = WHEEL_SEGMENTS[Math.floor(Math.random() * WHEEL_SEGMENTS.length)];
-            if (wonSeg.type === 'coins') {
+            if (wonSeg.type === "coins") {
                 userState.coins += wonSeg.val;
-            } else if (wonSeg.type === 'relic') {
-                userState.collection[wonSeg.id] = (userState.collection[wonSeg.id] || 0) + 1;
+            } else if (wonSeg.type === "relic") {
+                userState.collection[wonSeg.id] = (Number(userState.collection[wonSeg.id]) || 0) + 1;
             }
 
             saveProgress();
@@ -2204,18 +2142,16 @@
             isWheelSpinning = true;
             wheelAngle += Math.PI * 6 + Math.random() * Math.PI;
             drawWheel(wheelAngle);
-            playSound('spin_click');
+            playSound("spin_click");
             setTimeout(() => {
                 isWheelSpinning = false;
-                playSound('coin_win');
-                showRewardModal("RÉSULTAT", wonSeg.type === 'coins' ? `+${wonSeg.val} TB-Coins !` : `Relique : ${wonSeg.id}`, wonSeg.type === 'coins' ? '🪙' : '💎');
+                playSound("coin_win");
+                showRewardModal("RÉSULTAT", wonSeg.type === "coins" ? `+${wonSeg.val} TB-Coins !` : `Relique : ${wonSeg.id}`, wonSeg.type === "coins" ? "🪙" : "💎");
             }, 1000);
         };
 
         updateAudioButtonUI();
         setLanguage(currentLang);
-        checkKickLiveStatus();
-        setInterval(checkKickLiveStatus, 30000);
 
         window.addEventListener("DOMContentLoaded", async () => {
             drawWheel(wheelAngle);
@@ -2236,7 +2172,7 @@
                     if (rawData && rawData.username) {
                         userState.id = rawData.id;
                         userState.username = rawData.username;
-                        if (rawData.profile_pic) userState.avatar = rawData.profile_pic;
+                        if (rawData.profile_pic) userState.avatar = safeUrl(rawData.profile_pic, userState.avatar);
                         userState.authType = "KICK";
                         saveProgress();
                     }
