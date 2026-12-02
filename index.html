@@ -227,10 +227,6 @@
                         <h1 class="font-display text-2xl sm:text-3xl font-black tracking-wider uppercase gold-text-gradient leading-none">
                             THE BEYOND SHOW
                         </h1>
-                        <div id="dbStatusBadge" class="px-2.5 py-1 text-xs font-display font-black tracking-widest uppercase rounded bg-tb-charcoal text-amber-300 border border-tb-gold/50 flex items-center gap-1.5 select-none">
-                            <span id="dbStatusDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-                            <span id="dbStatusText">CONNECTING...</span>
-                        </div>
                         <div id="streamStatusBadge" onclick="switchTab('live')" title="Ouvrir le studio Live & Listening" class="px-2.5 py-1 text-xs font-display font-black tracking-widest uppercase rounded bg-tb-charcoal text-tb-champagne border border-tb-gold/30 flex items-center gap-1.5 select-none cursor-pointer hover:border-tb-gold">
                             <span id="streamStatusDot" class="w-2 h-2 rounded-full bg-stone-500"></span>
                             <span id="streamStatusText">STREAM OFFLINE</span>
@@ -674,7 +670,7 @@
                         Inscris ta date et ton horaire ci-dessous pour déclencher l'overlay OBS « Joyeux Anniversaire » et la commande chat <strong class="text-tb-goldlight">!gift</strong>.
                     </p>
                 </div>
-                <button onclick="triggerGiftCelebration('HUB_MANUAL')" class="btn-amethyst px-5 py-3 rounded-xl font-display text-sm font-black uppercase tracking-wider cursor-pointer">
+                <button onclick="triggerGiftCelebration('HUB_MANUAL')" class="btn-amethyst px-5 py-3 rounded-xl font-display text-sm font-black uppercase tracking-wider cursor-pointer" data-i18n="occ_trigger_btn">
                     🎉 DÉCLENCHER L'ALERTE OBS (!gift)
                 </button>
             </div>
@@ -683,36 +679,36 @@
                 <div class="lg:col-span-7 tb-glass rounded-2xl p-6 md:p-8 border-2 border-tb-gold/65 space-y-6">
                     <div class="flex flex-wrap items-center justify-between gap-3">
                         <div class="flex items-center gap-2">
-                            <span id="occHeroTag" class="px-3 py-1 rounded bg-tb-deepred text-tb-goldlight border border-tb-gold/45 font-display text-xs font-black uppercase tracking-widest">🎂 ANNIVERSAIRE À LA UNE</span>
-                            <span id="occLiveStatusBadge" class="px-2.5 py-1 rounded bg-tb-charcoal text-tb-champagne border border-tb-gold/30 font-display text-xs font-black uppercase">COMPTE À REBOURS</span>
+                            <span id="occHeroTag" class="px-3 py-1 rounded bg-tb-deepred text-tb-goldlight border border-tb-gold/45 font-display text-xs font-black uppercase tracking-widest">🎂 BIRTHDAY</span>
+                            <span id="occLiveStatusBadge" class="px-2.5 py-1 rounded bg-tb-charcoal text-tb-champagne border border-tb-gold/30 font-display text-xs font-black uppercase">COUNTDOWN</span>
                         </div>
                         <span id="occHeroDateDisplay" class="font-display text-xs font-bold text-tb-steelblue uppercase tracking-wider">-- / -- / ----</span>
                     </div>
 
                     <div>
                         <p class="font-sans text-xs uppercase tracking-widest text-tb-champagne" data-i18n="occ_honoree_label">CÉLÉBRATION DE</p>
-                        <h3 id="occHeroName" class="font-display text-4xl sm:text-5xl font-black uppercase gold-text-gradient tracking-wide mt-0.5">AUCUNE CÉLÉBRATION ACTIVE</h3>
+                        <h3 id="occHeroName" class="font-display text-4xl sm:text-5xl font-black uppercase gold-text-gradient tracking-wide mt-0.5">TB SHOW COMMUNITY</h3>
                         <p id="occHeroMessage" class="font-sans text-sm text-tb-ivory italic mt-2 bg-tb-obsidian/75 border-l-2 border-tb-gold px-4 py-2.5 rounded-r-xl">
-                            « Inscris ta date à droite pour lancer le compte à rebours officiel du Beyond Show ! »
+                            « Happy Birthday! Live celebration on The Beyond Show! »
                         </p>
                     </div>
 
                     <div class="grid grid-cols-4 gap-3 text-center">
                         <div class="bg-tb-obsidian/90 border border-tb-gold/40 rounded-xl p-3">
                             <div id="cdDays" class="font-display text-3xl sm:text-4xl font-black text-tb-goldlight">00</div>
-                            <div class="font-display text-[11px] font-bold uppercase text-tb-champagne">JOURS</div>
+                            <div id="cdDaysUnit" class="font-display text-[11px] font-bold uppercase text-tb-champagne">JOURS</div>
                         </div>
                         <div class="bg-tb-obsidian/90 border border-tb-gold/40 rounded-xl p-3">
                             <div id="cdHours" class="font-display text-3xl sm:text-4xl font-black text-tb-goldlight">00</div>
-                            <div class="font-display text-[11px] font-bold uppercase text-tb-champagne">HEURES</div>
+                            <div id="cdHoursUnit" class="font-display text-[11px] font-bold uppercase text-tb-champagne">HEURES</div>
                         </div>
                         <div class="bg-tb-obsidian/90 border border-tb-gold/40 rounded-xl p-3">
                             <div id="cdMinutes" class="font-display text-3xl sm:text-4xl font-black text-tb-goldlight">00</div>
-                            <div class="font-display text-[11px] font-bold uppercase text-tb-champagne">MIN</div>
+                            <div id="cdMinsUnit" class="font-display text-[11px] font-bold uppercase text-tb-champagne">MIN</div>
                         </div>
                         <div class="bg-tb-obsidian/90 border border-tb-amethyst/60 rounded-xl p-3">
                             <div id="cdSeconds" class="font-display text-3xl sm:text-4xl font-black text-purple-300">00</div>
-                            <div class="font-display text-[11px] font-bold uppercase text-tb-champagne">SEC</div>
+                            <div id="cdSecsUnit" class="font-display text-[11px] font-bold uppercase text-tb-champagne">SEC</div>
                         </div>
                     </div>
 
@@ -720,87 +716,87 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div class="bg-tb-obsidian/90 border border-tb-gold/45 rounded-xl p-4 space-y-3">
                                 <div class="flex items-center justify-between">
-                                    <span class="font-display text-xs font-black uppercase text-tb-goldlight">🎥 CAGNOTTE LIVE SHOW</span>
+                                    <span class="font-display text-xs font-black uppercase text-tb-goldlight" data-i18n="occ_live_pot">🎥 CAGNOTTE LIVE SHOW</span>
                                     <span class="font-display text-sm font-black text-tb-ivory"><span id="occLiveCurrent">0</span> € / <span id="occLiveGoal">100</span> €</span>
                                 </div>
                                 <div class="w-full h-3 rounded-full bg-tb-charcoal overflow-hidden border border-tb-gold/30">
                                     <div id="occLiveProgressBar" class="h-full bg-gradient-to-r from-tb-crimson via-tb-gold to-tb-goldlight transition-all duration-300" style="width: 0%;"></div>
                                 </div>
-                                <p id="occLiveLabel" class="font-sans text-xs text-tb-champagne">Objectif soutien émission spéciale</p>
-                                <a href="https://streamlabs.com/tbshow1/tip" target="_blank" rel="noopener noreferrer" class="btn-gold w-full py-2.5 rounded-lg font-display text-xs font-black uppercase block text-center">
+                                <p id="occLiveLabel" class="font-sans text-xs text-tb-champagne" data-i18n="occ_live_sub">Objectif soutien émission spéciale</p>
+                                <a href="https://streamlabs.com/tbshow1/tip" target="_blank" rel="noopener noreferrer" class="btn-gold w-full py-2.5 rounded-lg font-display text-xs font-black uppercase block text-center" data-i18n="occ_btn_live">
                                     💸 SOUTENIR LE LIVE (STREAMLABS) ↗
                                 </a>
                             </div>
 
                             <div class="bg-tb-obsidian/90 border border-tb-amethyst/50 rounded-xl p-4 space-y-3">
                                 <div class="flex items-center justify-between">
-                                    <span class="font-display text-xs font-black uppercase text-purple-300">🎁 CAGNOTTE CADEAU</span>
+                                    <span class="font-display text-xs font-black uppercase text-purple-300" data-i18n="occ_gift_pot">🎁 CAGNOTTE CADEAU</span>
                                     <span class="font-display text-sm font-black text-tb-ivory"><span id="occGiftCurrent">0</span> € / <span id="occGiftGoal">50</span> €</span>
                                 </div>
                                 <div class="w-full h-3 rounded-full bg-tb-charcoal overflow-hidden border border-tb-amethyst/35">
                                     <div id="occGiftProgressBar" class="h-full bg-gradient-to-r from-purple-700 via-tb-amethyst to-tb-steelblue transition-all duration-300" style="width: 0%;"></div>
                                 </div>
                                 <p id="occGiftLabel" class="font-sans text-xs text-tb-champagne">Bon d'achat / attention pour l'abonné</p>
-                                <a href="https://streamlabs.com/tbshow1/tip" target="_blank" rel="noopener noreferrer" class="btn-amethyst w-full py-2.5 rounded-lg font-display text-xs font-black uppercase block text-center">
+                                <a href="https://streamlabs.com/tbshow1/tip" target="_blank" rel="noopener noreferrer" class="btn-amethyst w-full py-2.5 rounded-lg font-display text-xs font-black uppercase block text-center" data-i18n="occ_btn_gift">
                                     🎁 PARTICIPER AU CADEAU (STREAMLABS) ↗
                                 </a>
                             </div>
                         </div>
 
-                        <div class="bg-tb-obsidian/70 border border-tb-gold/25 rounded-xl px-4 py-2.5 text-xs text-tb-champagne">
-                            💡 Les dons réels passent par <strong class="text-tb-goldlight">streamlabs.com/tbshow1/tip</strong>. Indique <strong class="text-tb-ivory">LIVE</strong> ou <strong class="text-tb-ivory">CADEAU</strong> + le prénom dans ton message de don.
+                        <div class="bg-tb-obsidian/70 border border-tb-gold/25 rounded-xl px-4 py-2.5 text-xs text-tb-champagne" data-i18n="occ_tip_note">
+                            💡 Les dons réels passent par streamlabs.com/tbshow1/tip. Indique LIVE ou CADEAU + le prénom dans ton message de don.
                         </div>
 
                         <div class="bg-tb-obsidian/90 border border-tb-gold/35 rounded-xl p-4 space-y-3">
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <div class="flex items-center gap-2">
                                     <span id="hostPotLockBadge" class="px-2.5 py-0.5 rounded bg-tb-charcoal text-tb-champagne border border-tb-gold/30 font-display text-xs font-black uppercase">🔒 CONTRÔLE HÔTE VERROUILLÉ</span>
-                                    <span class="font-sans text-xs text-tb-champagne">Validation des montants réels reçus sur Streamlabs</span>
+                                    <span class="font-sans text-xs text-tb-champagne" data-i18n="host_pot_desc">Validation des montants réels reçus sur Streamlabs</span>
                                 </div>
                                 <div id="hostPinUnlockBox" class="flex items-center gap-2">
                                     <input type="password" id="hostPotPinInput" placeholder="PIN hôte (défaut: 2026)" class="tb-input py-1.5 px-3 text-xs w-44" />
-                                    <button onclick="unlockHostPotControls()" class="btn-gold px-3.5 py-1.5 rounded-lg font-display text-xs font-black uppercase cursor-pointer">DÉVERROUILLER</button>
+                                    <button onclick="unlockHostPotControls()" class="btn-gold px-3.5 py-1.5 rounded-lg font-display text-xs font-black uppercase cursor-pointer" data-i18n="host_unlock_btn">DÉVERROUILLER</button>
                                 </div>
-                                <button id="hostPinLockBtn" onclick="lockHostPotControls()" class="hidden px-3 py-1.5 rounded-lg bg-tb-charcoal border border-tb-gold/40 text-tb-goldlight font-display text-xs font-black uppercase cursor-pointer">VERROUILLER</button>
+                                <button id="hostPinLockBtn" onclick="lockHostPotControls()" class="hidden px-3 py-1.5 rounded-lg bg-tb-charcoal border border-tb-gold/40 text-tb-goldlight font-display text-xs font-black uppercase cursor-pointer" data-i18n="host_lock_btn">VERROUILLER</button>
                             </div>
 
                             <div id="hostPotControlsPanel" class="hidden pt-2 border-t border-tb-gold/20 space-y-3">
                                 <div class="bg-tb-charcoal/60 border border-tb-gold/20 rounded-lg p-3">
-                                    <label class="block font-display text-[11px] font-black uppercase text-tb-champagne mb-1">PSEUDO DU DONATEUR STREAMLABS (OPTIONNEL)</label>
+                                    <label class="block font-display text-[11px] font-black uppercase text-tb-champagne mb-1" data-i18n="host_donor_lbl">PSEUDO DU DONATEUR STREAMLABS (OPTIONNEL)</label>
                                     <input type="text" id="hostDonorNameInput" placeholder="Ex: Yann, Dudusse..." class="tb-input py-1.5 text-xs" />
                                 </div>
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                     <div class="bg-tb-charcoal/80 border border-tb-gold/25 rounded-lg p-3 space-y-2">
-                                        <div class="font-display text-xs font-black uppercase text-tb-goldlight">AJOUTER DON RÉEL — CAGNOTTE LIVE (€)</div>
+                                        <div class="font-display text-xs font-black uppercase text-tb-goldlight" data-i18n="host_add_live">AJOUTER DON RÉEL — CAGNOTTE LIVE (€)</div>
                                         <div class="flex gap-2">
                                             <input type="number" id="hostAddLiveAmount" min="0.5" step="0.5" placeholder="Ex: 10" class="tb-input py-1.5 text-xs" />
-                                            <button onclick="hostAddRealDonation('live')" class="btn-crimson px-4 py-1.5 rounded-lg font-display text-xs font-black uppercase cursor-pointer whitespace-nowrap">+ VALIDER LIVE</button>
+                                            <button onclick="hostAddRealDonation('live')" class="btn-crimson px-4 py-1.5 rounded-lg font-display text-xs font-black uppercase cursor-pointer whitespace-nowrap" data-i18n="host_validate_live">+ VALIDER LIVE</button>
                                         </div>
                                     </div>
                                     <div class="bg-tb-charcoal/80 border border-tb-amethyst/30 rounded-lg p-3 space-y-2">
-                                        <div class="font-display text-xs font-black uppercase text-purple-300">AJOUTER DON RÉEL — CAGNOTTE CADEAU (€)</div>
+                                        <div class="font-display text-xs font-black uppercase text-purple-300" data-i18n="host_add_gift">AJOUTER DON RÉEL — CAGNOTTE CADEAU (€)</div>
                                         <div class="flex gap-2">
                                             <input type="number" id="hostAddGiftAmount" min="0.5" step="0.5" placeholder="Ex: 15" class="tb-input py-1.5 text-xs" />
-                                            <button onclick="hostAddRealDonation('gift')" class="btn-amethyst px-4 py-1.5 rounded-lg font-display text-xs font-black uppercase cursor-pointer whitespace-nowrap">+ VALIDER CADEAU</button>
+                                            <button onclick="hostAddRealDonation('gift')" class="btn-amethyst px-4 py-1.5 rounded-lg font-display text-xs font-black uppercase cursor-pointer whitespace-nowrap" data-i18n="host_validate_gift">+ VALIDER CADEAU</button>
                                         </div>
                                     </div>
                                 </div>
 
                                 <div class="bg-tb-charcoal/80 border border-tb-gold/25 rounded-lg p-3 space-y-2">
                                     <div class="flex items-center justify-between">
-                                        <span class="font-display text-xs font-black uppercase text-tb-goldlight">📜 JOURNAL DES DONS VALIDÉS (STREAMLABS)</span>
+                                        <span class="font-display text-xs font-black uppercase text-tb-goldlight" data-i18n="host_log_title">📜 JOURNAL DES DONS VALIDÉS (STREAMLABS)</span>
                                         <span id="hostDonationLogCount" class="font-sans text-[11px] text-tb-champagne">0 don enregistré</span>
                                     </div>
                                     <div id="hostDonationLogList" class="max-h-36 overflow-y-auto divide-y divide-tb-gold/15 text-xs">
-                                        <p class="py-2 text-tb-champagne italic">Aucun don validé pour cette célébration.</p>
+                                        <p class="py-2 text-tb-champagne italic" data-i18n="host_log_empty">Aucun don validé pour cette célébration.</p>
                                     </div>
                                 </div>
 
                                 <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-                                    <span class="text-tb-champagne">Mode test visuel :</span>
+                                    <span class="text-tb-champagne" data-i18n="host_test_lbl">Mode test visuel :</span>
                                     <div class="flex gap-2">
-                                        <button onclick="triggerGiftCelebration('TEST_OVERLAY')" class="px-3 py-1.5 rounded-lg bg-tb-charcoal border border-tb-gold/40 text-tb-goldlight font-display text-xs font-black uppercase cursor-pointer">TEST POPUP OBS</button>
-                                        <button onclick="hostResetPots()" class="px-3 py-1.5 rounded-lg bg-tb-deepred/60 border border-tb-crimson text-tb-ivory font-display text-xs font-black uppercase cursor-pointer">RÉINITIALISER (0 €)</button>
+                                        <button onclick="triggerGiftCelebration('TEST_OVERLAY')" class="px-3 py-1.5 rounded-lg bg-tb-charcoal border border-tb-gold/40 text-tb-goldlight font-display text-xs font-black uppercase cursor-pointer" data-i18n="host_test_popup">TEST POPUP OBS</button>
+                                        <button onclick="hostResetPots()" class="px-3 py-1.5 rounded-lg bg-tb-deepred/60 border border-tb-crimson text-tb-ivory font-display text-xs font-black uppercase cursor-pointer" data-i18n="host_reset_pots">RÉINITIALISER (0 €)</button>
                                     </div>
                                 </div>
                             </div>
@@ -809,10 +805,10 @@
 
                     <div class="flex flex-wrap items-center justify-between gap-3 bg-tb-deepred/35 border border-tb-gold/35 rounded-xl p-4">
                         <div class="text-xs">
-                            <span class="font-display font-black uppercase text-tb-goldlight">SOUHAITER UN JOYEUX ANNIVERSAIRE EN DIRECT :</span>
-                            <p class="text-tb-champagne">Envoie une salve festive sur l'overlay OBS (50 TB-Coins ou commande <code class="text-tb-goldlight">!gift</code> dans le chat).</p>
+                            <span class="font-display font-black uppercase text-tb-goldlight" data-i18n="occ_cheer_title">SOUHAITER UN JOYEUX ANNIVERSAIRE EN DIRECT :</span>
+                            <p class="text-tb-champagne" data-i18n="occ_cheer_desc">Envoie une salve festive sur l'overlay OBS (50 TB-Coins ou commande !gift dans le chat).</p>
                         </div>
-                        <button onclick="sendHubGiftCheer()" class="btn-gold px-4 py-2.5 rounded-xl font-display text-xs font-black uppercase tracking-wider cursor-pointer shrink-0">
+                        <button onclick="sendHubGiftCheer()" class="btn-gold px-4 py-2.5 rounded-xl font-display text-xs font-black uppercase tracking-wider cursor-pointer shrink-0" data-i18n="occ_cheer_btn">
                             🎂 ENVOYER UN VŒU (50 TB)
                         </button>
                     </div>
@@ -820,14 +816,14 @@
 
                 <div class="lg:col-span-5 tb-glass rounded-2xl p-6 md:p-8 border border-tb-gold/45 space-y-5">
                     <div>
-                        <span class="font-display text-xs font-black uppercase tracking-widest text-tb-gold">ESPACE ABONNÉ & SPONSORING</span>
-                        <h3 class="font-display text-2xl font-black uppercase gold-text-gradient mt-0.5">PROGRAMMER MA DATE & MA CAGNOTTE</h3>
+                        <span class="font-display text-xs font-black uppercase tracking-widest text-tb-gold" data-i18n="occ_form_sub">ESPACE ABONNÉ & SPONSORING</span>
+                        <h3 class="font-display text-2xl font-black uppercase gold-text-gradient mt-0.5" data-i18n="occ_form_title">PROGRAMMER MA DATE & MA CAGNOTTE</h3>
                     </div>
 
                     <div class="space-y-3.5">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
-                                <label class="block font-display text-xs font-bold uppercase text-tb-champagne mb-1">TYPE D'OCCASION</label>
+                                <label class="block font-display text-xs font-bold uppercase text-tb-champagne mb-1" data-i18n="occ_lbl_type">TYPE D'OCCASION</label>
                                 <select id="occInputType" class="tb-input">
                                     <option value="ANNIVERSAIRE">🎂 Anniversaire</option>
                                     <option value="FÊTE / CÉLÉBRATION">🥂 Fête / Célébration</option>
@@ -836,44 +832,44 @@
                                 </select>
                             </div>
                             <div>
-                                <label class="block font-display text-xs font-bold uppercase text-tb-champagne mb-1">PRÉNOM / PSEUDO CONCERNÉ</label>
+                                <label class="block font-display text-xs font-bold uppercase text-tb-champagne mb-1" data-i18n="occ_lbl_name">PRÉNOM / PSEUDO CONCERNÉ</label>
                                 <input type="text" id="occInputName" placeholder="Ex: Yann, Nina..." class="tb-input" />
                             </div>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
-                                <label class="block font-display text-xs font-bold uppercase text-tb-champagne mb-1">DATE DE L'ÉVÉNEMENT</label>
+                                <label class="block font-display text-xs font-bold uppercase text-tb-champagne mb-1" data-i18n="occ_lbl_date">DATE DE L'ÉVÉNEMENT</label>
                                 <input type="date" id="occInputDate" class="tb-input" />
                             </div>
                             <div>
-                                <label class="block font-display text-xs font-bold uppercase text-tb-champagne mb-1">HORAIRE CHOISI</label>
+                                <label class="block font-display text-xs font-bold uppercase text-tb-champagne mb-1" data-i18n="occ_lbl_time">HORAIRE CHOISI</label>
                                 <input type="time" id="occInputTime" value="21:00" class="tb-input" />
                             </div>
                         </div>
 
                         <div>
-                            <label class="block font-display text-xs font-bold uppercase text-tb-champagne mb-1">MESSAGE / DÉDICACE POUR L'OVERLAY</label>
+                            <label class="block font-display text-xs font-bold uppercase text-tb-champagne mb-1" data-i18n="occ_lbl_msg">MESSAGE / DÉDICACE POUR L'OVERLAY</label>
                             <input type="text" id="occInputMessage" placeholder="Ex: Joyeux anniversaire !" class="tb-input" />
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
-                                <label class="block font-display text-xs font-bold uppercase text-tb-champagne mb-1">OBJECTIF CAGNOTTE LIVE (€)</label>
+                                <label class="block font-display text-xs font-bold uppercase text-tb-champagne mb-1" data-i18n="occ_lbl_live_goal">OBJECTIF CAGNOTTE LIVE (€)</label>
                                 <input type="number" id="occInputLiveGoal" min="0" value="100" class="tb-input" />
                             </div>
                             <div>
-                                <label class="block font-display text-xs font-bold uppercase text-tb-champagne mb-1">OBJECTIF CADEAU (€)</label>
+                                <label class="block font-display text-xs font-bold uppercase text-tb-champagne mb-1" data-i18n="occ_lbl_gift_goal">OBJECTIF CADEAU (€)</label>
                                 <input type="number" id="occInputGiftGoal" min="0" value="50" class="tb-input" />
                             </div>
                         </div>
 
                         <div>
-                            <label class="block font-display text-xs font-bold uppercase text-tb-champagne mb-1">SOUHAIT CADEAU</label>
+                            <label class="block font-display text-xs font-bold uppercase text-tb-champagne mb-1" data-i18n="occ_lbl_wish">SOUHAIT CADEAU</label>
                             <input type="text" id="occInputGiftWish" placeholder="Ex: Bon d'achat Bandcamp" class="tb-input" />
                         </div>
 
-                        <button onclick="saveOccasionEvent()" class="btn-gold w-full py-3.5 rounded-xl font-display text-base font-black uppercase tracking-wider cursor-pointer">
+                        <button onclick="saveOccasionEvent()" class="btn-gold w-full py-3.5 rounded-xl font-display text-base font-black uppercase tracking-wider cursor-pointer" data-i18n="occ_save_btn">
                             ENREGISTRER & ACTIVER LE COMPTE À REBOURS
                         </button>
                     </div>
@@ -882,8 +878,8 @@
 
             <div class="tb-glass rounded-2xl p-6 md:p-8 border border-tb-gold/45 space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                    <h3 class="font-display text-2xl font-black uppercase gold-text-gradient">CALENDRIER DES CÉLÉBRATIONS INSCRITES</h3>
-                    <span class="font-sans text-xs text-tb-champagne">Cliquez sur « Mettre à la une » pour basculer l'overlay OBS</span>
+                    <h3 class="font-display text-2xl font-black uppercase gold-text-gradient" data-i18n="occ_queue_title">CALENDRIER DES CÉLÉBRATIONS INSCRITES</h3>
+                    <span class="font-sans text-xs text-tb-champagne" data-i18n="occ_queue_hint">Cliquez sur « Mettre à la une » pour basculer l'overlay OBS</span>
                 </div>
                 <div id="occasionsQueueList" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
             </div>
@@ -1090,6 +1086,54 @@
                 eco_label_total: "APPORT INDICATIF (€)",
                 eco_label_contact: "EMAIL OU CONTACT PARTENAIRE",
                 eco_btn_capital: "ENREGISTRER MON INTENTION DE SOUSCRIPTION",
+                occ_badge: "CÉLÉBRATIONS & SPONSORING COMMUNAUTAIRE // SYNC OBS",
+                occ_title: "C'EST TON MOMENT ? MARQUE LE COUP EN DIRECT !",
+                occ_desc: "Inscris ta date et ton horaire ci-dessous pour déclencher l'overlay OBS « Joyeux Anniversaire » et la commande chat !gift.",
+                occ_trigger_btn: "🎉 DÉCLENCHER L'ALERTE OBS (!gift)",
+                occ_honoree_label: "CÉLÉBRATION DE",
+                occ_unit_days: "JOURS",
+                occ_unit_hours: "HEURES",
+                occ_unit_mins: "MIN",
+                occ_unit_secs: "SEC",
+                occ_live_pot: "🎥 CAGNOTTE LIVE SHOW",
+                occ_live_sub: "Objectif soutien émission spéciale",
+                occ_gift_pot: "🎁 CAGNOTTE CADEAU",
+                occ_btn_live: "💸 SOUTENIR LE LIVE (STREAMLABS) ↗",
+                occ_btn_gift: "🎁 PARTICIPER AU CADEAU (STREAMLABS) ↗",
+                occ_tip_note: "💡 Les dons réels passent par streamlabs.com/tbshow1/tip. Indique LIVE ou CADEAU + le prénom dans ton message de don.",
+                host_pot_desc: "Validation des montants réels reçus sur Streamlabs",
+                host_unlock_btn: "DÉVERROUILLER",
+                host_lock_btn: "VERROUILLER",
+                host_donor_lbl: "PSEUDO DU DONATEUR STREAMLABS (OPTIONNEL)",
+                host_add_live: "AJOUTER DON RÉEL — CAGNOTTE LIVE (€)",
+                host_validate_live: "+ VALIDER LIVE",
+                host_add_gift: "AJOUTER DON RÉEL — CAGNOTTE CADEAU (€)",
+                host_validate_gift: "+ VALIDER CADEAU",
+                host_log_title: "📜 JOURNAL DES DONS VALIDÉS (STREAMLABS)",
+                host_log_empty: "Aucun don validé pour cette célébration.",
+                host_test_lbl: "Mode test visuel :",
+                host_test_popup: "TEST POPUP OBS",
+                host_reset_pots: "RÉINITIALISER (0 €)",
+                occ_cheer_title: "SOUHAITER UN JOYEUX ANNIVERSAIRE EN DIRECT :",
+                occ_cheer_desc: "Envoie une salve festive sur l'overlay OBS (50 TB-Coins ou commande !gift dans le chat).",
+                occ_cheer_btn: "🎂 ENVOYER UN VŒU (50 TB)",
+                occ_form_sub: "ESPACE ABONNÉ & SPONSORING",
+                occ_form_title: "PROGRAMMER MA DATE & MA CAGNOTTE",
+                occ_lbl_type: "TYPE D'OCCASION",
+                occ_lbl_name: "PRÉNOM / PSEUDO CONCERNÉ",
+                occ_lbl_date: "DATE DE L'ÉVÉNEMENT",
+                occ_lbl_time: "HORAIRE CHOISI",
+                occ_lbl_msg: "MESSAGE / DÉDICACE POUR L'OVERLAY",
+                occ_lbl_live_goal: "OBJECTIF CAGNOTTE LIVE (€)",
+                occ_lbl_gift_goal: "OBJECTIF CADEAU (€)",
+                occ_lbl_wish: "SOUHAIT CADEAU",
+                occ_wish_ph: "Ex: Bon d'achat Bandcamp",
+                occ_save_btn: "ENREGISTRER & ACTIVER LE COMPTE À REBOURS",
+                occ_queue_title: "CALENDRIER DES CÉLÉBRATIONS INSCRITES",
+                occ_queue_hint: "Cliquez sur « Mettre à la une » pour basculer l'overlay OBS",
+                occ_set_featured: "METTRE À LA UNE (OBS)",
+                occ_queue_empty: "Aucune autre célébration enregistrée dans la file d'attente.",
+                occ_featured_title: "MIS À LA UNE",
                 travel_heading: "BONS PLANS VOYAGE & PARTENARIATS",
                 travel_desc: "Explorez et planifiez vos déplacements et séjours sélectionnés pour la communauté de The Beyond Show.",
                 travel_search_title: "🔍 COMPARATEUR DE VOYAGE RAPIDE",
@@ -1188,6 +1232,54 @@
                 eco_label_total: "INDICATIVE CONTRIBUTION (€)",
                 eco_label_contact: "EMAIL OR PARTNER CONTACT",
                 eco_btn_capital: "REGISTER MY SUBSCRIPTION INTENT",
+                occ_badge: "CELEBRATIONS & COMMUNITY SPONSORING // OBS SYNC",
+                occ_title: "IS IT YOUR MOMENT? MARK IT LIVE!",
+                occ_desc: "Enter your date and time below to trigger the Happy Birthday OBS overlay and the !gift chat command.",
+                occ_trigger_btn: "🎉 TRIGGER OBS ALERT (!gift)",
+                occ_honoree_label: "CELEBRATING",
+                occ_unit_days: "DAYS",
+                occ_unit_hours: "HOURS",
+                occ_unit_mins: "MIN",
+                occ_unit_secs: "SEC",
+                occ_live_pot: "🎥 LIVE SHOW POT",
+                occ_live_sub: "Special show support goal",
+                occ_gift_pot: "🎁 GIFT POT",
+                occ_btn_live: "💸 SUPPORT THE LIVE (STREAMLABS) ↗",
+                occ_btn_gift: "🎁 JOIN THE GIFT POT (STREAMLABS) ↗",
+                occ_tip_note: "💡 Real tips go through streamlabs.com/tbshow1/tip. Mention LIVE or GIFT + the name in your tip message.",
+                host_pot_desc: "Validation of real Streamlabs tips",
+                host_unlock_btn: "UNLOCK",
+                host_lock_btn: "LOCK",
+                host_donor_lbl: "STREAMLABS DONOR NAME (OPTIONAL)",
+                host_add_live: "ADD REAL TIP — LIVE POT (€)",
+                host_validate_live: "+ LIVE",
+                host_add_gift: "ADD REAL TIP — GIFT POT (€)",
+                host_validate_gift: "+ GIFT",
+                host_log_title: "📜 VALIDATED TIPS LOG (STREAMLABS)",
+                host_log_empty: "No validated tips for this celebration.",
+                host_test_lbl: "Visual test:",
+                host_test_popup: "TEST OBS POPUP",
+                host_reset_pots: "RESET (0 €)",
+                occ_cheer_title: "SEND A LIVE WISH:",
+                occ_cheer_desc: "Triggers a celebration wave on the OBS overlay (50 TB-Coins or !gift in chat).",
+                occ_cheer_btn: "🎂 SEND WISH (50 TB)",
+                occ_form_sub: "VIEWER & SPONSOR AREA",
+                occ_form_title: "SCHEDULE MY DATE & POT",
+                occ_lbl_type: "OCCASION TYPE",
+                occ_lbl_name: "HONORED NAME / HANDLE",
+                occ_lbl_date: "EVENT DATE",
+                occ_lbl_time: "SELECTED TIME",
+                occ_lbl_msg: "MESSAGE / DEDICATION FOR OVERLAY",
+                occ_lbl_live_goal: "LIVE POT GOAL (€)",
+                occ_lbl_gift_goal: "GIFT POT GOAL (€)",
+                occ_lbl_wish: "GIFT WISH",
+                occ_wish_ph: "Ex: Bandcamp gift card",
+                occ_save_btn: "SAVE & ACTIVATE COUNTDOWN",
+                occ_queue_title: "SCHEDULED CELEBRATIONS CALENDAR",
+                occ_queue_hint: "Click 'Feature on OBS' to switch the active OBS overlay",
+                occ_set_featured: "FEATURE ON OBS",
+                occ_queue_empty: "No scheduled celebrations in queue.",
+                occ_featured_title: "FEATURED UPDATED",
                 travel_heading: "TRAVEL DEALS & PARTNERSHIPS",
                 travel_desc: "Explore and plan your travels and getaways curated for The Beyond Show community.",
                 travel_search_title: "🔍 QUICK TRAVEL COMPARATOR",
@@ -1219,8 +1311,19 @@
 
         let currentLang = localStorage.getItem("tb_hub_lang") || "fr";
 
+        function applyOccasionLocaleUI() {
+            const t = i18n[currentLang] || i18n.fr;
+            const wishInput = document.getElementById("occInputGiftWish");
+            if (wishInput && t.occ_wish_ph) wishInput.placeholder = t.occ_wish_ph;
+            if (document.getElementById("cdDaysUnit")) document.getElementById("cdDaysUnit").innerText = t.occ_unit_days;
+            if (document.getElementById("cdHoursUnit")) document.getElementById("cdHoursUnit").innerText = t.occ_unit_hours;
+            if (document.getElementById("cdMinsUnit")) document.getElementById("cdMinsUnit").innerText = t.occ_unit_mins;
+            if (document.getElementById("cdSecsUnit")) document.getElementById("cdSecsUnit").innerText = t.occ_unit_secs;
+        }
+
         window.setLanguage = function(lang) {
             currentLang = lang === "en" ? "en" : "fr";
+            document.documentElement.lang = currentLang;
             localStorage.setItem("tb_hub_lang", currentLang);
             document.getElementById("langBtn-fr").classList.toggle("active", currentLang === "fr");
             document.getElementById("langBtn-en").classList.toggle("active", currentLang === "en");
@@ -1229,6 +1332,7 @@
                 const key = el.getAttribute("data-i18n");
                 if (i18n[currentLang][key]) el.innerText = i18n[currentLang][key];
             });
+            applyOccasionLocaleUI();
         };
 
         let isAudioMuted = localStorage.getItem("tb_hub_muted") === "true";
@@ -1288,23 +1392,7 @@
                 osc.start(now); osc.stop(now + 0.3);
             }
         }
-
-        onValue(ref(db, ".info/connected"), (snap) => {
-            const el = document.getElementById("dbStatusText");
-            const badge = document.getElementById("dbStatusBadge");
-            const dot = document.getElementById("dbStatusDot");
-            if (snap.val() === true) {
-                if (el) el.innerText = "DATABASE ONLINE";
-                if (badge) badge.className = "px-2.5 py-1 text-xs font-display font-black tracking-widest uppercase rounded bg-tb-obsidian text-emerald-400 border border-emerald-500/60 flex items-center gap-1.5 select-none";
-                if (dot) dot.className = "w-2 h-2 rounded-full bg-emerald-400";
-            } else {
-                if (el) el.innerText = "LOCAL VAULT";
-                if (badge) badge.className = "px-2.5 py-1 text-xs font-display font-black tracking-widest uppercase rounded bg-tb-deepred text-tb-goldlight border border-tb-crimson flex items-center gap-1.5 select-none";
-                if (dot) dot.className = "w-2 h-2 rounded-full bg-tb-mythic";
-            }
-        });
-
-        function applyStreamBadgeUI(isLive) {
+function applyStreamBadgeUI(isLive) {
             const badge = document.getElementById("streamStatusBadge");
             const dot = document.getElementById("streamStatusDot");
             const text = document.getElementById("streamStatusText");
@@ -1329,11 +1417,37 @@
             }
         }
 
-        onValue(ref(db, "tbshow/stream/is_live"), (snap) => {
-            if (snap.exists()) {
-                applyStreamBadgeUI(snap.val() === true);
+        let firebaseStreamLive = null;
+        let kickApiStreamLive = null;
+
+        function syncCombinedStreamStatus() {
+            if (typeof firebaseStreamLive === "boolean") {
+                applyStreamBadgeUI(firebaseStreamLive);
+            } else if (typeof kickApiStreamLive === "boolean") {
+                applyStreamBadgeUI(kickApiStreamLive);
+            } else {
+                applyStreamBadgeUI(false);
             }
+        }
+
+        applyStreamBadgeUI(false);
+
+        onValue(ref(db, "tbshow/stream/is_live"), (snap) => {
+            firebaseStreamLive = snap.exists() ? (snap.val() === true) : null;
+            syncCombinedStreamStatus();
         });
+
+        async function checkKickChannelLive() {
+            try {
+                const res = await fetch("https://kick.com/api/v2/channels/tbshow", { cache: "no-store" });
+                if (!res.ok) return;
+                const data = await res.json();
+                kickApiStreamLive = Boolean(data && data.livestream && data.livestream.is_live);
+                syncCombinedStreamStatus();
+            } catch (e) {}
+        }
+        checkKickChannelLive();
+        setInterval(checkKickChannelLive, 60000);
 
         window.loadStreamPlayer = function(platform) {
             const container = document.getElementById("streamPlayerContainer");
