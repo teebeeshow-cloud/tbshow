@@ -1936,12 +1936,22 @@ function applyStreamBadgeUI(isLive) {
                 return data;
             });
 
+            const nowTs = Date.now();
+            const pioneerName = String(userState.username || "Pionnier").slice(0, 60);
+
             push(ref(db, "tbshow/ecolab/events"), {
                 type: "eco_pledge",
-                username: userState.username || "Pionnier",
+                username: pioneerName,
                 avatar: safeUrl(userState.avatar, "https://assets.kick.com/images/user/default-profile.png"),
                 sqm: 1,
-                timestamp: Date.now()
+                timestamp: nowTs
+            });
+
+            update(ref(db, "tbshow/latest_event"), {
+                timestamp: nowTs,
+                tag: "TERRA 4.0 // ECO-LAB",
+                title: "+1 m² ACTIVATED BY " + pioneerName.toUpperCase(),
+                text: `${pioneerName} activated 1 m² bio-intensive plot on Eco-System 4.0 (100 TB-Coins).`
             });
 
             showRewardModal("TERRA 4.0 // OBS DÉCLENCHÉ", "1 m² bio-intensif activé ! Votre alerte a été envoyée sur l'overlay OBS du stream.", "🌱");
