@@ -550,7 +550,7 @@
                         <h3 class="font-display text-2xl font-black uppercase gold-text-gradient">TB HOLD'EM POKER</h3>
                         <p class="font-sans text-xs text-tb-champagne mt-1.5" data-i18n="game_poker">Duel Texas Hold'em interactif.</p>
                     </div>
-                    <a href="https://teebeeshow-cloud.github.io/tbhold-em/" target="_blank" rel="noopener noreferrer" class="btn-gold w-full py-2.5 rounded-xl font-display text-sm font-black uppercase block text-center" data-i18n="launch_btn">LANCER ↗</a>
+                    <a href="https://teebeeshow-cloud.github.io/tbhold-em/" data-base-href="https://teebeeshow-cloud.github.io/tbhold-em/" onclick="openMiniGameWithSession(event, this.dataset.baseHref)" target="_blank" rel="noopener noreferrer" class="btn-gold w-full py-2.5 rounded-xl font-display text-sm font-black uppercase block text-center" data-i18n="launch_btn">LANCER ↗</a>
                 </div>
                 <div class="tb-glass rounded-2xl p-5 border border-tb-gold/45 tb-card-lift flex flex-col justify-between space-y-4">
                     <div>
@@ -558,7 +558,7 @@
                         <h3 class="font-display text-2xl font-black uppercase gold-text-gradient">HANGSTEIN</h3>
                         <p class="font-sans text-xs text-tb-champagne mt-1.5" data-i18n="game_hang">Pendu synchronisé pour la communauté.</p>
                     </div>
-                    <a href="https://teebeeshow-cloud.github.io/tbshow-hangman/" target="_blank" rel="noopener noreferrer" class="btn-gold w-full py-2.5 rounded-xl font-display text-sm font-black uppercase block text-center" data-i18n="launch_btn">LANCER ↗</a>
+                    <a href="https://teebeeshow-cloud.github.io/tbshow-hangman/" data-base-href="https://teebeeshow-cloud.github.io/tbshow-hangman/" onclick="openMiniGameWithSession(event, this.dataset.baseHref)" target="_blank" rel="noopener noreferrer" class="btn-gold w-full py-2.5 rounded-xl font-display text-sm font-black uppercase block text-center" data-i18n="launch_btn">LANCER ↗</a>
                 </div>
                 <div class="tb-glass rounded-2xl p-5 border border-tb-gold/45 tb-card-lift flex flex-col justify-between space-y-4">
                     <div>
@@ -566,7 +566,7 @@
                         <h3 class="font-display text-2xl font-black uppercase gold-text-gradient">MORBAKIM</h3>
                         <p class="font-sans text-xs text-tb-champagne mt-1.5" data-i18n="game_morb">Affrontement tactique 3x3 en direct.</p>
                     </div>
-                    <a href="https://teebeeshow-cloud.github.io/tbshow-tictactoe/" target="_blank" rel="noopener noreferrer" class="btn-gold w-full py-2.5 rounded-xl font-display text-sm font-black uppercase block text-center" data-i18n="launch_btn">LANCER ↗</a>
+                    <a href="https://teebeeshow-cloud.github.io/tbshow-tictactoe/" data-base-href="https://teebeeshow-cloud.github.io/tbshow-tictactoe/" onclick="openMiniGameWithSession(event, this.dataset.baseHref)" target="_blank" rel="noopener noreferrer" class="btn-gold w-full py-2.5 rounded-xl font-display text-sm font-black uppercase block text-center" data-i18n="launch_btn">LANCER ↗</a>
                 </div>
                 <div class="tb-glass rounded-2xl p-5 border border-tb-gold/45 tb-card-lift flex flex-col justify-between space-y-4">
                     <div>
@@ -574,7 +574,7 @@
                         <h3 class="font-display text-2xl font-black uppercase gold-text-gradient">BATTLESHIP</h3>
                         <p class="font-sans text-xs text-tb-champagne mt-1.5" data-i18n="game_battle">Guerre navale radar 6x6.</p>
                     </div>
-                    <a href="https://teebeeshow-cloud.github.io/tbshow-battleship/" target="_blank" rel="noopener noreferrer" class="btn-gold w-full py-2.5 rounded-xl font-display text-sm font-black uppercase block text-center" data-i18n="launch_btn">LANCER ↗</a>
+                    <a href="https://teebeeshow-cloud.github.io/tbshow-battleship/" data-base-href="https://teebeeshow-cloud.github.io/tbshow-battleship/" onclick="openMiniGameWithSession(event, this.dataset.baseHref)" target="_blank" rel="noopener noreferrer" class="btn-gold w-full py-2.5 rounded-xl font-display text-sm font-black uppercase block text-center" data-i18n="launch_btn">LANCER ↗</a>
                 </div>
             </div>
         </section>
@@ -1311,6 +1311,34 @@
 
         let currentLang = localStorage.getItem("tb_hub_lang") || "fr";
 
+        window.buildSessionGameUrl = function(baseUrl) {
+            const url = new URL(baseUrl);
+            const activeName = (userState.username || "Ahmed Hakim Djendi").trim();
+            const cleanSlug = activeName.toLowerCase().replace(/[^a-z0-9]/g, "") || "player";
+            const activeUid = userState.id
+                ? `user_${sanitizeDbKey(userState.id)}`
+                : `user_${cleanSlug}`;
+            url.searchParams.set("lang", currentLang === "en" ? "en" : "fr");
+            url.searchParams.set("username", activeName);
+            url.searchParams.set("uid", activeUid);
+            url.searchParams.set("coins", String(Number(userState.coins) || 500));
+            return url.toString();
+        };
+
+        window.syncGameLinks = function() {
+            document.querySelectorAll("a[data-base-href]").forEach(link => {
+                try {
+                    link.href = window.buildSessionGameUrl(link.dataset.baseHref);
+                } catch (e) {}
+            });
+        };
+
+        window.openMiniGameWithSession = function(event, baseUrl) {
+            event.preventDefault();
+            const targetUrl = window.buildSessionGameUrl(baseUrl);
+            window.open(targetUrl, "_blank", "noopener,noreferrer");
+        };
+
         function applyOccasionLocaleUI() {
             const t = i18n[currentLang] || i18n.fr;
             const wishInput = document.getElementById("occInputGiftWish");
@@ -1333,6 +1361,7 @@
                 if (i18n[currentLang][key]) el.innerText = i18n[currentLang][key];
             });
             applyOccasionLocaleUI();
+            window.syncGameLinks();
         };
 
         let isAudioMuted = localStorage.getItem("tb_hub_muted") === "true";
@@ -2102,6 +2131,7 @@ function applyStreamBadgeUI(isLive) {
                 overlay.classList.add("hidden");
             }
             renderArmory(currentFilter);
+            window.syncGameLinks();
         }
 
         window.filterArmory = function(rarity) {
