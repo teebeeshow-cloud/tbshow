@@ -1019,7 +1019,7 @@
                 subtitle: "OFFICIAL COMMUNITY HUB // COFFRE DIMENSIONNEL",
                 tab_hunt: "ROUE DE LA CHASSE & RELIQUES",
                 tab_live: "LIVE & LISTENING",
-                tab_occasions: "ANNIV & OCCASIONS",
+                tab_occasions: "BIRTHDAYS & OCCASIONS",
                 tab_games: "ARÈNE DES MINI-JEUX",
                 tab_ecolab: "TERRA 4.0 // ECO-LAB",
                 tab_travel: "BONS PLANS VOYAGE",
@@ -1165,7 +1165,7 @@
                 subtitle: "OFFICIAL COMMUNITY HUB // DIMENSIONAL VAULT",
                 tab_hunt: "THE HUNT WHEEL & RELICS",
                 tab_live: "LIVE & LISTENING",
-                tab_occasions: "ANNIV & OCCASIONS",
+                tab_occasions: "BIRTHDAYS & OCCASIONS",
                 tab_games: "MINI-GAMES ARENA",
                 tab_ecolab: "TERRA 4.0 // ECO-LAB",
                 tab_travel: "TRAVEL DEALS",
@@ -1418,22 +1418,26 @@ function applyStreamBadgeUI(isLive) {
         }
 
         let firebaseStreamLive = null;
-        let kickApiStreamLive = null;
+        let kickApiStreamLive = false;
+
+        function parseStrictBool(val) {
+            if (val === true || val === 1) return true;
+            if (typeof val === "string" && val.trim().toLowerCase() === "true") return true;
+            return false;
+        }
 
         function syncCombinedStreamStatus() {
-            if (typeof firebaseStreamLive === "boolean") {
+            if (firebaseStreamLive !== null) {
                 applyStreamBadgeUI(firebaseStreamLive);
-            } else if (typeof kickApiStreamLive === "boolean") {
-                applyStreamBadgeUI(kickApiStreamLive);
             } else {
-                applyStreamBadgeUI(false);
+                applyStreamBadgeUI(kickApiStreamLive === true);
             }
         }
 
         applyStreamBadgeUI(false);
 
         onValue(ref(db, "tbshow/stream/is_live"), (snap) => {
-            firebaseStreamLive = snap.exists() ? (snap.val() === true) : null;
+            firebaseStreamLive = snap.exists() ? parseStrictBool(snap.val()) : null;
             syncCombinedStreamStatus();
         });
 
@@ -1442,7 +1446,7 @@ function applyStreamBadgeUI(isLive) {
                 const res = await fetch("https://kick.com/api/v2/channels/tbshow", { cache: "no-store" });
                 if (!res.ok) return;
                 const data = await res.json();
-                kickApiStreamLive = Boolean(data && data.livestream && data.livestream.is_live);
+                kickApiStreamLive = Boolean(data && data.livestream && data.livestream.is_live === true);
                 syncCombinedStreamStatus();
             } catch (e) {}
         }
