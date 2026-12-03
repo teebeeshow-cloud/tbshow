@@ -274,6 +274,7 @@
                 <span class="w-2 h-2 rounded-full bg-tb-kick"></span>
                 <span data-i18n="tab_live">LIVE & LISTENING</span>
             </button>
+            <button onclick="switchTab('merch')" id="tabBtn-merch" class="hub-tab px-3 xl:px-4 py-2.5 font-display text-sm xl:text-base font-bold tracking-wide uppercase whitespace-nowrap cursor-pointer" data-i18n="tab_merch">MERCH & DROPS</button>
             <button onclick="switchTab('minigames')" id="tabBtn-minigames" class="hub-tab px-3 xl:px-4 py-2.5 font-display text-sm xl:text-base font-bold tracking-wide uppercase whitespace-nowrap cursor-pointer" data-i18n="tab_games">ARÈNE DES MINI-JEUX</button>
             <button onclick="switchTab('ecolab')" id="tabBtn-ecolab" class="hub-tab px-3 xl:px-4 py-2.5 font-display text-sm xl:text-base font-bold tracking-wide uppercase whitespace-nowrap cursor-pointer" data-i18n="tab_ecolab">TERRA 4.0 // ECO-LAB</button>
             <button onclick="switchTab('occasions')" id="tabBtn-occasions" class="hub-tab px-3 xl:px-4 py-2.5 font-display text-sm xl:text-base font-bold tracking-wide uppercase whitespace-nowrap cursor-pointer flex items-center gap-1">
@@ -464,6 +465,10 @@
                             <span class="font-display text-sm font-black text-tb-steelblue">!coins</span>
                             <p class="text-tb-champagne mt-0.5">Affiche votre solde actuel de TB-Coins dans le chat.</p>
                         </div>
+                        <div class="bg-tb-obsidian/90 border border-tb-gold/30 rounded-xl p-3">
+                            <span class="font-display text-sm font-black text-tb-goldlight">!merch</span>
+                            <p class="text-tb-champagne mt-0.5">Affiche le lien vers la boutique officielle Fourthwall &amp; les punchlines.</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -535,6 +540,153 @@
                         </button>
                     </div>
                 </details>
+            </div>
+        </section>
+
+        <!-- TAB MERCH & DROPS -->
+        <section id="content-merch" class="space-y-8 hidden">
+            <div class="tb-glass rounded-2xl p-6 md:p-8 border border-tb-gold/50 flex flex-wrap items-center justify-between gap-4">
+                <div class="space-y-2 max-w-3xl">
+                    <span class="px-3 py-1 rounded bg-tb-deepred text-tb-goldlight border border-tb-gold/40 font-display text-xs font-black uppercase tracking-widest" data-i18n="merch_badge">SPHÈRE MUTANTE // PUNCHLINES CULTES &amp; DROPS</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-black uppercase gold-text-gradient tracking-wide" data-i18n="merch_title">BOUTIQUE OFFICIELLE — THE BEYOND SHOW</h2>
+                    <p class="font-sans text-sm sm:text-base text-tb-champagne leading-relaxed" data-i18n="merch_desc">
+                        Une sphère mutante qui s'adapte à l'occasion, des punchlines cultes de l'émission et des emplacements prévus pour nos futurs partenaires officiels.
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-2.5">
+                    <a href="https://admin.fourthwall.com/store/the-beyond-show/" target="_blank" rel="noopener noreferrer" class="btn-gold px-5 py-3 rounded-xl font-display text-sm font-black uppercase tracking-wider" data-i18n="merch_open_shop">
+                        OUVRIR LA BOUTIQUE ↗
+                    </a>
+                    <button onclick="copyShareLink('https://admin.fourthwall.com/store/the-beyond-show/')" class="px-4 py-3 rounded-xl bg-tb-obsidian border border-tb-gold/40 text-tb-goldlight font-display text-xs font-black uppercase cursor-pointer" title="Copier le lien boutique">
+                        📋 LIEN !MERCH
+                    </button>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="font-display text-2xl font-black uppercase gold-text-gradient" data-i18n="merch_quartet_title">QUATUOR DE LANCEMENT // ÉDITION FONDATRICE</h3>
+                    <span class="font-sans text-xs text-tb-champagne" data-i18n="merch_quartet_sub">Zones de co-branding réservées sur chaque pièce</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <div class="tb-glass rounded-2xl p-5 border border-tb-gold/45 tb-card-lift flex flex-col justify-between space-y-4">
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <span class="font-display text-xs font-black uppercase px-2 py-0.5 rounded bg-tb-gold/15 text-tb-goldlight border border-tb-gold/40">T-SHIRT CORE</span>
+                                <span class="font-display text-[11px] font-bold text-tb-champagne uppercase">SPHÈRE MÉTAL</span>
+                            </div>
+                            <h4 class="font-display text-xl font-black uppercase text-tb-ivory leading-snug">« JE BOSSE PENDANT QUE J'BOSS LES MÊÊÊÊCS... »</h4>
+                            <p class="font-sans text-xs text-tb-champagne">
+                                Punchline réflexe grand format au dos en Big Shoulders Display, sphère métallique et réserve haut du dos pour éditions spéciales.
+                            </p>
+                        </div>
+                        <div class="flex items-center justify-between pt-3 border-t border-tb-gold/20">
+                            <span class="font-display text-2xl font-black text-tb-goldlight">25 €</span>
+                            <a href="https://admin.fourthwall.com/store/the-beyond-show/" target="_blank" rel="noopener noreferrer" class="btn-crimson px-4 py-2 rounded-xl font-display text-xs font-black uppercase">VOIR ↗</a>
+                        </div>
+                    </div>
+
+                    <div class="tb-glass rounded-2xl p-5 border border-tb-crimson/60 tb-card-lift flex flex-col justify-between space-y-4">
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <span class="font-display text-xs font-black uppercase px-2 py-0.5 rounded bg-tb-crimson/20 text-tb-mythic border border-tb-crimson/50">HOODIE SIGNATURE</span>
+                                <span class="font-display text-[11px] font-bold text-tb-champagne uppercase">SCEAU OR &amp; BORDEAUX</span>
+                            </div>
+                            <h4 class="font-display text-xl font-black uppercase text-tb-ivory leading-snug">« L'ÊTRE ET LE PYRA »</h4>
+                            <p class="font-sans text-xs text-tb-champagne">
+                                Composition manifeste au dos, sceau de la sphère dorée et emplacement manche dédié aux collaborations.
+                            </p>
+                        </div>
+                        <div class="flex items-center justify-between pt-3 border-t border-tb-gold/20">
+                            <span class="font-display text-2xl font-black text-tb-goldlight">45 €</span>
+                            <a href="https://admin.fourthwall.com/store/the-beyond-show/" target="_blank" rel="noopener noreferrer" class="btn-crimson px-4 py-2 rounded-xl font-display text-xs font-black uppercase">VOIR ↗</a>
+                        </div>
+                    </div>
+
+                    <div class="tb-glass rounded-2xl p-5 border border-tb-steelblue/45 tb-card-lift flex flex-col justify-between space-y-4">
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <span class="font-display text-xs font-black uppercase px-2 py-0.5 rounded bg-tb-steelblue/15 text-tb-steelblue border border-tb-steelblue/40">MUG NOIR MAT</span>
+                                <span class="font-display text-[11px] font-bold text-tb-champagne uppercase">RITUEL LIVE</span>
+                            </div>
+                            <h4 class="font-display text-xl font-black uppercase text-tb-ivory leading-snug">« GNEU GNEU EUH GNEU »</h4>
+                            <p class="font-sans text-xs text-tb-champagne">
+                                Compagnon des débats du samedi soir avec réplique culte contrastée et signature TB Show.
+                            </p>
+                        </div>
+                        <div class="flex items-center justify-between pt-3 border-t border-tb-gold/20">
+                            <span class="font-display text-2xl font-black text-tb-goldlight">15 €</span>
+                            <a href="https://admin.fourthwall.com/store/the-beyond-show/" target="_blank" rel="noopener noreferrer" class="btn-crimson px-4 py-2 rounded-xl font-display text-xs font-black uppercase">VOIR ↗</a>
+                        </div>
+                    </div>
+
+                    <div class="tb-glass rounded-2xl p-5 border border-tb-amethyst/50 tb-card-lift flex flex-col justify-between space-y-4">
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <span class="font-display text-xs font-black uppercase px-2 py-0.5 rounded bg-tb-amethyst/20 text-purple-300 border border-tb-amethyst/45">CASQUETTE BRODÉE</span>
+                                <span class="font-display text-[11px] font-bold text-tb-champagne uppercase">SANS TAILLE</span>
+                            </div>
+                            <h4 class="font-display text-xl font-black uppercase text-tb-ivory leading-snug">« I AM TITOUILLE »</h4>
+                            <p class="font-sans text-xs text-tb-champagne">
+                                Broderie relief frontale nette, sphère mutante brodée et côté latéral prévu pour futurs partenaires.
+                            </p>
+                        </div>
+                        <div class="flex items-center justify-between pt-3 border-t border-tb-gold/20">
+                            <span class="font-display text-2xl font-black text-tb-goldlight">24 €</span>
+                            <a href="https://admin.fourthwall.com/store/the-beyond-show/" target="_blank" rel="noopener noreferrer" class="btn-crimson px-4 py-2 rounded-xl font-display text-xs font-black uppercase">VOIR ↗</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tb-glass rounded-2xl p-6 md:p-8 border-2 border-tb-gold/55 space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div class="space-y-1 max-w-3xl">
+                        <span class="px-3 py-1 rounded bg-tb-gold/20 text-tb-goldlight border border-tb-gold/50 font-display text-xs font-black uppercase tracking-widest">ÉDITION COLLECTOR // CARTES POSTALES</span>
+                        <h3 class="font-display text-2xl sm:text-3xl font-black uppercase gold-text-gradient pt-1">PACK CARTES POSTALES DU BEYOND (7 PUNCHLINES)</h3>
+                        <p class="font-sans text-xs sm:text-sm text-tb-champagne">
+                            Format A6 mat avec timbre Sphère TB Show au verso et zone « Édition / Partenaire officiel ».
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="font-display text-3xl font-black text-tb-goldlight">12 €</span>
+                        <a href="https://admin.fourthwall.com/store/the-beyond-show/" target="_blank" rel="noopener noreferrer" class="btn-gold px-5 py-3 rounded-xl font-display text-sm font-black uppercase tracking-wider">
+                            LE PACK COLLECTOR ↗
+                        </a>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-tb-obsidian/90 border border-tb-steelblue/45 rounded-xl p-4 space-y-1">
+                        <span class="font-display text-xs font-black uppercase text-tb-steelblue">CARTE #01 // GRAND NORD</span>
+                        <h4 class="font-display text-lg font-black uppercase text-tb-ivory">« CRAZYJACK IS AN INUIT CITIZEN »</h4>
+                        <p class="font-sans text-xs text-tb-champagne">Sphère givrée bleu acier &amp; cachet postal TB Show.</p>
+                    </div>
+                    <div class="bg-tb-obsidian/90 border border-tb-gold/45 rounded-xl p-4 space-y-1">
+                        <span class="font-display text-xs font-black uppercase text-tb-goldlight">CARTE #02 // VINTAGE STUDIO</span>
+                        <h4 class="font-display text-lg font-black uppercase text-tb-ivory">« LES ROMAING Y EN A DES BIENG »</h4>
+                        <p class="font-sans text-xs text-tb-champagne">Sphère laiton doré &amp; cadre rétro cinéma.</p>
+                    </div>
+                    <div class="bg-tb-obsidian/90 border border-tb-crimson/55 rounded-xl p-4 space-y-1">
+                        <span class="font-display text-xs font-black uppercase text-tb-mythic">CARTE #03 // ANTENNE DIRECTE</span>
+                        <h4 class="font-display text-lg font-black uppercase text-tb-ivory">« LAISSEZ PARLER LÉO SVP »</h4>
+                        <p class="font-sans text-xs text-tb-champagne">Sphère bordeaux ON AIR &amp; micro studio.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tb-glass rounded-2xl p-6 border border-tb-gold/45 flex flex-wrap items-center justify-between gap-4">
+                <div class="space-y-1 max-w-2xl">
+                    <span class="font-display text-xs font-black uppercase tracking-widest text-tb-gold">SPONSORS &amp; COLLABORATIONS OFFICIELLES</span>
+                    <h4 class="font-display text-xl font-black uppercase text-tb-ivory">UNE SPHÈRE MODULAIRE PRÊTE POUR LE CO-BRANDING</h4>
+                    <p class="font-sans text-xs text-tb-champagne">
+                        Chaque Drop permet d'adapter la sphère TB Show aux couleurs d'un partenaire et d'activer une signature <strong class="text-tb-goldlight">TB SHOW × PARTENAIRE</strong>.
+                    </p>
+                </div>
+                <button onclick="switchTab('ecolab')" class="btn-gold px-4 py-2.5 rounded-xl font-display text-xs font-black uppercase tracking-wider cursor-pointer">
+                    DÉCOUVRIR L'ÉCOSYSTÈME →
+                </button>
             </div>
         </section>
 
@@ -1058,6 +1210,13 @@
                 lp_join_btn: "REJOINDRE SUR BANDCAMP ↗",
                 lp_copy_btn: "COPIER LE LIEN",
                 lp_admin_summary: "⚙️ CONTRÔLE HÔTE : CONFIGURER LA LISTENING PARTY & L'OVERLAY OBS",
+                tab_merch: "MERCH & DROPS",
+                merch_badge: "SPHÈRE MUTANTE // PUNCHLINES CULTES & DROPS",
+                merch_title: "BOUTIQUE OFFICIELLE — THE BEYOND SHOW",
+                merch_desc: "Une sphère mutante qui s'adapte à l'occasion, des punchlines cultes de l'émission et des emplacements prévus pour nos futurs partenaires officiels.",
+                merch_open_shop: "OUVRIR LA BOUTIQUE ↗",
+                merch_quartet_title: "QUATUOR DE LANCEMENT // ÉDITION FONDATRICE",
+                merch_quartet_sub: "Zones de co-branding réservées sur chaque pièce",
                 games_heading: "ARÈNE DES MINI-JEUX",
                 game_poker: "Duel Texas Hold'em interactif.",
                 game_hang: "Pendu synchronisé pour la communauté.",
@@ -1204,6 +1363,13 @@
                 lp_join_btn: "JOIN ON BANDCAMP ↗",
                 lp_copy_btn: "COPY LINK",
                 lp_admin_summary: "⚙️ HOST CONTROL: CONFIGURE LISTENING PARTY & OBS OVERLAY",
+                tab_merch: "MERCH & DROPS",
+                merch_badge: "MUTANT SPHERE // ICONIC PUNCHLINES & DROPS",
+                merch_title: "OFFICIAL STORE — THE BEYOND SHOW",
+                merch_desc: "A mutant sphere that adapts to the occasion, iconic show punchlines, and dedicated slots for future official partners.",
+                merch_open_shop: "OPEN STORE ↗",
+                merch_quartet_title: "LAUNCH QUARTET // FOUNDING EDITION",
+                merch_quartet_sub: "Reserved co-branding slots on every piece",
                 games_heading: "MINI-GAMES ARENA",
                 game_poker: "Interactive Texas Hold'em duel.",
                 game_hang: "Synchronized community hangman.",
@@ -1626,7 +1792,7 @@ function applyStreamBadgeUI(isLive) {
         } catch (e) {}
 
         window.switchTab = function(tabId) {
-            ["hunt", "live", "minigames", "ecolab", "occasions", "travel", "leaderboard"].forEach(id => {
+            ["hunt", "live", "merch", "minigames", "ecolab", "occasions", "travel", "leaderboard"].forEach(id => {
                 const sec = document.getElementById(`content-${id}`);
                 const btn = document.getElementById(`tabBtn-${id}`);
                 if (sec) sec.classList.add("hidden");
