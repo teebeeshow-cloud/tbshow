@@ -277,10 +277,6 @@
             <button onclick="switchTab('merch')" id="tabBtn-merch" class="hub-tab px-2.5 xl:px-3.5 py-2 font-display text-xs xl:text-sm font-black tracking-wide uppercase whitespace-nowrap cursor-pointer" data-i18n="tab_merch">BOUTIQUE & DROPS</button>
             <button onclick="switchTab('minigames')" id="tabBtn-minigames" class="hub-tab px-2.5 xl:px-3.5 py-2 font-display text-xs xl:text-sm font-black tracking-wide uppercase whitespace-nowrap cursor-pointer" data-i18n="tab_games">ARÈNE DES MINI-JEUX</button>
             <button onclick="switchTab('ecolab')" id="tabBtn-ecolab" class="hub-tab px-2.5 xl:px-3.5 py-2 font-display text-xs xl:text-sm font-black tracking-wide uppercase whitespace-nowrap cursor-pointer" data-i18n="tab_ecolab">TERRA 4.0 // ECO-LAB</button>
-            <button onclick="switchTab('occasions')" id="tabBtn-occasions" class="hub-tab px-2.5 xl:px-3.5 py-2 font-display text-xs xl:text-sm font-black tracking-wide uppercase whitespace-nowrap cursor-pointer flex items-center gap-1">
-                <span>🎂</span>
-                <span data-i18n="tab_occasions">BIRTHDAYS & OCCASIONS</span>
-            </button>
             <button onclick="switchTab('travel')" id="tabBtn-travel" class="hub-tab px-2.5 xl:px-3.5 py-2 font-display text-xs xl:text-sm font-black tracking-wide uppercase whitespace-nowrap cursor-pointer" data-i18n="tab_travel">BONS PLANS VOYAGE</button>
             <button onclick="switchTab('leaderboard')" id="tabBtn-leaderboard" class="hub-tab px-2.5 xl:px-3.5 py-2 font-display text-xs xl:text-sm font-black tracking-wide uppercase whitespace-nowrap cursor-pointer" data-i18n="tab_leaderboard">CLASSEMENT & COFFRE</button>
         </div>
@@ -456,10 +452,6 @@
                         <div class="bg-tb-obsidian/90 border border-tb-gold/30 rounded-xl p-3">
                             <span class="font-display text-sm font-black text-emerald-400">!eco</span>
                             <p class="text-tb-champagne mt-0.5">Active +1 m² bio-intensif sur Terra 4.0 avec alerte OBS.</p>
-                        </div>
-                        <div class="bg-tb-obsidian/90 border border-tb-gold/30 rounded-xl p-3">
-                            <span class="font-display text-sm font-black text-tb-amethyst">!gift</span>
-                            <p class="text-tb-champagne mt-0.5">Déclenche l'overlay OBS Joyeux Anniversaire / Occasion en direct !</p>
                         </div>
                         <div class="bg-tb-obsidian/90 border border-tb-gold/30 rounded-xl p-3">
                             <span class="font-display text-sm font-black text-tb-steelblue">!coins</span>
@@ -790,231 +782,6 @@
             </div>
         </section>
 
-        <!-- TAB 5: ANNIV & OCCASIONS -->
-        <section id="content-occasions" class="space-y-8 hidden">
-            <div class="tb-glass rounded-2xl p-6 md:p-8 border border-tb-gold/55 flex flex-wrap items-center justify-between gap-4">
-                <div class="space-y-2 max-w-3xl">
-                    <span class="px-3 py-1 rounded bg-tb-amethyst/20 text-purple-300 border border-tb-amethyst/50 font-display text-xs font-black uppercase tracking-widest" data-i18n="occ_badge">CÉLÉBRATIONS & SPONSORING COMMUNAUTAIRE // SYNC OBS</span>
-                    <h2 class="font-display text-3xl sm:text-4xl font-black uppercase gold-text-gradient tracking-wide" data-i18n="occ_title">C'EST TON MOMENT ? MARQUE LE COUP EN DIRECT !</h2>
-                    <p class="font-sans text-sm sm:text-base text-tb-champagne leading-relaxed" data-i18n="occ_desc">
-                        Inscris ta date et ton horaire ci-dessous pour déclencher l'overlay OBS « Joyeux Anniversaire » et la commande chat <strong class="text-tb-goldlight">!gift</strong>.
-                    </p>
-                </div>
-                <button onclick="triggerGiftCelebration('HUB_MANUAL')" class="btn-amethyst px-5 py-3 rounded-xl font-display text-sm font-black uppercase tracking-wider cursor-pointer" data-i18n="occ_trigger_btn">
-                    🎉 DÉCLENCHER L'ALERTE OBS (!gift)
-                </button>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                <div class="lg:col-span-7 tb-glass rounded-2xl p-6 md:p-8 border-2 border-tb-gold/65 space-y-6">
-                    <div class="flex flex-wrap items-center justify-between gap-3">
-                        <div class="flex items-center gap-2">
-                            <span id="occHeroTag" class="px-3 py-1 rounded bg-tb-deepred text-tb-goldlight border border-tb-gold/45 font-display text-xs font-black uppercase tracking-widest">🎂 BIRTHDAY</span>
-                            <span id="occLiveStatusBadge" class="px-2.5 py-1 rounded bg-tb-charcoal text-tb-champagne border border-tb-gold/30 font-display text-xs font-black uppercase">COUNTDOWN</span>
-                        </div>
-                        <span id="occHeroDateDisplay" class="font-display text-xs font-bold text-tb-steelblue uppercase tracking-wider">-- / -- / ----</span>
-                    </div>
-
-                    <div>
-                        <p class="font-sans text-xs uppercase tracking-widest text-tb-champagne" data-i18n="occ_honoree_label">CÉLÉBRATION DE</p>
-                        <h3 id="occHeroName" class="font-display text-4xl sm:text-5xl font-black uppercase gold-text-gradient tracking-wide mt-0.5">TB SHOW COMMUNITY</h3>
-                        <p id="occHeroMessage" class="font-sans text-sm text-tb-ivory italic mt-2 bg-tb-obsidian/75 border-l-2 border-tb-gold px-4 py-2.5 rounded-r-xl">
-                            « Happy Birthday! Live celebration on The Beyond Show! »
-                        </p>
-                    </div>
-
-                    <div class="grid grid-cols-4 gap-3 text-center">
-                        <div class="bg-tb-obsidian/90 border border-tb-gold/40 rounded-xl p-3">
-                            <div id="cdDays" class="font-display text-3xl sm:text-4xl font-black text-tb-goldlight">00</div>
-                            <div id="cdDaysUnit" class="font-display text-[11px] font-bold uppercase text-tb-champagne">JOURS</div>
-                        </div>
-                        <div class="bg-tb-obsidian/90 border border-tb-gold/40 rounded-xl p-3">
-                            <div id="cdHours" class="font-display text-3xl sm:text-4xl font-black text-tb-goldlight">00</div>
-                            <div id="cdHoursUnit" class="font-display text-[11px] font-bold uppercase text-tb-champagne">HEURES</div>
-                        </div>
-                        <div class="bg-tb-obsidian/90 border border-tb-gold/40 rounded-xl p-3">
-                            <div id="cdMinutes" class="font-display text-3xl sm:text-4xl font-black text-tb-goldlight">00</div>
-                            <div id="cdMinsUnit" class="font-display text-[11px] font-bold uppercase text-tb-champagne">MIN</div>
-                        </div>
-                        <div class="bg-tb-obsidian/90 border border-tb-amethyst/60 rounded-xl p-3">
-                            <div id="cdSeconds" class="font-display text-3xl sm:text-4xl font-black text-purple-300">00</div>
-                            <div id="cdSecsUnit" class="font-display text-[11px] font-bold uppercase text-tb-champagne">SEC</div>
-                        </div>
-                    </div>
-
-                    <div class="space-y-4 pt-2">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div class="bg-tb-obsidian/90 border border-tb-gold/45 rounded-xl p-4 space-y-3">
-                                <div class="flex items-center justify-between">
-                                    <span class="font-display text-xs font-black uppercase text-tb-goldlight" data-i18n="occ_live_pot">🎥 CAGNOTTE LIVE SHOW</span>
-                                    <span class="font-display text-sm font-black text-tb-ivory"><span id="occLiveCurrent">0</span> € / <span id="occLiveGoal">100</span> €</span>
-                                </div>
-                                <div class="w-full h-3 rounded-full bg-tb-charcoal overflow-hidden border border-tb-gold/30">
-                                    <div id="occLiveProgressBar" class="h-full bg-gradient-to-r from-tb-crimson via-tb-gold to-tb-goldlight transition-all duration-300" style="width: 0%;"></div>
-                                </div>
-                                <p id="occLiveLabel" class="font-sans text-xs text-tb-champagne" data-i18n="occ_live_sub">Objectif soutien émission spéciale</p>
-                                <a href="https://streamlabs.com/tbshow1/tip" target="_blank" rel="noopener noreferrer" class="btn-gold w-full py-2.5 rounded-lg font-display text-xs font-black uppercase block text-center" data-i18n="occ_btn_live">
-                                    💸 SOUTENIR LE LIVE (STREAMLABS) ↗
-                                </a>
-                            </div>
-
-                            <div class="bg-tb-obsidian/90 border border-tb-amethyst/50 rounded-xl p-4 space-y-3">
-                                <div class="flex items-center justify-between">
-                                    <span class="font-display text-xs font-black uppercase text-purple-300" data-i18n="occ_gift_pot">🎁 CAGNOTTE CADEAU</span>
-                                    <span class="font-display text-sm font-black text-tb-ivory"><span id="occGiftCurrent">0</span> € / <span id="occGiftGoal">50</span> €</span>
-                                </div>
-                                <div class="w-full h-3 rounded-full bg-tb-charcoal overflow-hidden border border-tb-amethyst/35">
-                                    <div id="occGiftProgressBar" class="h-full bg-gradient-to-r from-purple-700 via-tb-amethyst to-tb-steelblue transition-all duration-300" style="width: 0%;"></div>
-                                </div>
-                                <p id="occGiftLabel" class="font-sans text-xs text-tb-champagne">Bon d'achat / attention pour l'abonné</p>
-                                <a href="https://streamlabs.com/tbshow1/tip" target="_blank" rel="noopener noreferrer" class="btn-amethyst w-full py-2.5 rounded-lg font-display text-xs font-black uppercase block text-center" data-i18n="occ_btn_gift">
-                                    🎁 PARTICIPER AU CADEAU (STREAMLABS) ↗
-                                </a>
-                            </div>
-                        </div>
-
-                        <div class="bg-tb-obsidian/70 border border-tb-gold/25 rounded-xl px-4 py-2.5 text-xs text-tb-champagne" data-i18n="occ_tip_note">
-                            💡 Les dons réels passent par streamlabs.com/tbshow1/tip. Indique LIVE ou CADEAU + le prénom dans ton message de don.
-                        </div>
-
-                        <div class="bg-tb-obsidian/90 border border-tb-gold/35 rounded-xl p-4 space-y-3">
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <div class="flex items-center gap-2">
-                                    <span id="hostPotLockBadge" class="px-2.5 py-0.5 rounded bg-tb-charcoal text-tb-champagne border border-tb-gold/30 font-display text-xs font-black uppercase">🔒 CONTRÔLE HÔTE VERROUILLÉ</span>
-                                    <span class="font-sans text-xs text-tb-champagne" data-i18n="host_pot_desc">Validation des montants réels reçus sur Streamlabs</span>
-                                </div>
-                                <div id="hostPinUnlockBox" class="flex items-center gap-2">
-                                    <input type="password" id="hostPotPinInput" placeholder="PIN hôte (défaut: 2026)" class="tb-input py-1.5 px-3 text-xs w-44" />
-                                    <button onclick="unlockHostPotControls()" class="btn-gold px-3.5 py-1.5 rounded-lg font-display text-xs font-black uppercase cursor-pointer" data-i18n="host_unlock_btn">DÉVERROUILLER</button>
-                                </div>
-                                <button id="hostPinLockBtn" onclick="lockHostPotControls()" class="hidden px-3 py-1.5 rounded-lg bg-tb-charcoal border border-tb-gold/40 text-tb-goldlight font-display text-xs font-black uppercase cursor-pointer" data-i18n="host_lock_btn">VERROUILLER</button>
-                            </div>
-
-                            <div id="hostPotControlsPanel" class="hidden pt-2 border-t border-tb-gold/20 space-y-3">
-                                <div class="bg-tb-charcoal/60 border border-tb-gold/20 rounded-lg p-3">
-                                    <label class="block font-display text-[11px] font-black uppercase text-tb-champagne mb-1" data-i18n="host_donor_lbl">PSEUDO DU DONATEUR STREAMLABS (OPTIONNEL)</label>
-                                    <input type="text" id="hostDonorNameInput" placeholder="Ex: Yann, Dudusse..." class="tb-input py-1.5 text-xs" />
-                                </div>
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                    <div class="bg-tb-charcoal/80 border border-tb-gold/25 rounded-lg p-3 space-y-2">
-                                        <div class="font-display text-xs font-black uppercase text-tb-goldlight" data-i18n="host_add_live">AJOUTER DON RÉEL — CAGNOTTE LIVE (€)</div>
-                                        <div class="flex gap-2">
-                                            <input type="number" id="hostAddLiveAmount" min="0.5" step="0.5" placeholder="Ex: 10" class="tb-input py-1.5 text-xs" />
-                                            <button onclick="hostAddRealDonation('live')" class="btn-crimson px-4 py-1.5 rounded-lg font-display text-xs font-black uppercase cursor-pointer whitespace-nowrap" data-i18n="host_validate_live">+ VALIDER LIVE</button>
-                                        </div>
-                                    </div>
-                                    <div class="bg-tb-charcoal/80 border border-tb-amethyst/30 rounded-lg p-3 space-y-2">
-                                        <div class="font-display text-xs font-black uppercase text-purple-300" data-i18n="host_add_gift">AJOUTER DON RÉEL — CAGNOTTE CADEAU (€)</div>
-                                        <div class="flex gap-2">
-                                            <input type="number" id="hostAddGiftAmount" min="0.5" step="0.5" placeholder="Ex: 15" class="tb-input py-1.5 text-xs" />
-                                            <button onclick="hostAddRealDonation('gift')" class="btn-amethyst px-4 py-1.5 rounded-lg font-display text-xs font-black uppercase cursor-pointer whitespace-nowrap" data-i18n="host_validate_gift">+ VALIDER CADEAU</button>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="bg-tb-charcoal/80 border border-tb-gold/25 rounded-lg p-3 space-y-2">
-                                    <div class="flex items-center justify-between">
-                                        <span class="font-display text-xs font-black uppercase text-tb-goldlight" data-i18n="host_log_title">📜 JOURNAL DES DONS VALIDÉS (STREAMLABS)</span>
-                                        <span id="hostDonationLogCount" class="font-sans text-[11px] text-tb-champagne">0 don enregistré</span>
-                                    </div>
-                                    <div id="hostDonationLogList" class="max-h-36 overflow-y-auto divide-y divide-tb-gold/15 text-xs">
-                                        <p class="py-2 text-tb-champagne italic" data-i18n="host_log_empty">Aucun don validé pour cette célébration.</p>
-                                    </div>
-                                </div>
-
-                                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-                                    <span class="text-tb-champagne" data-i18n="host_test_lbl">Mode test visuel :</span>
-                                    <div class="flex gap-2">
-                                        <button onclick="triggerGiftCelebration('TEST_OVERLAY')" class="px-3 py-1.5 rounded-lg bg-tb-charcoal border border-tb-gold/40 text-tb-goldlight font-display text-xs font-black uppercase cursor-pointer" data-i18n="host_test_popup">TEST POPUP OBS</button>
-                                        <button onclick="hostResetPots()" class="px-3 py-1.5 rounded-lg bg-tb-deepred/60 border border-tb-crimson text-tb-ivory font-display text-xs font-black uppercase cursor-pointer" data-i18n="host_reset_pots">RÉINITIALISER (0 €)</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="flex flex-wrap items-center justify-between gap-3 bg-tb-deepred/35 border border-tb-gold/35 rounded-xl p-4">
-                        <div class="text-xs">
-                            <span class="font-display font-black uppercase text-tb-goldlight" data-i18n="occ_cheer_title">SOUHAITER UN JOYEUX ANNIVERSAIRE EN DIRECT :</span>
-                            <p class="text-tb-champagne" data-i18n="occ_cheer_desc">Envoie une salve festive sur l'overlay OBS (50 TB-Coins ou commande !gift dans le chat).</p>
-                        </div>
-                        <button onclick="sendHubGiftCheer()" class="btn-gold px-4 py-2.5 rounded-xl font-display text-xs font-black uppercase tracking-wider cursor-pointer shrink-0" data-i18n="occ_cheer_btn">
-                            🎂 ENVOYER UN VŒU (50 TB)
-                        </button>
-                    </div>
-                </div>
-
-                <div class="lg:col-span-5 tb-glass rounded-2xl p-6 md:p-8 border border-tb-gold/45 space-y-5">
-                    <div>
-                        <span class="font-display text-xs font-black uppercase tracking-widest text-tb-gold" data-i18n="occ_form_sub">ESPACE ABONNÉ & SPONSORING</span>
-                        <h3 class="font-display text-2xl font-black uppercase gold-text-gradient mt-0.5" data-i18n="occ_form_title">PROGRAMMER MA DATE & MA CAGNOTTE</h3>
-                    </div>
-
-                    <div class="space-y-3.5">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div>
-                                <label class="block font-display text-xs font-bold uppercase text-tb-champagne mb-1" data-i18n="occ_lbl_type">TYPE D'OCCASION</label>
-                                <select id="occInputType" class="tb-input">
-                                    <option value="ANNIVERSAIRE">🎂 Anniversaire</option>
-                                    <option value="FÊTE / CÉLÉBRATION">🥂 Fête / Célébration</option>
-                                    <option value="DIPLÔME / PROJET">🎓 Diplôme / Réussite</option>
-                                    <option value="SPÉCIAL STREAM">⚡ Émission Spéciale</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block font-display text-xs font-bold uppercase text-tb-champagne mb-1" data-i18n="occ_lbl_name">PRÉNOM / PSEUDO CONCERNÉ</label>
-                                <input type="text" id="occInputName" placeholder="Ex: Yann, Nina..." class="tb-input" />
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div>
-                                <label class="block font-display text-xs font-bold uppercase text-tb-champagne mb-1" data-i18n="occ_lbl_date">DATE DE L'ÉVÉNEMENT</label>
-                                <input type="date" id="occInputDate" class="tb-input" />
-                            </div>
-                            <div>
-                                <label class="block font-display text-xs font-bold uppercase text-tb-champagne mb-1" data-i18n="occ_lbl_time">HORAIRE CHOISI</label>
-                                <input type="time" id="occInputTime" value="21:00" class="tb-input" />
-                            </div>
-                        </div>
-
-                        <div>
-                            <label class="block font-display text-xs font-bold uppercase text-tb-champagne mb-1" data-i18n="occ_lbl_msg">MESSAGE / DÉDICACE POUR L'OVERLAY</label>
-                            <input type="text" id="occInputMessage" placeholder="Ex: Joyeux anniversaire !" class="tb-input" />
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div>
-                                <label class="block font-display text-xs font-bold uppercase text-tb-champagne mb-1" data-i18n="occ_lbl_live_goal">OBJECTIF CAGNOTTE LIVE (€)</label>
-                                <input type="number" id="occInputLiveGoal" min="0" value="100" class="tb-input" />
-                            </div>
-                            <div>
-                                <label class="block font-display text-xs font-bold uppercase text-tb-champagne mb-1" data-i18n="occ_lbl_gift_goal">OBJECTIF CADEAU (€)</label>
-                                <input type="number" id="occInputGiftGoal" min="0" value="50" class="tb-input" />
-                            </div>
-                        </div>
-
-                        <div>
-                            <label class="block font-display text-xs font-bold uppercase text-tb-champagne mb-1" data-i18n="occ_lbl_wish">SOUHAIT CADEAU</label>
-                            <input type="text" id="occInputGiftWish" placeholder="Ex: Bon d'achat Bandcamp" class="tb-input" />
-                        </div>
-
-                        <button onclick="saveOccasionEvent()" class="btn-gold w-full py-3.5 rounded-xl font-display text-base font-black uppercase tracking-wider cursor-pointer" data-i18n="occ_save_btn">
-                            ENREGISTRER & ACTIVER LE COMPTE À REBOURS
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="tb-glass rounded-2xl p-6 md:p-8 border border-tb-gold/45 space-y-4">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <h3 class="font-display text-2xl font-black uppercase gold-text-gradient" data-i18n="occ_queue_title">CALENDRIER DES CÉLÉBRATIONS INSCRITES</h3>
-                    <span class="font-sans text-xs text-tb-champagne" data-i18n="occ_queue_hint">Cliquez sur « Mettre à la une » pour basculer l'overlay OBS</span>
-                </div>
-                <div id="occasionsQueueList" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
-            </div>
-        </section>
-
         <!-- TAB 6: TRAVEL -->
         <section id="content-travel" class="space-y-8 hidden">
             <div class="tb-glass rounded-2xl p-6 md:p-8 border border-tb-gold/50 space-y-3">
@@ -1149,7 +916,6 @@
                 subtitle: "OFFICIAL COMMUNITY HUB // COFFRE DIMENSIONNEL",
                 tab_hunt: "ROUE & RELIQUES",
                 tab_live: "LIVE & LISTENING",
-                tab_occasions: "ANNIV & OCCASIONS",
                 tab_games: "ARÈNE DES MINI-JEUX",
                 tab_ecolab: "TERRA 4.0 // ECO-LAB",
                 tab_travel: "BONS PLANS VOYAGE",
@@ -1239,54 +1005,6 @@
                 eco_label_total: "APPORT INDICATIF (€)",
                 eco_label_contact: "EMAIL OU CONTACT PARTENAIRE",
                 eco_btn_capital: "ENREGISTRER MON INTENTION DE SOUSCRIPTION",
-                occ_badge: "CÉLÉBRATIONS & SPONSORING COMMUNAUTAIRE // SYNC OBS",
-                occ_title: "C'EST TON MOMENT ? MARQUE LE COUP EN DIRECT !",
-                occ_desc: "Inscris ta date et ton horaire ci-dessous pour déclencher l'overlay OBS « Joyeux Anniversaire » et la commande chat !gift.",
-                occ_trigger_btn: "🎉 DÉCLENCHER L'ALERTE OBS (!gift)",
-                occ_honoree_label: "CÉLÉBRATION DE",
-                occ_unit_days: "JOURS",
-                occ_unit_hours: "HEURES",
-                occ_unit_mins: "MIN",
-                occ_unit_secs: "SEC",
-                occ_live_pot: "🎥 CAGNOTTE LIVE SHOW",
-                occ_live_sub: "Objectif soutien émission spéciale",
-                occ_gift_pot: "🎁 CAGNOTTE CADEAU",
-                occ_btn_live: "💸 SOUTENIR LE LIVE (STREAMLABS) ↗",
-                occ_btn_gift: "🎁 PARTICIPER AU CADEAU (STREAMLABS) ↗",
-                occ_tip_note: "💡 Les dons réels passent par streamlabs.com/tbshow1/tip. Indique LIVE ou CADEAU + le prénom dans ton message de don.",
-                host_pot_desc: "Validation des montants réels reçus sur Streamlabs",
-                host_unlock_btn: "DÉVERROUILLER",
-                host_lock_btn: "VERROUILLER",
-                host_donor_lbl: "PSEUDO DU DONATEUR STREAMLABS (OPTIONNEL)",
-                host_add_live: "AJOUTER DON RÉEL — CAGNOTTE LIVE (€)",
-                host_validate_live: "+ VALIDER LIVE",
-                host_add_gift: "AJOUTER DON RÉEL — CAGNOTTE CADEAU (€)",
-                host_validate_gift: "+ VALIDER CADEAU",
-                host_log_title: "📜 JOURNAL DES DONS VALIDÉS (STREAMLABS)",
-                host_log_empty: "Aucun don validé pour cette célébration.",
-                host_test_lbl: "Mode test visuel :",
-                host_test_popup: "TEST POPUP OBS",
-                host_reset_pots: "RÉINITIALISER (0 €)",
-                occ_cheer_title: "SOUHAITER UN JOYEUX ANNIVERSAIRE EN DIRECT :",
-                occ_cheer_desc: "Envoie une salve festive sur l'overlay OBS (50 TB-Coins ou commande !gift dans le chat).",
-                occ_cheer_btn: "🎂 ENVOYER UN VŒU (50 TB)",
-                occ_form_sub: "ESPACE ABONNÉ & SPONSORING",
-                occ_form_title: "PROGRAMMER MA DATE & MA CAGNOTTE",
-                occ_lbl_type: "TYPE D'OCCASION",
-                occ_lbl_name: "PRÉNOM / PSEUDO CONCERNÉ",
-                occ_lbl_date: "DATE DE L'ÉVÉNEMENT",
-                occ_lbl_time: "HORAIRE CHOISI",
-                occ_lbl_msg: "MESSAGE / DÉDICACE POUR L'OVERLAY",
-                occ_lbl_live_goal: "OBJECTIF CAGNOTTE LIVE (€)",
-                occ_lbl_gift_goal: "OBJECTIF CADEAU (€)",
-                occ_lbl_wish: "SOUHAIT CADEAU",
-                occ_wish_ph: "Ex: Bon d'achat Bandcamp",
-                occ_save_btn: "ENREGISTRER & ACTIVER LE COMPTE À REBOURS",
-                occ_queue_title: "CALENDRIER DES CÉLÉBRATIONS INSCRITES",
-                occ_queue_hint: "Cliquez sur « Mettre à la une » pour basculer l'overlay OBS",
-                occ_set_featured: "METTRE À LA UNE (OBS)",
-                occ_queue_empty: "Aucune autre célébration enregistrée dans la file d'attente.",
-                occ_featured_title: "MIS À LA UNE",
                 travel_heading: "BONS PLANS VOYAGE & PARTENARIATS",
                 travel_desc: "Explorez et planifiez vos déplacements et séjours sélectionnés pour la communauté de The Beyond Show.",
                 travel_search_title: "🔍 COMPARATEUR DE VOYAGE RAPIDE",
@@ -1318,7 +1036,6 @@
                 subtitle: "OFFICIAL COMMUNITY HUB // DIMENSIONAL VAULT",
                 tab_hunt: "HUNT WHEEL & RELICS",
                 tab_live: "LIVE & LISTENING",
-                tab_occasions: "BIRTHDAYS & OCCASIONS",
                 tab_games: "MINI-GAMES ARENA",
                 tab_ecolab: "TERRA 4.0 // ECO-LAB",
                 tab_travel: "TRAVEL DEALS",
@@ -1408,54 +1125,6 @@
                 eco_label_total: "INDICATIVE CONTRIBUTION (€)",
                 eco_label_contact: "EMAIL OR PARTNER CONTACT",
                 eco_btn_capital: "REGISTER MY SUBSCRIPTION INTENT",
-                occ_badge: "CELEBRATIONS & COMMUNITY SPONSORING // OBS SYNC",
-                occ_title: "IS IT YOUR MOMENT? MARK IT LIVE!",
-                occ_desc: "Enter your date and time below to trigger the Happy Birthday OBS overlay and the !gift chat command.",
-                occ_trigger_btn: "🎉 TRIGGER OBS ALERT (!gift)",
-                occ_honoree_label: "CELEBRATING",
-                occ_unit_days: "DAYS",
-                occ_unit_hours: "HOURS",
-                occ_unit_mins: "MIN",
-                occ_unit_secs: "SEC",
-                occ_live_pot: "🎥 LIVE SHOW POT",
-                occ_live_sub: "Special show support goal",
-                occ_gift_pot: "🎁 GIFT POT",
-                occ_btn_live: "💸 SUPPORT THE LIVE (STREAMLABS) ↗",
-                occ_btn_gift: "🎁 JOIN THE GIFT POT (STREAMLABS) ↗",
-                occ_tip_note: "💡 Real tips go through streamlabs.com/tbshow1/tip. Mention LIVE or GIFT + the name in your tip message.",
-                host_pot_desc: "Validation of real Streamlabs tips",
-                host_unlock_btn: "UNLOCK",
-                host_lock_btn: "LOCK",
-                host_donor_lbl: "STREAMLABS DONOR NAME (OPTIONAL)",
-                host_add_live: "ADD REAL TIP — LIVE POT (€)",
-                host_validate_live: "+ LIVE",
-                host_add_gift: "ADD REAL TIP — GIFT POT (€)",
-                host_validate_gift: "+ GIFT",
-                host_log_title: "📜 VALIDATED TIPS LOG (STREAMLABS)",
-                host_log_empty: "No validated tips for this celebration.",
-                host_test_lbl: "Visual test:",
-                host_test_popup: "TEST OBS POPUP",
-                host_reset_pots: "RESET (0 €)",
-                occ_cheer_title: "SEND A LIVE WISH:",
-                occ_cheer_desc: "Triggers a celebration wave on the OBS overlay (50 TB-Coins or !gift in chat).",
-                occ_cheer_btn: "🎂 SEND WISH (50 TB)",
-                occ_form_sub: "VIEWER & SPONSOR AREA",
-                occ_form_title: "SCHEDULE MY DATE & POT",
-                occ_lbl_type: "OCCASION TYPE",
-                occ_lbl_name: "HONORED NAME / HANDLE",
-                occ_lbl_date: "EVENT DATE",
-                occ_lbl_time: "SELECTED TIME",
-                occ_lbl_msg: "MESSAGE / DEDICATION FOR OVERLAY",
-                occ_lbl_live_goal: "LIVE POT GOAL (€)",
-                occ_lbl_gift_goal: "GIFT POT GOAL (€)",
-                occ_lbl_wish: "GIFT WISH",
-                occ_wish_ph: "Ex: Bandcamp gift card",
-                occ_save_btn: "SAVE & ACTIVATE COUNTDOWN",
-                occ_queue_title: "SCHEDULED CELEBRATIONS CALENDAR",
-                occ_queue_hint: "Click 'Feature on OBS' to switch the active OBS overlay",
-                occ_set_featured: "FEATURE ON OBS",
-                occ_queue_empty: "No scheduled celebrations in queue.",
-                occ_featured_title: "FEATURED UPDATED",
                 travel_heading: "TRAVEL DEALS & PARTNERSHIPS",
                 travel_desc: "Explore and plan your travels and getaways curated for The Beyond Show community.",
                 travel_search_title: "🔍 QUICK TRAVEL COMPARATOR",
@@ -1516,16 +1185,6 @@
             window.open(targetUrl, "_blank", "noopener,noreferrer");
         };
 
-        function applyOccasionLocaleUI() {
-            const t = i18n[currentLang] || i18n.fr;
-            const wishInput = document.getElementById("occInputGiftWish");
-            if (wishInput && t.occ_wish_ph) wishInput.placeholder = t.occ_wish_ph;
-            if (document.getElementById("cdDaysUnit")) document.getElementById("cdDaysUnit").innerText = t.occ_unit_days;
-            if (document.getElementById("cdHoursUnit")) document.getElementById("cdHoursUnit").innerText = t.occ_unit_hours;
-            if (document.getElementById("cdMinsUnit")) document.getElementById("cdMinsUnit").innerText = t.occ_unit_mins;
-            if (document.getElementById("cdSecsUnit")) document.getElementById("cdSecsUnit").innerText = t.occ_unit_secs;
-        }
-
         window.setLanguage = function(lang) {
             currentLang = lang === "en" ? "en" : "fr";
             document.documentElement.lang = currentLang;
@@ -1537,7 +1196,6 @@
                 const key = el.getAttribute("data-i18n");
                 if (i18n[currentLang][key]) el.innerText = i18n[currentLang][key];
             });
-            applyOccasionLocaleUI();
             window.syncGameLinks();
         };
 
@@ -1804,7 +1462,7 @@
         } catch (e) {}
 
         window.switchTab = function(tabId) {
-            ["hunt", "live", "merch", "minigames", "ecolab", "occasions", "travel", "leaderboard"].forEach(id => {
+            ["hunt", "live", "merch", "minigames", "ecolab", "travel", "leaderboard"].forEach(id => {
                 const sec = document.getElementById(`content-${id}`);
                 const btn = document.getElementById(`tabBtn-${id}`);
                 if (sec) sec.classList.add("hidden");
@@ -1816,306 +1474,6 @@
             if (targetBtn) targetBtn.classList.add("active");
             if (tabId === "leaderboard") renderLeaderboard();
         };
-
-        let activeOccasionData = null;
-        let occasionCountdownTimer = null;
-
-        onValue(ref(db, "tbshow/occasions/active"), (snap) => {
-            activeOccasionData = snap.val() || {
-                type: "ANNIVERSAIRE",
-                name: "Communauté TB Show",
-                date: new Date().toISOString().split("T")[0],
-                time: "21:00",
-                message: "Joyeux anniversaire ! Célébration en direct sur The Beyond Show !",
-                live_goal: 100,
-                live_current: 0,
-                gift_goal: 50,
-                gift_current: 0,
-                gift_wish: "Bon d'achat Bandcamp / Culture",
-                initiator: "TB Show"
-            };
-
-            const tagEl = document.getElementById("occHeroTag");
-            const nameEl = document.getElementById("occHeroName");
-            const msgEl = document.getElementById("occHeroMessage");
-            const dateEl = document.getElementById("occHeroDateDisplay");
-
-            if (tagEl) tagEl.innerText = `🎂 ${activeOccasionData.type || "ANNIVERSAIRE"}`;
-            if (nameEl) nameEl.innerText = activeOccasionData.name || "ABONNÉ TB SHOW";
-            if (msgEl) msgEl.innerText = `« ${activeOccasionData.message || "Joyeux anniversaire !"} »`;
-            if (dateEl) dateEl.innerText = `${activeOccasionData.date || ""} à ${activeOccasionData.time || "21:00"}`;
-
-            const liveCur = Number(activeOccasionData.live_current || 0);
-            const liveGoal = Math.max(1, Number(activeOccasionData.live_goal || 100));
-            const giftCur = Number(activeOccasionData.gift_current || 0);
-            const giftGoal = Math.max(1, Number(activeOccasionData.gift_goal || 50));
-
-            document.getElementById("occLiveCurrent").innerText = liveCur.toLocaleString();
-            document.getElementById("occLiveGoal").innerText = liveGoal.toLocaleString();
-            document.getElementById("occLiveProgressBar").style.width = Math.min(100, Math.round((liveCur / liveGoal) * 100)) + "%";
-
-            document.getElementById("occGiftCurrent").innerText = giftCur.toLocaleString();
-            document.getElementById("occGiftGoal").innerText = giftGoal.toLocaleString();
-            document.getElementById("occGiftProgressBar").style.width = Math.min(100, Math.round((giftCur / giftGoal) * 100)) + "%";
-            document.getElementById("occGiftLabel").innerText = activeOccasionData.gift_wish || "Bon d'achat / attention pour l'abonné";
-
-            startOccasionCountdown();
-        });
-
-        function startOccasionCountdown() {
-            if (occasionCountdownTimer) {
-                clearInterval(occasionCountdownTimer);
-                occasionCountdownTimer = null;
-            }
-
-            function tick() {
-                if (!activeOccasionData || !activeOccasionData.date) return;
-                const timeStr = activeOccasionData.time || "21:00";
-                const targetTs = new Date(`${activeOccasionData.date}T${timeStr}:00`).getTime();
-                const diff = targetTs - Date.now();
-                const badge = document.getElementById("occLiveStatusBadge");
-
-                if (isNaN(targetTs) || diff <= 0) {
-                    document.getElementById("cdDays").innerText = "00";
-                    document.getElementById("cdHours").innerText = "00";
-                    document.getElementById("cdMinutes").innerText = "00";
-                    document.getElementById("cdSeconds").innerText = "00";
-                    if (badge) {
-                        badge.innerText = "🎉 JOUR J // ON AIR !";
-                        badge.className = "px-2.5 py-1 rounded bg-tb-mythic/25 text-tb-mythic border border-tb-mythic font-display text-xs font-black uppercase";
-                    }
-                    return;
-                }
-
-                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-                const mins = Math.floor((diff / (1000 * 60)) % 60);
-                const secs = Math.floor((diff / 1000) % 60);
-
-                document.getElementById("cdDays").innerText = String(days).padStart(2, "0");
-                document.getElementById("cdHours").innerText = String(hours).padStart(2, "0");
-                document.getElementById("cdMinutes").innerText = String(mins).padStart(2, "0");
-                document.getElementById("cdSeconds").innerText = String(secs).padStart(2, "0");
-                if (badge) {
-                    badge.innerText = "⏳ COMPTE À REBOURS ACTIF";
-                    badge.className = "px-2.5 py-1 rounded bg-tb-gold/20 text-tb-goldlight border border-tb-gold/50 font-display text-xs font-black uppercase";
-                }
-            }
-
-            tick();
-            occasionCountdownTimer = setInterval(tick, 1000);
-        }
-
-        window.saveOccasionEvent = function() {
-            const name = (document.getElementById("occInputName").value || "").trim().slice(0, 60) || userState.username || "Abonné TB Show";
-            const type = document.getElementById("occInputType").value;
-            const date = document.getElementById("occInputDate").value || new Date().toISOString().split("T")[0];
-            const time = document.getElementById("occInputTime").value || "21:00";
-            const message = (document.getElementById("occInputMessage").value || "").trim().slice(0, 140) || `Joyeux anniversaire ${name} !`;
-            const liveGoal = Math.max(0, Number(document.getElementById("occInputLiveGoal").value) || 100);
-            const giftGoal = Math.max(0, Number(document.getElementById("occInputGiftGoal").value) || 50);
-            const giftWish = (document.getElementById("occInputGiftWish").value || "").trim().slice(0, 80) || "Bon d'achat / Cadeau communautaire";
-
-            const payload = {
-                type,
-                name,
-                date,
-                time,
-                message,
-                live_goal: liveGoal,
-                live_current: 0,
-                gift_goal: giftGoal,
-                gift_current: 0,
-                gift_wish: giftWish,
-                initiator: userState.username || name,
-                updated_at: Date.now()
-            };
-
-            update(ref(db, "tbshow/occasions/active"), payload);
-            push(ref(db, "tbshow/occasions/queue"), payload);
-
-            playSound("coin_win");
-            showRewardModal("CÉLÉBRATION PROGRAMMÉE", `L'événement de ${name} (${date} à ${time}) est actif sur le Hub et prêt pour l'overlay OBS !`, "🎂");
-        };
-
-        const HOST_POT_PIN = localStorage.getItem("tb_host_pot_pin") || "2026";
-        let isHostPotUnlocked = false;
-
-        window.unlockHostPotControls = function() {
-            const entered = (document.getElementById("hostPotPinInput")?.value || "").trim();
-            if (entered !== HOST_POT_PIN) {
-                showRewardModal("PIN INCORRECT", "Code PIN hôte invalide.", "🔒");
-                return;
-            }
-            isHostPotUnlocked = true;
-            document.getElementById("hostPotLockBadge").innerText = "🔓 CONTRÔLE HÔTE ACTIF";
-            document.getElementById("hostPotLockBadge").className = "px-2.5 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-500/50 font-display text-xs font-black uppercase";
-            document.getElementById("hostPinUnlockBox").classList.add("hidden");
-            document.getElementById("hostPinLockBtn").classList.remove("hidden");
-            document.getElementById("hostPotControlsPanel").classList.remove("hidden");
-            playSound("coin_win");
-        };
-
-        window.lockHostPotControls = function() {
-            isHostPotUnlocked = false;
-            document.getElementById("hostPotLockBadge").innerText = "🔒 CONTRÔLE HÔTE VERROUILLÉ";
-            document.getElementById("hostPotLockBadge").className = "px-2.5 py-0.5 rounded bg-tb-charcoal text-tb-champagne border border-tb-gold/30 font-display text-xs font-black uppercase";
-            document.getElementById("hostPinUnlockBox").classList.remove("hidden");
-            document.getElementById("hostPinLockBtn").classList.add("hidden");
-            document.getElementById("hostPotControlsPanel").classList.add("hidden");
-        };
-
-        window.hostAddRealDonation = function(potType) {
-            if (!isHostPotUnlocked) {
-                showRewardModal("ACCÈS VERROUILLÉ", "Déverrouillez le contrôle hôte avec votre PIN pour valider un don réel.", "🔒");
-                return;
-            }
-            const inputId = potType === "live" ? "hostAddLiveAmount" : "hostAddGiftAmount";
-            const amount = Number(document.getElementById(inputId)?.value || 0);
-            if (!amount || amount <= 0) {
-                showRewardModal("MONTANT INVALIDE", "Saisissez un montant supérieur à 0 €.", "⚠️");
-                return;
-            }
-
-            const donorInput = document.getElementById("hostDonorNameInput");
-            const donorName = (donorInput?.value || "").trim().slice(0, 50) || "Donateur Streamlabs";
-            const honoreeName = activeOccasionData?.name || "la célébration";
-            const field = potType === "live" ? "live_current" : "gift_current";
-
-            runTransaction(ref(db, "tbshow/occasions/active"), (cur) => {
-                const data = cur || activeOccasionData || { name: "Abonné", live_current: 0, gift_current: 0 };
-                data[field] = Math.round(((Number(data[field]) || 0) + amount) * 100) / 100;
-                return data;
-            });
-
-            push(ref(db, "tbshow/occasions/donations_log"), {
-                donor: donorName,
-                honoree: honoreeName,
-                pot_type: potType,
-                amount: amount,
-                timestamp: Date.now()
-            });
-
-            document.getElementById(inputId).value = "";
-            if (donorInput) donorInput.value = "";
-            triggerGiftCelebration(`${donorName} (+${amount} €)`);
-            playSound("coin_win");
-            showRewardModal(
-                potType === "live" ? "DON LIVE VALIDÉ" : "DON CADEAU VALIDÉ",
-                `+${amount} € (${donorName}) ajoutés à la cagnotte ${potType === "live" ? "Live" : "Cadeau"} de ${honoreeName} !`,
-                potType === "live" ? "🎥" : "🎁"
-            );
-        };
-
-        window.hostResetPots = function() {
-            if (!isHostPotUnlocked) return;
-            update(ref(db, "tbshow/occasions/active"), {
-                live_current: 0,
-                gift_current: 0,
-                updated_at: Date.now()
-            });
-            update(ref(db, "tbshow/occasions"), {
-                donations_log: null
-            });
-            showRewardModal("CAGNOTTES RÉINITIALISÉES", "Les compteurs Live/Cadeau et le journal ont été remis à zéro.", "🔄");
-        };
-
-        onValue(ref(db, "tbshow/occasions/donations_log"), (snap) => {
-            const listEl = document.getElementById("hostDonationLogList");
-            const countEl = document.getElementById("hostDonationLogCount");
-            if (!listEl) return;
-
-            const val = snap.val();
-            if (!val) {
-                if (countEl) countEl.innerText = "0 don enregistré";
-                listEl.innerHTML = `<p class="py-2 text-tb-champagne italic">Aucun don validé pour cette célébration.</p>`;
-                return;
-            }
-
-            const entries = Object.values(val).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-            if (countEl) countEl.innerText = `${entries.length} don${entries.length > 1 ? "s" : ""} enregistré${entries.length > 1 ? "s" : ""}`;
-
-            listEl.innerHTML = entries.map(item => {
-                const timeStr = item.timestamp
-                    ? new Date(item.timestamp).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })
-                    : "--:--";
-                const isLive = item.pot_type === "live";
-                const badgeClass = isLive
-                    ? "bg-tb-gold/20 text-tb-goldlight border-tb-gold/40"
-                    : "bg-tb-amethyst/20 text-purple-300 border-tb-amethyst/40";
-                const badgeLabel = isLive ? "🎥 LIVE" : "🎁 CADEAU";
-                return `
-                    <div class="py-2 flex items-center justify-between gap-2">
-                        <div class="flex items-center gap-2 min-w-0">
-                            <span class="text-[10px] text-tb-champagne font-mono">${escapeHtml(timeStr)}</span>
-                            <span class="px-1.5 py-0.5 rounded border text-[10px] font-display font-black uppercase ${badgeClass}">${badgeLabel}</span>
-                            <span class="font-bold text-tb-ivory truncate">${escapeHtml(item.donor || "Donateur")}</span>
-                        </div>
-                        <span class="font-display font-black text-emerald-400 whitespace-nowrap">+${Number(item.amount || 0).toLocaleString()} €</span>
-                    </div>
-                `;
-            }).join("");
-        });
-
-        window.sendHubGiftCheer = function() {
-            if (userState.coins < 50) {
-                showRewardModal("SOLDE INSUFFISANT", "Il faut 50 TB-Coins pour envoyer un vœu animé sur OBS (ou tapez !gift dans le chat).", "⚠️");
-                return;
-            }
-            userState.coins -= 50;
-            saveProgress();
-            refreshUI();
-            triggerGiftCelebration(userState.username || "Viewer");
-            playSound("coin_win");
-            showRewardModal("VŒU ENVOYÉ SUR OBS", `Joyeux anniversaire envoyé à ${activeOccasionData?.name || "l'abonné"} !`, "🎉");
-        };
-
-        window.triggerGiftCelebration = function(senderName) {
-            const targetName = activeOccasionData?.name || "la Communauté";
-            const occType = activeOccasionData?.type || "ANNIVERSAIRE";
-            update(ref(db, "tbshow/occasions/trigger"), {
-                sender: String(senderName || "TB Show").slice(0, 50),
-                honoree: String(targetName).slice(0, 60),
-                type: String(occType).slice(0, 40),
-                message: String(activeOccasionData?.message || `Joyeux anniversaire ${targetName} !`).slice(0, 140),
-                timestamp: Date.now()
-            });
-        };
-
-        onValue(ref(db, "tbshow/occasions/queue"), (snap) => {
-            const listEl = document.getElementById("occasionsQueueList");
-            if (!listEl) return;
-            listEl.innerHTML = "";
-            const val = snap.val();
-            if (!val) {
-                listEl.innerHTML = `<p class="font-sans text-xs text-tb-champagne col-span-3">Aucune autre célébration enregistrée dans la file d'attente.</p>`;
-                return;
-            }
-
-            const entries = Object.entries(val).reverse().slice(0, 6);
-            entries.forEach(([key, item]) => {
-                const card = document.createElement("div");
-                card.className = "bg-tb-obsidian/85 border border-tb-gold/35 rounded-xl p-4 flex flex-col justify-between space-y-3";
-                card.innerHTML = `
-                    <div>
-                        <div class="flex items-center justify-between text-xs">
-                            <span class="font-display font-black uppercase text-tb-goldlight">${escapeHtml(item.type || "ANNIVERSAIRE")}</span>
-                            <span class="text-tb-steelblue font-bold">${escapeHtml(item.date || "")} • ${escapeHtml(item.time || "")}</span>
-                        </div>
-                        <h4 class="font-display text-xl font-black uppercase text-tb-ivory mt-1">${escapeHtml(item.name || "Abonné")}</h4>
-                        <p class="font-sans text-xs text-tb-champagne mt-1 line-clamp-2">${escapeHtml(item.message || "")}</p>
-                    </div>
-                    <button class="btn-crimson w-full py-2 rounded-lg font-display text-xs font-black uppercase cursor-pointer">
-                        METTRE À LA UNE (OBS)
-                    </button>
-                `;
-                card.querySelector("button").onclick = () => {
-                    update(ref(db, "tbshow/occasions/active"), { ...item, updated_at: Date.now() });
-                    showRewardModal("MIS À LA UNE", `${item.name || "Abonné"} est maintenant affiché sur le Hub et l'overlay OBS !`, "✨");
-                };
-                listEl.appendChild(card);
-            });
-        });
 
         onValue(ref(db, "tbshow/ecolab/stats"), (snap) => {
             const val = snap.val() || { sqm: 0, euros: 0, backers: 0 };
