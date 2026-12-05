@@ -1675,16 +1675,22 @@
                 .slice(0, 64) || fallback;
         }
 
+        function getFirebaseUserKey() {
+            const uname = String(userState.username || "").trim().toLowerCase();
+            if (uname === "tbshow" || uname === "ahmed hakim djendi") return "tbshow";
+            if (uname) return sanitizeDbKey(uname, "tbshow");
+            if (userState.id) return sanitizeDbKey(userState.id, "tbshow");
+            return "tbshow";
+        }
+
         function saveProgress() {
             localStorage.setItem("tb_hub_user_v15", JSON.stringify(userState));
-            const uniqueKey = userState.id
-                ? `user_${sanitizeDbKey(userState.id)}`
-                : `guest_${sanitizeDbKey(userState.username || "Ahmed")}`;
+            const uniqueKey = getFirebaseUserKey();
             update(ref(db, "tbshow/users/" + uniqueKey), {
-                username: String(userState.username || "Ahmed Hakim Djendi").slice(0, 50),
+                username: String(userState.username || "TBSHOW").slice(0, 50),
                 avatar: safeUrl(userState.avatar, "https://assets.kick.com/images/user/default-profile.png"),
-                coins: Number(userState.coins) || 0,
-                total_spins: Number(userState.total_spins) || 0,
+                coins: Math.max(0, Number(userState.coins) || 0),
+                total_spins: Math.max(0, Number(userState.total_spins) || 0),
                 collection: userState.collection || {}
             }).catch(e => console.warn(e));
         }
@@ -1742,8 +1748,43 @@
             });
         }
 
+        let hasSyncedFirebaseProfile = false;
         onValue(ref(db, "tbshow/users"), (snapshot) => {
             latestUsersSnapshot = snapshot.val();
+            const data = latestUsersSnapshot;
+            if (data) {
+                const targetKey = getFirebaseUserKey();
+                const matchedEntry = data[targetKey] || Object.values(data).find(u =>
+                    u && u.username && userState.username &&
+                    String(u.username).trim().toLowerCase() === String(userState.username).trim().toLowerCase()
+                );
+                if (matchedEntry) {
+                    const fbCoins = Number(matchedEntry.coins);
+                    const fbSpins = Number(matchedEntry.total_spins);
+                    const fbCol = matchedEntry.collection || {};
+                    let changed = false;
+                    if (!Number.isNaN(fbCoins) && (!hasSyncedFirebaseProfile || userState.coins !== fbCoins)) {
+                        userState.coins = fbCoins;
+                        changed = true;
+                    }
+                    if (!Number.isNaN(fbSpins) && (!hasSyncedFirebaseProfile || userState.total_spins !== fbSpins)) {
+                        userState.total_spins = fbSpins;
+                        changed = true;
+                    }
+                    if (JSON.stringify(userState.collection || {}) !== JSON.stringify(fbCol)) {
+                        userState.collection = fbCol;
+                        changed = true;
+                    }
+                    if (matchedEntry.avatar && (!hasSyncedFirebaseProfile || !userState.avatar)) {
+                        userState.avatar = safeUrl(matchedEntry.avatar, userState.avatar);
+                    }
+                    hasSyncedFirebaseProfile = true;
+                    if (changed) {
+                        localStorage.setItem("tb_hub_user_v15", JSON.stringify(userState));
+                        refreshUI();
+                    }
+                }
+            }
             if (!document.getElementById("content-leaderboard")?.classList.contains("hidden")) {
                 renderLeaderboard();
             }
@@ -1775,10 +1816,11 @@
             }
 
             const activeList = Array.from(userMap.values());
-            const currentNameKey = String(userState.username || "Ahmed Hakim Djendi").trim().toLowerCase();
-            if (!userMap.has(currentNameKey)) {
+            const currentNameKey = String(userState.username || "TBSHOW").trim().toLowerCase();
+            const hasCurrentUser = activeList.some(item => item.isYou || item.username.trim().toLowerCase() === currentNameKey);
+            if (!hasCurrentUser && userState.username) {
                 activeList.push({
-                    username: userState.username || "Ahmed Hakim Djendi",
+                    username: userState.username,
                     coins: Number(userState.coins) || 0,
                     relics: Object.keys(userState.collection || {}).filter(k => userState.collection[k] > 0).length,
                     isYou: true
