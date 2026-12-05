@@ -1470,15 +1470,28 @@
         };
 
         const RELICS_CATALOG = [
-            { id: "obsidian_core", code: "#001", name: "Obsidian Core", rarity: "GOLD", icon: "💎", desc: "Matrice volcanique." },
-            { id: "crimson_spark", code: "#002", name: "Crimson Spark", rarity: "BRONZE", icon: "🔥", desc: "Éclat ardent." },
-            { id: "golden_compass", code: "#003", name: "Golden Compass", rarity: "GOLD", icon: "🧭", desc: "Boussole dimensionnelle." },
-            { id: "beyond_trident", code: "#004", name: "The Beyond Trident", rarity: "MYTHIC", icon: "🔱", desc: "Trident suprême." },
-            { id: "silver_astrolabe", code: "#005", name: "Silver Astrolabe", rarity: "SILVER", icon: "⏳", desc: "Astrolabe céleste." },
-            { id: "bordeaux_chalice", code: "#006", name: "Bordeaux Chalice", rarity: "BRONZE", icon: "🏆", desc: "Calice de cérémonie." },
-            { id: "solar_crown", code: "#007", name: "Solar Crown", rarity: "GOLD", icon: "👑", desc: "Couronne solaire." },
-            { id: "scarlet_phoenix", code: "#008", name: "Scarlet Plume", rarity: "MYTHIC", icon: "🪶", desc: "Plume de phénix." }
+            { id: "aether_orb", aliases: ["obsidian_core"], code: "#001", name: "Aether Orb", rarity: "GOLD", icon: "🔮", desc: "Sphère d'éther dimensionnel." },
+            { id: "beyond_core", aliases: ["crimson_spark"], code: "#002", name: "Beyond Core", rarity: "MYTHIC", icon: "⚛️", desc: "Cœur énergétique de l'Au-Delà." },
+            { id: "quantum_key", aliases: ["golden_compass"], code: "#003", name: "Quantum Key", rarity: "GOLD", icon: "🗝️", desc: "Clé quantique d'accès." },
+            { id: "beyond_trident", aliases: [], code: "#004", name: "The Beyond Trident", rarity: "MYTHIC", icon: "🔱", desc: "Trident suprême." },
+            { id: "silver_astrolabe", aliases: [], code: "#005", name: "Silver Astrolabe", rarity: "SILVER", icon: "⏳", desc: "Astrolabe céleste." },
+            { id: "bordeaux_chalice", aliases: [], code: "#006", name: "Bordeaux Chalice", rarity: "BRONZE", icon: "🏆", desc: "Calice de cérémonie." },
+            { id: "solar_crown", aliases: [], code: "#007", name: "Solar Crown", rarity: "GOLD", icon: "👑", desc: "Couronne solaire." },
+            { id: "scarlet_phoenix", aliases: [], code: "#008", name: "Scarlet Plume", rarity: "MYTHIC", icon: "🪶", desc: "Plume de phénix." }
         ];
+
+        function getRelicCount(item, collectionObj) {
+            if (!collectionObj || typeof collectionObj !== "object") return 0;
+            const keysToCheck = [item.id, ...(item.aliases || [])];
+            let total = 0;
+            for (const k of keysToCheck) {
+                const raw = collectionObj[k];
+                if (typeof raw === "number") total += raw;
+                else if (raw === true) total += 1;
+                else if (raw && typeof raw === "object") total += Number(raw.count || raw.qty || 1);
+            }
+            return total;
+        }
 
         let currentFilter = "ALL";
         let latestUsersSnapshot = null;
@@ -1701,7 +1714,7 @@
             document.getElementById("headerUserAvatar").src = safeUrl(userState.avatar, "https://assets.kick.com/images/user/default-profile.png");
             document.getElementById("statTotalSpins").innerText = Number(userState.total_spins) || 0;
 
-            const unlockedCount = Object.keys(userState.collection || {}).filter(k => userState.collection[k] > 0).length;
+            const unlockedCount = RELICS_CATALOG.filter(item => getRelicCount(item, userState.collection) > 0).length;
             document.getElementById("statRelicRatio").innerText = `${unlockedCount} / ${RELICS_CATALOG.length}`;
             document.getElementById("armoryCountText").innerText = unlockedCount;
 
@@ -1729,7 +1742,7 @@
                 if (btn) btn.classList.toggle("active", f === filter);
             });
             RELICS_CATALOG.filter(r => filter === "ALL" || r.rarity === filter).forEach(item => {
-                const count = (userState.collection && userState.collection[item.id]) || 0;
+                const count = getRelicCount(item, userState.collection);
                 const unlocked = count > 0;
                 const card = document.createElement("div");
                 card.className = `tb-glass rounded-xl p-4 border flex flex-col justify-between tb-card-lift ${unlocked ? "border-tb-gold/65" : "border-tb-gold/20 opacity-55"}`;
@@ -1802,7 +1815,7 @@
                 Object.values(data).forEach(u => {
                     const nameKey = String(u.username || "Chasseur").trim().toLowerCase();
                     const currentCoins = Number(u.coins) || 0;
-                    const currentRelics = u.collection ? Object.keys(u.collection).filter(k => u.collection[k] > 0).length : 0;
+                    const currentRelics = RELICS_CATALOG.filter(item => getRelicCount(item, u.collection) > 0).length;
 
                     if (!userMap.has(nameKey) || userMap.get(nameKey).coins < currentCoins) {
                         userMap.set(nameKey, {
@@ -1822,7 +1835,7 @@
                 activeList.push({
                     username: userState.username,
                     coins: Number(userState.coins) || 0,
-                    relics: Object.keys(userState.collection || {}).filter(k => userState.collection[k] > 0).length,
+                    relics: RELICS_CATALOG.filter(item => getRelicCount(item, userState.collection) > 0).length,
                     isYou: true
                 });
             }
