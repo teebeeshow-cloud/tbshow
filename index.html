@@ -523,9 +523,14 @@
                     </div>
                     <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
                         <span class="font-sans text-xs text-tb-champagne">La sauvegarde met à jour le Hub et <code class="text-tb-goldlight">bandcamp_obs.html</code>.</span>
-                        <button onclick="saveListeningPartySettings()" class="btn-gold px-5 py-2.5 rounded-xl font-display text-xs font-black uppercase tracking-wider cursor-pointer">
-                            PUBLIER SUR LE HUB & OBS
-                        </button>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="resetListeningPartySession()" type="button" class="px-4 py-2.5 rounded-xl bg-tb-obsidian border border-tb-crimson text-tb-mythic font-display text-xs font-black uppercase tracking-wider cursor-pointer">
+                                RÉINITIALISER (TERMINÉ)
+                            </button>
+                            <button onclick="saveListeningPartySettings()" type="button" class="btn-gold px-5 py-2.5 rounded-xl font-display text-xs font-black uppercase tracking-wider cursor-pointer">
+                                PUBLIER SUR LE HUB & OBS
+                            </button>
+                        </div>
                     </div>
                 </details>
             </div>
@@ -953,7 +958,7 @@
                 cmd_desc: "Tapez ces commandes dans le chat Kick pendant l'émission pour agir en temps réel sur l'overlay :",
                 lp_join_btn: "REJOINDRE SUR BANDCAMP ↗",
                 lp_copy_btn: "COPIER LE LIEN",
-                lp_admin_summary: "⚙️ CONTRÔLE HÔTE : CONFIGURER LA LISTENING PARTY & L'OVERLAY OBS",
+                lp_admin_summary: "⚙️ HOST CONTROL : CONFIGURER LA LISTENING PARTY & L'OVERLAY OBS",
                 tab_merch: "BOUTIQUE & DROPS",
                 merch_badge: "SPHÈRE MUTANTE // DROPS & ÉDITION FONDATRICE",
                 merch_title: "BOUTIQUE OFFICIELLE — THE BEYOND SHOW",
@@ -1376,10 +1381,24 @@
             const embedWrap = document.getElementById("lpEmbedWrapper");
             const iframeEl = document.getElementById("lpBandcampIframe");
 
-            if (titleEl) titleEl.innerText = lp.title || "BANDCAMP LISTENING PARTY";
-            if (artistEl) artistEl.innerText = lp.artist || "THE BEYOND SHOW";
-            if (schedEl) schedEl.innerText = lp.schedule || "";
+            const isOffline = lp.status === "OFFLINE";
+            if (titleEl) titleEl.innerText = isOffline ? "AUCUNE LISTENING PARTY EN COURS — THE BEYOND SHOW" : (lp.title || "BANDCAMP LISTENING PARTY");
+            if (artistEl) artistEl.innerText = isOffline ? "Session précédente terminée • Prochaine écoute à venir" : (lp.artist || "THE BEYOND SHOW");
+            if (schedEl) schedEl.innerText = isOffline ? "Overlay OBS masqué" : (lp.schedule || "");
             if (linkBtn) linkBtn.href = currentLpUrl;
+
+            const stIn = document.getElementById("lpInputStatus");
+            const tiIn = document.getElementById("lpInputTitle");
+            const arIn = document.getElementById("lpInputArtist");
+            const scIn = document.getElementById("lpInputSchedule");
+            const urIn = document.getElementById("lpInputUrl");
+            const emIn = document.getElementById("lpInputEmbedId");
+            if (stIn && lp.status) stIn.value = lp.status;
+            if (tiIn && document.activeElement !== tiIn) tiIn.value = lp.title || "";
+            if (arIn && document.activeElement !== arIn) arIn.value = lp.artist || "";
+            if (scIn && document.activeElement !== scIn) scIn.value = lp.schedule || "";
+            if (urIn && document.activeElement !== urIn) urIn.value = lp.url || "";
+            if (emIn && document.activeElement !== emIn) emIn.value = lp.embed_id || "";
 
             if (pillEl) {
                 if (lp.status === "LIVE") {
@@ -1420,6 +1439,26 @@
                 .then(() => {
                     playSound("coin_win");
                     showRewardModal("LISTENING PARTY PUBLIÉE", "La session Bandcamp est synchronisée sur le Hub et sur l'overlay OBS !", "🎧");
+                })
+                .catch((err) => {
+                    showRewardModal("ERREUR FIREBASE", err.message, "⚠️");
+                });
+        };
+
+        window.resetListeningPartySession = function() {
+            const resetPayload = {
+                status: "OFFLINE",
+                title: "AUCUNE LISTENING PARTY EN COURS — THE BEYOND SHOW",
+                artist: "Session précédente terminée • Prochaine écoute à venir",
+                schedule: "Overlay OBS masqué",
+                url: "https://bandcamp.com",
+                embed_id: "",
+                updated_at: Date.now()
+            };
+            update(ref(db, "tbshow/listening_party"), resetPayload)
+                .then(() => {
+                    playSound("coin_win");
+                    showRewardModal("SESSION RÉINITIALISÉE", "L'ancienne Listening Party est archivée/masquée sur le Hub et l'overlay OBS.", "🧹");
                 })
                 .catch((err) => {
                     showRewardModal("ERREUR FIREBASE", err.message, "⚠️");
