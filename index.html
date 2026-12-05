@@ -465,10 +465,6 @@
                             <span class="font-display text-sm font-black text-tb-steelblue">!coins</span>
                             <p class="text-tb-champagne mt-0.5">Affiche votre solde actuel de TB-Coins dans le chat.</p>
                         </div>
-                        <div class="bg-tb-obsidian/90 border border-tb-gold/30 rounded-xl p-3">
-                            <span class="font-display text-sm font-black text-tb-goldlight">!merch</span>
-                            <p class="text-tb-champagne mt-0.5">Affiche le lien vers la boutique officielle Fourthwall &amp; les punchlines.</p>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -550,7 +546,7 @@
                     <span class="px-3 py-1 rounded bg-tb-deepred text-tb-goldlight border border-tb-gold/40 font-display text-xs font-black uppercase tracking-widest" data-i18n="merch_badge">SPHÈRE MUTANTE // DROPS &amp; ÉDITION FONDATRICE</span>
                     <h2 class="font-display text-3xl sm:text-4xl font-black uppercase gold-text-gradient tracking-wide" data-i18n="merch_title">BOUTIQUE OFFICIELLE — THE BEYOND SHOW</h2>
                     <p class="font-sans text-sm sm:text-base text-tb-champagne leading-relaxed" data-i18n="merch_desc">
-                        Retrouvez nos pièces disponibles en direct sur Fourthwall (en euros) et les emplacements prévus pour nos futurs partenaires officiels.
+                        Retrouvez nos pièces officielles en direct sur Fourthwall : chaque commande ou cheer en Bits crédite vos TB-Coins, active les codes promo (BEYOND10 / BEYOND15) et débloque un tour de Beyond Wheel.
                     </p>
                 </div>
                 <div class="flex flex-wrap gap-2.5">
@@ -558,7 +554,7 @@
                         OUVRIR LA BOUTIQUE ↗
                     </a>
                     <button onclick="copyShareLink('https://the-beyond-show-shop.fourthwall.com/en-eur')" class="px-4 py-3 rounded-xl bg-tb-obsidian border border-tb-gold/40 text-tb-goldlight font-display text-xs font-black uppercase cursor-pointer" title="Copier le lien boutique" data-i18n="merch_link_btn">
-                        📋 LIEN !MERCH
+                        📋 COPIER LE LIEN
                     </button>
                 </div>
             </div>
@@ -642,14 +638,14 @@
 
             <div class="tb-glass rounded-2xl p-6 border border-tb-gold/45 flex flex-wrap items-center justify-between gap-4">
                 <div class="space-y-1 max-w-2xl">
-                    <span class="font-display text-xs font-black uppercase tracking-widest text-tb-gold" data-i18n="merch_sp_badge">SPONSORS &amp; COLLABORATIONS OFFICIELLES</span>
-                    <h4 class="font-display text-xl font-black uppercase text-tb-ivory" data-i18n="merch_sp_title">UNE SPHÈRE MODULAIRE PRÊTE POUR LE CO-BRANDING</h4>
+                    <span class="font-display text-xs font-black uppercase tracking-widest text-tb-gold" data-i18n="merch_sp_badge">RÉCOMPENSES LIVE // TB-COINS &amp; BITS</span>
+                    <h4 class="font-display text-xl font-black uppercase text-tb-ivory" data-i18n="merch_sp_title">COMMANDE MERCH OU CHEER = TB-COINS + BEYOND WHEEL</h4>
                     <p class="font-sans text-xs text-tb-champagne">
-                        <span data-i18n="merch_sp_desc">Chaque Drop permet d'adapter la sphère TB Show aux couleurs d'un partenaire et d'activer une signature TB SHOW × PARTENAIRE.</span>
+                        <span data-i18n="merch_sp_desc">300 Bits = -10% (BEYOND10) • 500 Bits = -15% (BEYOND15) • Chaque achat Fourthwall crédite automatiquement vos TB-Coins et offre un tour de Roue de l'Au-Delà.</span>
                     </p>
                 </div>
-                <button onclick="switchTab('ecolab')" class="btn-gold px-4 py-2.5 rounded-xl font-display text-xs font-black uppercase tracking-wider cursor-pointer" data-i18n="merch_sp_btn">
-                    DÉCOUVRIR L'ÉCOSYSTÈME →
+                <button onclick="switchTab('hunt')" class="btn-gold px-4 py-2.5 rounded-xl font-display text-xs font-black uppercase tracking-wider cursor-pointer" data-i18n="merch_sp_btn">
+                    OUVRIR LA ROUE →
                 </button>
             </div>
         </section>
@@ -1177,11 +1173,11 @@
                 tab_merch: "BOUTIQUE & DROPS",
                 merch_badge: "SPHÈRE MUTANTE // DROPS & ÉDITION FONDATRICE",
                 merch_title: "BOUTIQUE OFFICIELLE — THE BEYOND SHOW",
-                merch_desc: "Retrouvez nos pièces disponibles en direct sur Fourthwall (en euros) et les emplacements prévus pour nos futurs partenaires officiels.",
+                merch_desc: "Retrouvez nos pièces officielles en direct sur Fourthwall : chaque commande ou cheer en Bits crédite vos TB-Coins, active les codes promo (BEYOND10 / BEYOND15) et débloque un tour de Beyond Wheel.",
                 merch_open_shop: "OUVRIR LA BOUTIQUE ↗",
                 merch_quartet_title: "QUATUOR DE LANCEMENT // ÉDITION FONDATRICE",
                 merch_quartet_sub: "Disponible en direct sur Fourthwall (EUR)",
-                merch_link_btn: "📋 LIEN !MERCH",
+                merch_link_btn: "📋 COPIER LE LIEN",
                 merch_tshirt_meta: "SPHÈRE DORÉE",
                 merch_tshirt_desc: "T-shirt noir unisexe avec emblème sphère dorée et visuel au dos.",
                 merch_bottle_meta: "SCEAU PYRA",
@@ -1190,10 +1186,10 @@
                 merch_mug_desc: "Mug bicolore pour accompagner les sessions et débats en direct.",
                 merch_beanie_meta: "SANS TAILLE",
                 merch_beanie_desc: "Bonnet noir à revers avec emblème sphère dorée sur le devant.",
-                merch_sp_badge: "SPONSORS & COLLABORATIONS OFFICIELLES",
-                merch_sp_title: "UNE SPHÈRE MODULAIRE PRÊTE POUR LE CO-BRANDING",
-                merch_sp_desc: "Chaque Drop permet d'adapter la sphère TB Show aux couleurs d'un partenaire et d'activer une signature TB SHOW × PARTENAIRE.",
-                merch_sp_btn: "DÉCOUVRIR L'ÉCOSYSTÈME →",
+                merch_sp_badge: "RÉCOMPENSES LIVE // TB-COINS & BITS",
+                merch_sp_title: "COMMANDE MERCH OU CHEER = TB-COINS + BEYOND WHEEL",
+                merch_sp_desc: "300 Bits = -10% (BEYOND10) • 500 Bits = -15% (BEYOND15) • Chaque achat Fourthwall crédite automatiquement vos TB-Coins et offre un tour de Roue de l'Au-Delà.",
+                merch_sp_btn: "OUVRIR LA ROUE →",
                 games_heading: "ARÈNE DES MINI-JEUX",
                 game_poker: "Duel Texas Hold'em interactif.",
                 game_hang: "Pendu synchronisé pour la communauté.",
@@ -1344,11 +1340,11 @@
                 tab_merch: "MERCH & DROPS",
                 merch_badge: "MUTANT SPHERE // DROPS & FOUNDING EDITION",
                 merch_title: "OFFICIAL STORE — THE BEYOND SHOW",
-                merch_desc: "Shop our live items on Fourthwall (in EUR) along with dedicated slots for future official partners.",
+                merch_desc: "Shop our official items live on Fourthwall: every order or Bits cheer credits TB-Coins, unlocks promo codes (BEYOND10 / BEYOND15), and grants a Beyond Wheel spin.",
                 merch_open_shop: "OPEN STORE ↗",
                 merch_quartet_title: "LAUNCH QUARTET // FOUNDING EDITION",
                 merch_quartet_sub: "Live on Fourthwall (EUR)",
-                merch_link_btn: "📋 !MERCH LINK",
+                merch_link_btn: "📋 COPY SHOP LINK",
                 merch_tshirt_meta: "GOLD ORB",
                 merch_tshirt_desc: "Black unisex tee featuring the gold sphere emblem and back print.",
                 merch_bottle_meta: "PYRA SEAL",
@@ -1357,10 +1353,10 @@
                 merch_mug_desc: "Two-tone mug built for live debates and evening shows.",
                 merch_beanie_meta: "ONE SIZE",
                 merch_beanie_desc: "Black cuffed beanie with gold sphere emblem on the front.",
-                merch_sp_badge: "SPONSORS & OFFICIAL COLLABORATIONS",
-                merch_sp_title: "A MODULAR SPHERE READY FOR CO-BRANDING",
-                merch_sp_desc: "Each Drop adapts the TB Show sphere to a partner's colors and unlocks a TB SHOW × PARTNER signature.",
-                merch_sp_btn: "EXPLORE ECOSYSTEM →",
+                merch_sp_badge: "LIVE REWARDS // TB-COINS & BITS",
+                merch_sp_title: "MERCH ORDER OR CHEER = TB-COINS + BEYOND WHEEL",
+                merch_sp_desc: "300 Bits = -10% (BEYOND10) • 500 Bits = -15% (BEYOND15) • Every Fourthwall order automatically credits your TB-Coins and unlocks a Wheel of Beyond spin.",
+                merch_sp_btn: "OPEN THE WHEEL →",
                 games_heading: "MINI-GAMES ARENA",
                 game_poker: "Interactive Texas Hold'em duel.",
                 game_hang: "Synchronized community hangman.",
