@@ -1060,16 +1060,30 @@
             }
         };
 
-        let currentLang = "fr";
-        localStorage.setItem("tb_hub_lang", "fr");
+        let currentLang = localStorage.getItem("tb_hub_lang") === "en" ? "en" : "fr";
+
+        function sanitizeDbKey(raw, fallback = "guest") {
+            return String(raw || fallback)
+                .trim()
+                .replace(/[^a-zA-Z0-9_-]/g, "_")
+                .slice(0, 64) || fallback;
+        }
+
+        function getCanonicalUserKey() {
+            const uname = String(userState.username || "").trim().toLowerCase();
+            if (userState.authType === "KICK" && userState.id) {
+                return "kick_" + sanitizeDbKey(userState.id, "user");
+            }
+            if (uname === "tbshow" || uname === "ahmed hakim djendi") {
+                return "tbshow";
+            }
+            return "guest_" + sanitizeDbKey(uname || "invite", "invite");
+        }
 
         window.buildSessionGameUrl = function(baseUrl) {
             const url = new URL(baseUrl);
             const activeName = (userState.username || "Ahmed Hakim Djendi").trim();
-            const cleanSlug = activeName.toLowerCase().replace(/[^a-z0-9]/g, "") || "player";
-            const activeUid = userState.id
-                ? `user_${sanitizeDbKey(userState.id)}`
-                : `user_${cleanSlug}`;
+            const activeUid = getCanonicalUserKey();
             url.searchParams.set("lang", currentLang === "en" ? "en" : "fr");
             url.searchParams.set("username", activeName);
             url.searchParams.set("uid", activeUid);
@@ -1404,7 +1418,8 @@
             coins: 500,
             total_spins: 0,
             collection: {},
-            authType: "NONE"
+            authType: "NONE",
+            updated_at: 0
         };
 
         try {
@@ -1559,7 +1574,7 @@
 
         window.logoutUser = function() {
             localStorage.removeItem("tb_hub_user_v15");
-            userState = { id: null, username: "", avatar: "https://assets.kick.com/images/user/default-profile.png", coins: 500, total_spins: 0, collection: {}, authType: "NONE" };
+            userState = { id: null, username: "", avatar: "https://assets.kick.com/images/user/default-profile.png", coins: 500, total_spins: 0, collection: {}, authType: "NONE", updated_at: 0 };
             document.getElementById("authLoginOverlay").classList.remove("hidden");
             refreshUI();
         };
@@ -1590,30 +1605,17 @@
             }, 1200);
         };
 
-        function sanitizeDbKey(raw, fallback = "guest") {
-            return String(raw || fallback)
-                .trim()
-                .replace(/[^a-zA-Z0-9_-]/g, "_")
-                .slice(0, 64) || fallback;
-        }
-
-        function getFirebaseUserKey() {
-            const uname = String(userState.username || "").trim().toLowerCase();
-            if (uname === "tbshow" || uname === "ahmed hakim djendi") return "tbshow";
-            if (uname) return sanitizeDbKey(uname, "tbshow");
-            if (userState.id) return sanitizeDbKey(userState.id, "tbshow");
-            return "tbshow";
-        }
-
         function saveProgress() {
+            userState.updated_at = Date.now();
             localStorage.setItem("tb_hub_user_v15", JSON.stringify(userState));
-            const uniqueKey = getFirebaseUserKey();
+            const uniqueKey = getCanonicalUserKey();
             update(ref(db, "tbshow/users/" + uniqueKey), {
                 username: String(userState.username || "TBSHOW").slice(0, 50),
                 avatar: safeUrl(userState.avatar, "https://assets.kick.com/images/user/default-profile.png"),
                 coins: Math.max(0, Number(userState.coins) || 0),
                 total_spins: Math.max(0, Number(userState.total_spins) || 0),
-                collection: userState.collection || {}
+                collection: userState.collection || {},
+                updated_at: userState.updated_at
             }).catch(e => console.warn(e));
         }
 
@@ -1675,7 +1677,7 @@
             latestUsersSnapshot = snapshot.val();
             const data = latestUsersSnapshot;
             if (data) {
-                const targetKey = getFirebaseUserKey();
+                const targetKey = getCanonicalUserKey();
                 const matchedEntry = data[targetKey] || Object.values(data).find(u =>
                     u && u.username && userState.username &&
                     String(u.username).trim().toLowerCase() === String(userState.username).trim().toLowerCase()
@@ -1684,21 +1686,34 @@
                     const fbCoins = Number(matchedEntry.coins);
                     const fbSpins = Number(matchedEntry.total_spins);
                     const fbCol = matchedEntry.collection || {};
+                    const fbUpdated = Number(matchedEntry.updated_at) || 0;
+                    const localUpdated = Number(userState.updated_at) || 0;
                     let changed = false;
-                    if (!Number.isNaN(fbCoins) && (!hasSyncedFirebaseProfile || userState.coins !== fbCoins)) {
-                        userState.coins = fbCoins;
-                        changed = true;
-                    }
-                    if (!Number.isNaN(fbSpins) && (!hasSyncedFirebaseProfile || userState.total_spins !== fbSpins)) {
-                        userState.total_spins = fbSpins;
-                        changed = true;
-                    }
-                    if (JSON.stringify(userState.collection || {}) !== JSON.stringify(fbCol)) {
-                        userState.collection = fbCol;
-                        changed = true;
-                    }
-                    if (matchedEntry.avatar && (!hasSyncedFirebaseProfile || !userState.avatar)) {
-                        userState.avatar = safeUrl(matchedEntry.avatar, userState.avatar);
+
+                    if (!hasSyncedFirebaseProfile || fbUpdated >= localUpdated) {
+                        if (!Number.isNaN(fbCoins) && userState.coins !== fbCoins) {
+                            userState.coins = fbCoins;
+                            changed = true;
+                        }
+                        if (!Number.isNaN(fbSpins) && userState.total_spins !== fbSpins) {
+                            userState.total_spins = fbSpins;
+                            changed = true;
+                        }
+                        if (JSON.stringify(userState.collection || {}) !== JSON.stringify(fbCol)) {
+                            userState.collection = fbCol;
+                            changed = true;
+                        }
+                        if (matchedEntry.avatar) {
+                            const cleanAv = safeUrl(matchedEntry.avatar, userState.avatar);
+                            if (userState.avatar !== cleanAv) {
+                                userState.avatar = cleanAv;
+                                changed = true;
+                            }
+                        }
+                        if (fbUpdated > 0 && userState.updated_at !== fbUpdated) {
+                            userState.updated_at = fbUpdated;
+                            changed = true;
+                        }
                     }
                     hasSyncedFirebaseProfile = true;
                     if (changed) {
@@ -1719,26 +1734,29 @@
 
             const data = latestUsersSnapshot;
             const userMap = new Map();
+            const currentCanonicalKey = getCanonicalUserKey();
+            const currentNameKey = String(userState.username || "TBSHOW").trim().toLowerCase();
 
             if (data) {
-                Object.values(data).forEach(u => {
+                Object.entries(data).forEach(([entryKey, u]) => {
+                    if (!u) return;
                     const nameKey = String(u.username || "Chasseur").trim().toLowerCase();
                     const currentCoins = Number(u.coins) || 0;
                     const currentRelics = RELICS_CATALOG.filter(item => getRelicCount(item, u.collection) > 0).length;
+                    const isSelf = entryKey === currentCanonicalKey || (u.username && userState.username && nameKey === currentNameKey);
 
                     if (!userMap.has(nameKey) || userMap.get(nameKey).coins < currentCoins) {
                         userMap.set(nameKey, {
                             username: u.username || "Chasseur",
                             coins: currentCoins,
                             relics: currentRelics,
-                            isYou: Boolean(u.username && userState.username && u.username.toLowerCase() === userState.username.toLowerCase())
+                            isYou: Boolean(isSelf)
                         });
                     }
                 });
             }
 
             const activeList = Array.from(userMap.values());
-            const currentNameKey = String(userState.username || "TBSHOW").trim().toLowerCase();
             const hasCurrentUser = activeList.some(item => item.isYou || item.username.trim().toLowerCase() === currentNameKey);
             if (!hasCurrentUser && userState.username) {
                 activeList.push({
